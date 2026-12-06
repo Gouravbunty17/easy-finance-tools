@@ -107,6 +107,34 @@ async function visit(browser,scenario,device){
     console.log("PASS "+scenario.slug+" "+device+": input at "+Math.round(metrics.inputTop)+"px, live results, advanced options, no horizontal overflow");
   } finally {await page.close();}
 }
+async function verifyTaxYearSwitch(browser,route,result){
+  const page=await browser.newPage();
+  const errors=[];
+  page.on("pageerror",error=>errors.push(error.message));
+  const selector='select[aria-label="Calculation year"]';
+  try{
+    await page.setViewport({width:1280,height:850});
+    await page.setRequestInterception(true);
+    page.on("request",req=>{
+      if(req.url().startsWith(BASE)||req.url().startsWith("data:")||req.url().startsWith("blob:"))req.continue();
+      else req.abort();
+    });
+    await page.evaluateOnNewDocument(()=>{window.__EFT_PRERENDERING__=true;localStorage.setItem("theme","light");});
+    await page.goto(BASE+route,{waitUntil:"domcontentloaded",timeout:30000});
+    await page.waitForSelector(selector);
+    await page.waitForSelector(result);
+    await new Promise(resolve=>setTimeout(resolve,500));
+    const before=await page.$eval(result,el=>el.textContent);
+    await page.select(selector,"2027");
+    await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent!==previous,{timeout:10000},result,before);
+    const blocked=await page.evaluate(()=>[...document.querySelectorAll('select option')].some(o=>o.value==="QC"&&o.disabled));
+    if(!blocked)throw new Error("Quebec must be disabled for 2027");
+    await page.select(selector,"2026");
+    await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent===previous,{timeout:10000},result,before);
+    if(errors.length)throw new Error(errors.join("; "));
+    console.log("PASS "+route+": selected year recalculates results and blocks unsupported Quebec 2027");
+  }finally{await page.close();}
+}
 async function main(){
   await fs.mkdir(OUT,{recursive:true});
   const server=createServer(sendFile);
@@ -118,7 +146,9 @@ async function main(){
       await visit(browser,scenario,"mobile");
       await visit(browser,scenario,"desktop");
     }
-    console.log("PASS: eight browser checks; screenshots saved for CI artifact.");
+    await verifyTaxYearSwitch(browser,"/tools/income-tax-calculator","#income-tax-quick-results");
+    await verifyTaxYearSwitch(browser,"/tools/net-pay-calculator","#calculator-results");
+    console.log("PASS: calculator journeys and tax-year switch checks; screenshots saved for CI artifact.");
   } finally {
     if(browser)await browser.close();
     await new Promise(resolve=>server.close(resolve));
