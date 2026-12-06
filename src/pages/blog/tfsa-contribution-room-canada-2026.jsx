@@ -3,9 +3,9 @@ import CanadianEducationArticle from "./CanadianEducationArticle";
 
 const article = {
   slug: "tfsa-contribution-room-canada-2026",
-  title: "TFSA Contribution Room Canada 2026: Limit, Rules & Common Mistakes",
-  seoTitle: "TFSA Contribution Room Canada 2026 | Limit, Rules & Mistakes",
-  metaDescription: "Learn how TFSA contribution room works in Canada for 2026, including the $7,000 limit, withdrawals, CRA room updates, examples, and common mistakes.",
+  title: "TFSA Contribution Room Canada 2026 & 2027: Limit, Rules & Common Mistakes",
+  seoTitle: "TFSA Contribution Room Canada 2026 & 2027 | Limit, Rules & Mistakes",
+  metaDescription: "Learn how TFSA contribution room works in Canada for 2026, including the $7,000 limit for 2026, $7,500 for 2027, withdrawals, CRA room updates, examples, and common mistakes.",
   canonical: "https://easyfinancetools.com/blog/tfsa-contribution-room-canada-2026",
   category: "TFSA | Canada",
   icon: "TFSA",
@@ -16,10 +16,10 @@ const article = {
   dateModified: "2026-12-06",
   readTime: "9 min read",
   shortAnswerHeadline: "How much TFSA room do Canadians get in 2026?",
-  shortAnswer: "The TFSA annual dollar limit for 2026 is $7,000. Your actual available room can be higher or lower because unused room carries forward, prior-year withdrawals are added back on January 1 of the following year, and current-year contributions reduce room immediately.",
+  shortAnswer: "The TFSA annual dollar limit for 2026 is $7,000 and the 2027 limit is $7,500 effective January 1, 2027. Your actual available room can be higher or lower because unused room carries forward, prior-year withdrawals are added back on January 1 of the following year, and current-year contributions reduce room immediately.",
   keyPoints: [
     "The 2026 TFSA dollar limit is $7,000. CRA announced a $7,500 limit for 2027, effective January 1, 2027.",
-    "Cumulative room can reach $109,000 if you were eligible every year from 2009 through 2026 and never contributed.",
+    "Cumulative room can reach $109,000 in 2026 and $116,500 on January 1, 2027 if you were eligible every year since 2009 and never contributed.",
     "Withdrawals do not create new room until January 1 of the next year.",
     "CRA My Account may not reflect current-year TFSA transactions during the year.",
   ],
