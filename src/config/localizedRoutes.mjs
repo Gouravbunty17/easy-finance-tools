@@ -2,6 +2,8 @@ export const LOCALE_PAIRS = Object.freeze([
   ["/", "/fr"],
   ["/tools", "/fr/outils"],
   ["/tools/mortgage-calculator", "/fr/outils/calculateur-hypothecaire"],
+  ["/tools/income-tax-calculator", "/fr/outils/calculateur-impot-revenu"],
+  ["/blog/tfsa-contribution-room-calculator", "/fr/outils/calculateur-droits-celi"],
 ]);
 const pairs = new Map(LOCALE_PAIRS.flatMap(([en,fr])=>[[en,{en,fr}],[fr,{en,fr}]]));
 export function normalizedPath(path="/") {

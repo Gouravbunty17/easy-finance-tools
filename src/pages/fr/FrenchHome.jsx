@@ -1,19 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
-import { REGISTERED_ACCOUNT_LIMITS } from "../../config/financial";
+import { REGISTERED_ACCOUNT_LIMITS, TFSA_ANNUAL_LIMITS } from "../../config/financial";
 
 const money = new Intl.NumberFormat("fr-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0});
 const tools = [
  {name:"Calculateur hypothécaire",desc:"Estimez les versements mensuels, l'assurance prêt et le taux de qualification.",path:"/fr/outils/calculateur-hypothecaire",fr:true},
- {name:"CELI",desc:"Estimez les droits de cotisation et la croissance de votre épargne.",path:"/tools/tfsa-calculator"},
+ {name:"CELI",desc:"Estimez les droits de cotisation au CELI en 2026 et 2027.",path:"/fr/outils/calculateur-droits-celi",fr:true},
  {name:"REER",desc:"Comparez les déductions fiscales et l'épargne-retraite.",path:"/tools/rrsp-calculator"},
  {name:"CELIAPP",desc:"Planifiez une première habitation et les cotisations admissibles.",path:"/tools/fhsa-calculator"},
- {name:"Impôt sur le revenu",desc:"Estimez le revenu après impôt selon les paramètres de votre province.",path:"/tools/income-tax-calculator"}
+ {name:"Impôt sur le revenu",desc:"Estimez l’impôt et les cotisations selon la province, avec les limites précisées pour le Québec.",path:"/fr/outils/calculateur-impot-revenu",fr:true}
 ];
 export default function FrenchHome(){
  return <main className="flex-1">
-  <SEO title="Calculateurs financiers gratuits au Canada | EasyFinanceTools" description="Des outils financiers canadiens gratuits. Calculez votre hypothèque en français et découvrez les calculateurs CELI, REER, CELIAPP et impôt disponibles en anglais." canonical="https://easyfinancetools.com/fr"/>
+  <SEO title="Calculateurs financiers gratuits au Canada | EasyFinanceTools" description="Des outils financiers canadiens gratuits. Calculez votre hypothèque, vos droits CELI et votre impôt en français. Découvrez aussi les outils REER et CELIAPP en anglais." canonical="https://easyfinancetools.com/fr"/>
   <section className="bg-[#0B2447] px-4 py-14 text-white sm:py-20">
    <div className="mx-auto max-w-6xl">
     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#70DEC5]">Outils financiers pour les Canadiens</p>
@@ -23,17 +23,19 @@ export default function FrenchHome(){
      <Link to="/fr/outils/calculateur-hypothecaire" className="eft-brand-button !bg-[#60DABF] !text-[#092941]">Calculer mon hypothèque →</Link>
      <Link to="/fr/outils" className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-white/30 px-5 text-sm font-bold text-white hover:bg-white/10">Voir tous les outils</Link>
     </div>
-    <p className="mt-6 max-w-3xl text-sm leading-6 text-blue-100">La version française est lancée progressivement : la page d'accueil et le calculateur hypothécaire sont accessibles en français. Les autres outils restent en anglais pour le moment.</p>
+    <p className="mt-6 max-w-3xl text-sm leading-6 text-blue-100">La version française est lancée progressivement : l'hypothèque, les droits CELI et l'impôt sur le revenu sont accessibles en français. Les outils REER et CELIAPP restent en anglais pour le moment.</p>
    </div>
   </section>
   <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-   <p className="eft-eyebrow">Repères nationaux pour 2026</p>
+   <p className="eft-eyebrow">Repères nationaux pour 2026 et 2027</p>
    <h2 className="mt-2 text-3xl font-bold text-primary dark:text-white">Comprendre les plafonds de cotisation</h2>
    <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">Ces plafonds publiés ne représentent pas nécessairement vos droits personnels. Consultez votre historique et les renseignements de l'Agence du revenu du Canada (ARC) avant de cotiser.</p>
    <div className="mt-6 grid gap-4 sm:grid-cols-3">
     {[
      {label:"Plafond annuel du CELI en 2026",value:REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit,note:"Les droits personnels dépendent notamment de votre historique."},
      {label:"Plafond REER en dollars pour 2026",value:REGISTERED_ACCOUNT_LIMITS.rrspMaxContribution2026,note:"Le montant déductible dépend de vos propres droits REER."},
+     {label:"Plafond annuel du CELI en 2027",value:TFSA_ANNUAL_LIMITS[2027],note:"Applicable à compter du 1er janvier 2027."},
+     {label:"Plafond REER en dollars pour 2027",value:REGISTERED_ACCOUNT_LIMITS.rrspMaxContribution2027,note:"Ce plafond ne correspond pas nécessairement à votre maximum déductible."},
      {label:"Plafond annuel du CELIAPP",value:REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit,note:"Des conditions d'admissibilité et de report s'appliquent."}
     ].map(card=><div key={card.label} className="eft-surface p-5"><p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{card.label}</p><p className="eft-metric mt-2 text-3xl font-extrabold text-primary dark:text-white">{money.format(card.value)}</p><p className="mt-2 text-xs leading-6 text-slate-500 dark:text-slate-400">{card.note}</p></div>)}
    </div>

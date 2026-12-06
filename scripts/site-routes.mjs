@@ -7,6 +7,8 @@ export const STATIC_ROUTES = [
   { route: "/fr", sourcePath: "src/pages/fr/FrenchHome.jsx", group: "pages" },
   { route: "/fr/outils", sourcePath: "src/pages/fr/FrenchTools.jsx", group: "pages" },
   { route: "/fr/outils/calculateur-hypothecaire", sourcePath: "src/pages/fr/FrenchMortgageCalculator.jsx", group: "pages" },
+  { route: "/fr/outils/calculateur-impot-revenu", sourcePath: "src/pages/fr/FrenchIncomeTaxCalculator.jsx", group: "pages" },
+  { route: "/fr/outils/calculateur-droits-celi", sourcePath: "src/pages/fr/FrenchTfsaRoomCalculator.jsx", group: "pages" },
   { route: "/tools", sourcePath: "src/pages/ToolsPage.jsx", group: "pages" },
   { route: "/blog", sourcePath: "src/pages/Blog.jsx", group: "pages" },
   { route: "/blog/investing", sourcePath: "src/pages/InvestingCategory.jsx", group: "pages" },
