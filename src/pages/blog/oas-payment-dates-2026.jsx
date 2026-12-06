@@ -116,8 +116,8 @@ export default function OASPaymentDates2026() {
                 ["OAS pension (ages 65–74)", "$762.50", "$9,150"],
                 ["OAS pension (ages 75+, 10% increase)", "$838.75", "$10,065"],
                 ["Guaranteed Income Supplement — Single", "$1,138.90", "$13,667"],
-                ["GIS — Spouse/partner on OAS", "$685.56", "$8,227"],
-                ["GIS — Spouse/partner not on OAS", "$1,138.90", "$13,667"],
+                ["GIS — Spouse/partner receives full OAS or Allowance", "$685.56", "$8,227"],
+                ["GIS — Spouse/partner receives neither OAS nor Allowance", "$1,138.90", "$13,667"],
                 ["Allowance (ages 60–64)", "$1,448.06", "$17,377"],
                 ["Allowance for the Survivor", "$1,726.18", "$20,714"],
               ].map(([type, monthly, annual]) => (
@@ -177,7 +177,7 @@ export default function OASPaymentDates2026() {
           <li>Illustrative break-even age: about 83.9 (ignoring taxes, GIS, indexation and investment returns)</li>
         </ul>
         <p>
-          Deferring makes sense if you're healthy, still working, and don't need the income immediately. It's especially powerful combined with RRSP drawdown in your early 60s to reduce future OAS clawback risk.
+          Deferral may suit some people, but GIS cannot be received while OAS is deferred. Review household eligibility, tax and cash flow before deciding.
         </p>
 
         <h2>GIS: The Hidden Benefit</h2>
