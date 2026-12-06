@@ -610,7 +610,7 @@ export default function DividendCalculator() {
           <h1 className="eft-display break-words text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">ETF income and dividend simulator</h1>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for planning assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
-            Compare popular Canadian dividend ETFs, test a custom yield assumption, and see how much capital and reinvestment it may take to reach practical income goals inside a TFSA, RRSP or taxable account (RRSP results are before withdrawal tax).
+            Compare popular Canadian dividend ETFs, test a custom yield assumption, and see how much capital and reinvestment it may take to reach practical income goals inside a TFSA, RRSP or taxable account (RRSP results are before withdrawal tax). For actual distribution taxes, use the dedicated <a className="font-semibold underline" href="/tools/dividend-tax-calculator">Canadian dividend tax calculator</a>.
           </p>
 
           <div className="mt-6">
