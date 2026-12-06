@@ -41,6 +41,7 @@ const article = {
     ],
   },
   quickTools: [
+    {label:"TFSA vs RRSP calculator",href:"/tools/tfsa-vs-rrsp-calculator",description:"Compare after-tax balances using equal net savings costs."},
     {label:"Income tax calculator",href:"/tools/income-tax-calculator",description:"Estimate tax before and after an eligible RRSP deduction using progressive brackets."},
     {label:"TFSA vs RRSP vs FHSA decision tool",href:"/tools/account-decision-tool",description:"Compare account priorities based on your savings goal."},
     { label: "FHSA calculator", href: "/tools/fhsa-calculator", description: "Estimate your deduction and first-home contribution room." },

@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import SEO from '../../components/SEO';
 import BlogHero from '../../components/BlogHero';
 import TLDRBox from '../../components/TLDRBox';
@@ -34,7 +35,7 @@ function formatCurrency(value, digits = 0) {
   });
 }
 
-const tfsaCumulativeRoom2026 = Object.values(TFSA_ANNUAL_LIMITS).reduce((sum, amount) => sum + amount, 0);
+const tfsaCumulativeRoom2026 = Object.entries(TFSA_ANNUAL_LIMITS).filter(([year])=>Number(year)<=2026).reduce((sum, [,amount]) => sum + amount, 0);
 
 const COMPARISON_ROWS = [
   {
@@ -90,7 +91,7 @@ const SCENARIOS = [
     income: '$90,000 income example',
     takeaway: 'This is often the use-both zone',
     body: 'At this level, the RRSP deduction starts to matter more, but the TFSA still solves a different problem. Many Canadians in this range use the RRSP for meaningful deduction planning and keep the TFSA active for tax-free long-term growth and optional withdrawals.',
-    nextMove: 'Run both the TFSA and RRSP tools with the same contribution amount before choosing a one-account answer.',
+    nextMove: 'Use the equal-net-cost comparison calculator rather than comparing equal gross deposits.',
   },
   {
     income: '$120,000 income example',
@@ -142,7 +143,7 @@ export default function TFSAvsRRSPCanada2026() {
         description="Compare TFSA vs RRSP in Canada for 2026, including tax treatment, contribution strategy, and which account to prioritize based on income and goals."
         url="https://easyfinancetools.com/blog/tfsa-vs-rrsp-canada-2026"
         datePublished="2026-04-23"
-        dateModified="2026-04-23"
+        dateModified="2026-12-06"
         imageUrl={ARTICLE_IMAGE}
       />
       <FAQSchema faqs={FAQS} />
@@ -151,7 +152,7 @@ export default function TFSAvsRRSPCanada2026() {
         icon="TFSA"
         category="TFSA | RRSP | Investing"
         title="TFSA vs RRSP in Canada (2026): Which Should You Max First?"
-        date="April 23, 2026"
+        date="Updated December 6, 2026"
         readTime="11 min read"
         gradient="from-blue-500 to-indigo-700"
         slug={ARTICLE_SLUG}
@@ -168,6 +169,7 @@ export default function TFSAvsRRSPCanada2026() {
           ]}
         />
 
+        <div className="my-6 rounded-xl border border-slate-200 p-4 dark:border-slate-700"><Link to="/tools/tfsa-vs-rrsp-calculator" className="font-bold text-secondary underline">Compare TFSA vs RRSP with the same out-of-pocket savings</Link><p className="mt-2 text-sm">Use progressive tax estimates, your personal room and a future withdrawal tax assumption.</p></div>
         <article className="prose prose-lg prose-neutral max-w-none dark:prose-invert">
           <p className="lead">
             This is one of the highest-leverage account decisions in Canadian investing. The wrong default can leave you with less flexibility, a weaker deduction, or a lot of money in the right account for the wrong job.
