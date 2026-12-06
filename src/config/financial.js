@@ -158,6 +158,10 @@ export const RRSP_RULES = {
   deductionDeadlineLabel: 'March 2, 2026',
   homeBuyersPlanWithdrawalLimit: 60000,
   homeBuyersPlanRepaymentYears: 15,
+  // CRA temporary repayment relief: first withdrawals 2022–2028 inclusive.
+  homeBuyersPlanGraceStartYear: 2022,
+  homeBuyersPlanGraceEndYear: 2028,
+  homeBuyersPlanGraceYears: 5,
 };
 
 export const GIC_COMPOUNDING_OPTIONS = [
