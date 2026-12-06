@@ -15,10 +15,11 @@ import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { calculateTfsaRoomFromTotals } from "../../lib/tfsaRoomEstimate.mjs";
 
 const canonical = "https://easyfinancetools.com/blog/tfsa-contribution-room-calculator";
-const pageTitle = "TFSA Contribution Room Calculator: Check Your 2026 & 2027 Limit + Carryforward";
-const metaDescription = "Estimate TFSA contribution room for 2026 and 2027, carryforward, withdrawals, and overcontribution risk, then verify against CRA My Account and your own records.";
+const pageTitle = "TFSA Contribution Room Calculator Canada: 2026 & 2027";
+const metaDescription = "Calculate your remaining TFSA contribution room in Canada for 2026 or 2027 using your age, residency, deposits and withdrawals. Free, no signup.";
 
 const faqs = [
+  { q:"What is the maximum cumulative TFSA room for 2027?", a:`${formatCurrency(getTfsaAccruedRoom(2009,2027))} on January 1, 2027, if you were eligible every year since 2009 and never contributed. Personal room differs with age, tax residency and transaction history.` },
   {
     q: "What is the TFSA contribution limit for 2026?",
     a: "The 2026 TFSA annual dollar limit is $7,000; the 2027 limit is $7,500. Your available room may be higher or lower because unused room carries forward and prior-year withdrawals can be added back.",
@@ -75,11 +76,14 @@ function FlagshipRoomCalculator() {
   const [currentYearContributions, setCurrentYearContributions] = useState("0");
 
   const result = useMemo(() => {
-    const eligibleYear = Math.max(2009, asNumber(birthYear) + 18, asNumber(residentSince));
+    const birth=asNumber(birthYear), resident=asNumber(residentSince);
+    const eligibleYear=Math.max(2009,birth+18,resident);
+    const valid=Number.isInteger(birth)&&Number.isInteger(resident)&&birth>=1900&&birth<=roomYear&&resident>=1900&&resident<=roomYear;
+    const eligible=valid&&eligibleYear<=roomYear;
     const accruedRoom = getTfsaAccruedRoom(eligibleYear, roomYear);
     const {usedRoom,estimatedRoom,excess} = calculateTfsaRoomFromTotals({accruedRoom,priorContributions:asNumber(totalContributions),currentContributions:asNumber(currentYearContributions),restoredWithdrawals:asNumber(priorWithdrawals)});
     const penaltyEstimate = excess * 0.01;
-    return { eligibleYear, accruedRoom, usedRoom, estimatedRoom, excess, penaltyEstimate };
+    return { eligibleYear, accruedRoom, usedRoom, estimatedRoom, excess, penaltyEstimate,valid,eligible };
   }, [roomYear, birthYear, currentYearContributions, priorWithdrawals, residentSince, totalContributions]);
 
   return (
@@ -98,7 +102,8 @@ function FlagshipRoomCalculator() {
           <InputField label={`Withdrawals before ${roomYear}`} value={priorWithdrawals} onChange={setPriorWithdrawals} help="Withdrawals from prior calendar years are generally restored." />
           <InputField label={`${roomYear} contributions already made`} value={currentYearContributions} onChange={setCurrentYearContributions} help="Include only deposits made or planned in the selected year; do not repeat earlier deposits." />
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-gray-900">
+        <div id="tfsa-room-estimate-results" aria-live="polite" className="rounded-2xl bg-white p-5 shadow-sm dark:bg-gray-900">
+          {!result.valid?<p role="alert" className="text-sm">Enter valid birth and Canadian tax-residency years no later than the selected year.</p>:!result.eligible?<p role="status" className="text-sm">You are not yet eligible to accumulate TFSA room in the selected year.</p>:<>
           <p className="text-sm font-bold text-slate-500 dark:text-slate-400">Estimated available room</p>
           <p className="mt-2 text-4xl font-black text-primary dark:text-accent">{formatCurrency(result.estimatedRoom)}</p>
           <dl className="mt-5 space-y-3 text-sm">
@@ -111,7 +116,7 @@ function FlagshipRoomCalculator() {
             <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm leading-6 text-amber-900 dark:bg-amber-950/40 dark:text-amber-100">
               This estimate shows a possible excess. CRA can assess a 1% monthly tax on excess TFSA amounts while they remain in the account.
             </p>
-          ) : null}
+          ) : null}</>}
         </div>
       </div>
     </section>
@@ -131,7 +136,7 @@ export default function TFSAContributionRoomCalculatorPage() {
   return (
     <main className="bg-white dark:bg-gray-950">
       <SEO
-        title="TFSA Contribution Room Calculator (2026 & 2027 CRA Limits)"
+        title="TFSA Contribution Room Calculator Canada 2026 & 2027"
         description={metaDescription}
         canonical={canonical}
         type="article"
@@ -152,15 +157,17 @@ export default function TFSAContributionRoomCalculatorPage() {
         ]}
       />
 
-      <section className="border-b bg-slate-50 px-4 py-16 dark:border-slate-800 dark:bg-slate-900/40">
+      <section className="border-b bg-slate-50 px-4 py-8 dark:border-slate-800 dark:bg-slate-900/40 sm:py-12">
         <div className="mx-auto max-w-5xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">TFSA room Canada</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight text-primary dark:text-accent md:text-6xl">
-            TFSA Contribution Room Calculator: Check Your 2026 & 2027 Limit + Carryforward
+            TFSA Contribution Room Calculator Canada
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-            Estimate your TFSA room using the selected year's annual limit, carryforward, withdrawals, and current-year contributions, then learn what could make the estimate differ from CRA My Account.
+            Estimate your remaining TFSA room for 2026 or 2027, including unused room and restored withdrawals. No signup required.
           </p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p className="text-xs font-semibold">2026 annual limit · maximum accumulated room*</p><p className="mt-1 text-xl font-bold">{formatCurrency(TFSA_ANNUAL_LIMITS[2026])} · {formatCurrency(getTfsaAccruedRoom(2009,2026))}</p></div><div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p className="text-xs font-semibold">2027 annual limit · maximum accumulated room*</p><p className="mt-1 text-xl font-bold">{formatCurrency(TFSA_ANNUAL_LIMITS[2027])} · {formatCurrency(getTfsaAccruedRoom(2009,2027))}</p></div></div><p className="mt-2 text-xs text-slate-600 dark:text-slate-300">*For someone eligible every year since 2009 who has never contributed, as of January 1 of the selected year.</p>
+          <a href="#tfsa-room-estimate" className="mt-4 inline-block font-bold text-secondary underline">Calculate my contribution room ↓</a>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
             <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Last updated December 6, 2026</span>
             <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">2026 and published 2027 limits</span>
@@ -169,7 +176,7 @@ export default function TFSAContributionRoomCalculatorPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 py-10">
+      <div id="tfsa-room-estimate" className="mx-auto max-w-5xl scroll-mt-24 px-4 py-6">
         <FlagshipRoomCalculator />
       </div>
 
@@ -191,6 +198,9 @@ export default function TFSAContributionRoomCalculatorPage() {
             </p>
           </Section>
 
+          <Section title="TFSA contribution room formula">
+            <p>Estimated remaining room equals the total annual limits for eligible years, minus contributions before the selected year, plus withdrawals restored by January 1, minus contributions already made during the selected year. Do not count the same contribution twice. This simplified formula assumes continuous eligibility and does not reconstruct historical excess contributions.</p>
+          </Section>
           <Section title="How carryforward works">
             <p>
               Unused TFSA room carries forward indefinitely while the TFSA rules apply. If you had $4,000 of unused room at the end of 2025, the 2026 annual limit would be added on January 1, 2026. If the 2026 annual limit is $7,000, that simple example would start the year with $11,000 of room before considering any withdrawals from 2025.

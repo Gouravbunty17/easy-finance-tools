@@ -9,16 +9,19 @@ import SourceVerificationBlock from "../../components/SourceVerificationBlock";
 import RelatedContent from "../../components/RelatedContent";
 import EducationalDisclaimer from "../../components/EducationalDisclaimer";
 import InlineSourceTrust from "../../components/InlineSourceTrust";
-import { CANADIAN_PROVINCES, FHSA_TAX_BRACKETS, getEstimatedMarginalTaxRate } from "../../config/financial";
+import { CANADIAN_PROVINCES } from "../../config/financial";
+import { estimateRrspWithdrawal } from "../../lib/rrspWithdrawalEstimate.mjs";
 import { retirementOfficialSources, rrspOfficialSources, taxOfficialSources, tfsaOfficialSources } from "../../config/officialSources";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 
 const canonical = "https://easyfinancetools.com/blog/rrsp-withdrawal-tax-calculator";
-const pageTitle = "RRSP Withdrawal Tax Calculator: What You Actually Keep After Tax";
+const pageTitle = "RRSP Withdrawal Tax Calculator Canada: 2026 & 2027";
 const metaDescription =
-  "Estimate how much of an RRSP withdrawal you may keep after Canadian income tax, withholding, province, income, and marginal-rate caveats.";
+  "Calculate RRSP withdrawal tax and cash after withholding in Canada. Compare 2026 and 2027 tax estimates, including Quebec withholding, by income and province.";
 
 const rrspWithdrawalSources = [
+  { label:"CRA: Tax rates on withdrawals",body:"Federal lump-sum withholding rates for Canadian residents.",href:"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/making-withdrawals/tax-rates-on-withdrawals.html" },
+  { label:"Revenu Québec: Payments from an RRSP",body:"Quebec income-tax withholding on ordinary single RRSP payments.",href:"https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/calculating-source-deductions-and-contributions/special-cases-source-deductions-and-employer-contributions/payments-from-an-rrsp-a-vrsp-a-prpp-or-a-rrif/" },
   {
     label: "CRA: RRSP withdrawals",
     body: "Official CRA guidance on making withdrawals from RRSPs and related plans.",
@@ -33,6 +36,7 @@ const rrspWithdrawalSources = [
 ];
 
 const faqs = [
+  {q:"How much tax is withheld on a $20,000 RRSP withdrawal?",a:"For a regular lump sum paid to a Canadian resident, standard withholding outside Quebec is 30%, or $6,000; combined Quebec withholding is generally 29%, or $5,800. Final tax depends on total income and applicable rules."},
   {
     q: "Is an RRSP withdrawal added to taxable income in Canada?",
     a: "Yes. A regular RRSP withdrawal is generally taxable income in the year you withdraw it, except for specific programs such as the Home Buyers' Plan or Lifelong Learning Plan when their rules are met.",
@@ -65,36 +69,6 @@ function formatCurrency(value) {
 
 function formatPercent(value) {
   return `${(Number(value || 0) * 100).toFixed(1)}%`;
-}
-
-function estimateCombinedTax(province, income) {
-  const brackets = FHSA_TAX_BRACKETS[province] || FHSA_TAX_BRACKETS.ON;
-  const safeIncome = Math.max(0, Number(income || 0));
-  return brackets.reduce((tax, [low, high, rate]) => {
-    if (safeIncome <= low) return tax;
-    return tax + Math.max(0, Math.min(safeIncome, high) - low) * rate;
-  }, 0);
-}
-
-function estimateDefaultWithholding(withdrawal, province) {
-  const safeWithdrawal = Math.max(0, Number(withdrawal || 0));
-  if (safeWithdrawal === 0) return { rate: 0, amount: 0, note: "No withdrawal entered." };
-
-  if (province === "QC") {
-    const rate = safeWithdrawal <= 5000 ? 0.05 : safeWithdrawal <= 15000 ? 0.1 : 0.15;
-    return {
-      rate,
-      amount: safeWithdrawal * rate,
-      note: "Quebec RRSP withdrawals can involve separate federal and Quebec source deductions. Use your provider's estimate if available.",
-    };
-  }
-
-  const rate = safeWithdrawal <= 5000 ? 0.1 : safeWithdrawal <= 15000 ? 0.2 : 0.3;
-  return {
-    rate,
-    amount: safeWithdrawal * rate,
-    note: "Common non-Quebec lump-sum withholding estimate: 10%, 20%, or 30% based on withdrawal size.",
-  };
 }
 
 function InputField({ label, value, onChange, help, suffix, optional = false }) {
@@ -137,29 +111,16 @@ function ResultMetric({ label, value, tone = "default", help }) {
 
 function RRSPWithdrawalCalculator() {
   const [province, setProvince] = useState("ON");
+  const [year,setYear]=useState(2026);
   const [withdrawalAmount, setWithdrawalAmount] = useState("20000");
   const [annualIncome, setAnnualIncome] = useState("65000");
   const [age, setAge] = useState("45");
   const [withholdingOverride, setWithholdingOverride] = useState("");
 
   const result = useMemo(() => {
-    const withdrawal = Math.max(0, asNumber(withdrawalAmount));
-    const incomeBefore = Math.max(0, asNumber(annualIncome));
-    const userAge = Math.max(0, asNumber(age));
-    const incomeAfter = incomeBefore + withdrawal;
-    const taxBefore = estimateCombinedTax(province, incomeBefore);
-    const taxAfter = estimateCombinedTax(province, incomeAfter);
-    const taxImpact = Math.max(0, taxAfter - taxBefore);
-    const keptAfterEstimatedTax = Math.max(0, withdrawal - taxImpact);
-    const effectiveTaxRate = withdrawal > 0 ? taxImpact / withdrawal : 0;
-    const marginalBefore = getEstimatedMarginalTaxRate(province, incomeBefore);
-    const marginalAfter = getEstimatedMarginalTaxRate(province, incomeAfter);
-    const defaultWithholding = estimateDefaultWithholding(withdrawal, province);
-    const overrideValue = withholdingOverride === "" ? null : Math.max(0, asNumber(withholdingOverride));
-    const withholdingUsed = overrideValue ?? defaultWithholding.amount;
-    const cashAfterWithholding = Math.max(0, withdrawal - withholdingUsed);
-    const possibleBalanceDue = Math.max(0, taxImpact - withholdingUsed);
-    const possibleOverwithheld = Math.max(0, withholdingUsed - taxImpact);
+    const userAge=Math.max(0,asNumber(age));
+    const estimate=estimateRrspWithdrawal({withdrawal:asNumber(withdrawalAmount),otherTaxableIncome:asNumber(annualIncome),province,year,withholdingOverride:withholdingOverride===""?null:asNumber(withholdingOverride)});
+    const defaultWithholding={...estimate.defaultWithholding,note:province==="QC"?"Standard Quebec lump-sum estimate combines federal 5%, 10% or 15% with Quebec 14% withholding. Confirm your provider's deductions.":"Standard non-Quebec lump-sum withholding: 10%, 20% or 30%. Final tax can differ."};
     const ageNote =
       userAge >= 71
         ? "At 71+, RRIF conversion and minimum-withdrawal rules may matter more than a one-time RRSP estimate."
@@ -167,23 +128,8 @@ function RRSPWithdrawalCalculator() {
           ? "At 65+, also consider income-tested benefits, pension credits, OAS recovery tax exposure, and RRIF timing."
           : "Before retirement, an RRSP withdrawal can permanently reduce tax-deferred compounding room.";
 
-    return {
-      withdrawal,
-      incomeBefore,
-      incomeAfter,
-      taxImpact,
-      keptAfterEstimatedTax,
-      effectiveTaxRate,
-      marginalBefore,
-      marginalAfter,
-      defaultWithholding,
-      withholdingUsed,
-      cashAfterWithholding,
-      possibleBalanceDue,
-      possibleOverwithheld,
-      ageNote,
-    };
-  }, [age, annualIncome, province, withholdingOverride, withdrawalAmount]);
+    return {...estimate,defaultWithholding,ageNote};
+  }, [age, annualIncome, province, year,withholdingOverride, withdrawalAmount]);
 
   const withholdingWarning =
     result.possibleBalanceDue > 100
@@ -199,7 +145,7 @@ function RRSPWithdrawalCalculator() {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:text-emerald-300">RRSP withdrawal estimate</p>
           <h2 className="mt-2 text-3xl font-bold text-primary dark:text-accent">Estimate what you may keep after tax</h2>
           <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700 dark:text-slate-300">
-            This compares estimated combined federal/provincial tax before and after the withdrawal. It is a planning estimate, not a tax filing calculation.
+            This estimates progressive federal and provincial income tax before and after a regular taxable lump-sum withdrawal. Select 2026 or the 2027 preview. Other taxable income is assumed equal to net income before the withdrawal; basic personal credits and selected provincial adjustments only. No payroll contributions are assessed on RRSP withdrawals.
           </p>
         </div>
         <Link
@@ -228,19 +174,20 @@ function RRSPWithdrawalCalculator() {
                 className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-slate-200 bg-white px-4 text-base font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 {CANADIAN_PROVINCES.map((item) => (
-                  <option key={item.value} value={item.value}>{item.label}</option>
+                  <option key={item.value} value={item.value} disabled={year===2027&&item.value==="QC"}>{item.label}</option>
                 ))}
               </select>
             </div>
+            <div><label htmlFor="rrsp-withdrawal-year" className="block text-sm font-bold">Tax year</label><select id="rrsp-withdrawal-year" value={year} onChange={e=>setYear(Number(e.target.value))} className="mt-2 min-h-[48px] w-full rounded-xl border-2 border-slate-200 px-4 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></div>
             <InputField label="Age" value={age} onChange={setAge} help="Used for retirement-context warnings only." />
             <InputField label="RRSP withdrawal amount" value={withdrawalAmount} onChange={setWithdrawalAmount} help="The gross amount you plan to withdraw." />
-            <InputField label="Annual income before withdrawal" value={annualIncome} onChange={setAnnualIncome} help="Employment, pension, self-employment, and other taxable income before this RRSP withdrawal." />
+            <InputField label="Other taxable income before withdrawal" value={annualIncome} onChange={setAnnualIncome} help="Enter taxable income after existing deductions, excluding this withdrawal; assumed equal to net income for income-tested credits." />
             <div className="sm:col-span-2">
               <InputField
                 label="Withholding estimate"
                 value={withholdingOverride}
                 onChange={setWithholdingOverride}
-                help={`Leave blank to use the built-in estimate. Current automatic estimate: ${formatCurrency(result.defaultWithholding.amount)} (${formatPercent(result.defaultWithholding.rate)}).`}
+                help={`Leave blank to use the built-in estimate. Enter the combined amount withheld by your provider (capped at the withdrawal). Current automatic estimate: ${formatCurrency(result.defaultWithholding.amount)} (${formatPercent(result.defaultWithholding.rate)}).`}
                 optional
               />
             </div>
@@ -260,7 +207,7 @@ function RRSPWithdrawalCalculator() {
           <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5 text-sm leading-7 text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/20 dark:text-amber-100">
             <p className="font-bold">Withholding tax warning</p>
             <p className="mt-2">{withholdingWarning}</p>
-            <p className="mt-2">Marginal-rate caveat: this estimate moves from about {formatPercent(result.marginalBefore)} to {formatPercent(result.marginalAfter)} at the entered income levels. Credits, deductions, benefit clawbacks, Quebec rules, and other income can change the real answer.</p>
+            <p className="mt-2">Nominal combined bracket-rate illustration: this estimate moves from about {formatPercent(result.marginalBefore)} to {formatPercent(result.marginalAfter)} at the entered income levels. Credits, deductions, benefit clawbacks, Quebec rules, and other income can change the real answer.</p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm leading-7 text-slate-700 dark:border-slate-700 dark:bg-gray-900 dark:text-slate-300">
             <p className="font-bold text-primary dark:text-accent">What this result means</p>
@@ -292,7 +239,7 @@ export default function RRSPWithdrawalTaxCalculatorPage() {
   return (
     <main className="bg-white dark:bg-gray-950">
       <SEO
-        title="RRSP Withdrawal Tax Calculator Canada | EasyFinanceTools"
+        title="RRSP Withdrawal Tax Calculator Canada 2026 & 2027"
         description={metaDescription}
         canonical={canonical}
         type="article"
@@ -303,7 +250,7 @@ export default function RRSPWithdrawalTaxCalculatorPage() {
         description={metaDescription}
         url={canonical}
         datePublished="2026-05-24"
-        dateModified="2026-05-24"
+        dateModified="2026-12-06"
         breadcrumbs={breadcrumbs}
       />
       <FAQSchema faqs={faqs} />
@@ -313,13 +260,13 @@ export default function RRSPWithdrawalTaxCalculatorPage() {
         <div className="mx-auto max-w-6xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">RRSP withdrawal tax calculator</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight text-primary dark:text-accent md:text-6xl">
-            RRSP Withdrawal Tax Calculator: What You Actually Keep After Tax
+            RRSP Withdrawal Tax Calculator Canada
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
             Estimate how a Canadian RRSP withdrawal may change taxable income, withholding, and after-tax cash before you pull money out of a registered retirement account.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Last updated May 24, 2026</span>
+            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Last updated December 6, 2026</span>
             <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Reviewed against CRA source material</span>
             <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Educational tax estimate only</span>
           </div>
@@ -354,6 +301,9 @@ export default function RRSPWithdrawalTaxCalculatorPage() {
           </Section>
 
           <Section title="RRSP withholding tax vs actual tax owed">
+            <p>For a regular lump-sum withdrawal by a Canadian resident, the standard rates are below. Quebec combines reduced federal withholding with the province’s 14% withholding on ordinary single RRSP payments. The rate applies to the full payment, not only the portion in each band.</p>
+            <div className="not-prose overflow-x-auto"><table className="w-full text-sm"><thead><tr><th className="p-2 text-left">Withdrawal</th><th className="p-2">Outside Quebec</th><th className="p-2">Quebec combined</th></tr></thead><tbody>{[["Up to $5,000","10%","19%"],["Over $5,000 to $15,000","20%","24%"],["Over $15,000","30%","29%"]].map(row=><tr key={row[0]} className="border-t">{row.map((cell,i)=><td key={i} className="p-2">{cell}</td>)}</tr>)}</tbody></table></div>
+            <p>For example, a regular $20,000 withdrawal outside Quebec usually has $6,000 withheld, leaving $14,000 initially; Quebec combined withholding is typically $5,800, leaving $14,200. Neither figure represents final tax. <a href={rrspWithdrawalSources[0].href}>CRA withholding rates</a> · <a href={rrspWithdrawalSources[1].href}>Revenu Québec withholding rules</a>.</p>
             <p>
               Withholding tax is the amount taken at source when the RRSP issuer processes the withdrawal. It helps prepay tax, but it does not settle the tax bill. Your actual tax is determined when you file your return and combine all income, deductions, credits, and province or territory rules.
             </p>
@@ -457,11 +407,11 @@ export default function RRSPWithdrawalTaxCalculatorPage() {
         <aside className="space-y-6">
           <ContributorReviewBox />
           <SourceVerificationBlock
-            lastUpdated="May 24, 2026"
-            verifiedFor="2026 Canadian RRSP withdrawal planning"
+            lastUpdated="December 6, 2026"
+            verifiedFor="2026 rules and published 2027 tax preview (excluding Quebec 2027)"
             sources={rrspWithdrawalSources}
             checked={["Regular RRSP withdrawal taxability", "Withholding-vs-final-tax caveat", "Province and income sensitivity", "TFSA comparison caveats"]}
-            limitations={["This estimate uses simplified combined federal/provincial marginal rates and does not calculate every credit, deduction, benefit clawback, Quebec source deduction, or household tax interaction.", "Verify large or complex withdrawals with CRA guidance, tax software, or a qualified tax professional."]}
+            limitations={["The progressive estimate uses basic personal credits and selected provincial adjustments. It excludes benefit clawbacks, other personal credits, AMT, spousal attribution, non-resident withholding and special withdrawal programs.", "Verify large or complex withdrawals with CRA guidance, tax software, or a qualified tax professional."]}
           />
           <EducationalDisclaimer compact />
         </aside>
