@@ -12,6 +12,7 @@ import EducationalDisclaimer from "../../components/EducationalDisclaimer";
 import { REGISTERED_ACCOUNT_LIMITS, TFSA_ANNUAL_LIMITS, getTfsaAccruedRoom } from "../../config/financial";
 import { tfsaOfficialSources } from "../../config/officialSources";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
+import { calculateTfsaRoomFromTotals } from "../../lib/tfsaRoomEstimate.mjs";
 
 const canonical = "https://easyfinancetools.com/blog/tfsa-contribution-room-calculator";
 const pageTitle = "TFSA Contribution Room Calculator: Check Your 2026 & 2027 Limit + Carryforward";
@@ -76,9 +77,7 @@ function FlagshipRoomCalculator() {
   const result = useMemo(() => {
     const eligibleYear = Math.max(2009, asNumber(birthYear) + 18, asNumber(residentSince));
     const accruedRoom = getTfsaAccruedRoom(eligibleYear, roomYear);
-    const usedRoom = Math.max(0, asNumber(totalContributions)) + Math.max(0, asNumber(currentYearContributions)) - Math.max(0, asNumber(priorWithdrawals));
-    const estimatedRoom = Math.max(0, accruedRoom - usedRoom);
-    const excess = Math.max(0, usedRoom - accruedRoom);
+    const {usedRoom,estimatedRoom,excess} = calculateTfsaRoomFromTotals({accruedRoom,priorContributions:asNumber(totalContributions),currentContributions:asNumber(currentYearContributions),restoredWithdrawals:asNumber(priorWithdrawals)});
     const penaltyEstimate = excess * 0.01;
     return { eligibleYear, accruedRoom, usedRoom, estimatedRoom, excess, penaltyEstimate };
   }, [roomYear, birthYear, currentYearContributions, priorWithdrawals, residentSince, totalContributions]);
