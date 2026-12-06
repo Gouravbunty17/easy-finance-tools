@@ -202,6 +202,7 @@ const CORE_CALCULATOR_PATHS = [
   { name: "Canadian income tax calculator", job: "Estimate federal and provincial taxes using 2026 planning assumptions.", href: "/tools/income-tax-calculator", badge: "Taxes" },
   { name: "TFSA calculator", job: "Explore contribution room, withdrawal timing, and possible tax-free growth.", href: "/tools/tfsa-calculator", badge: "Registered accounts" },
   { name: "RRSP calculator", job: "Compare a deduction, indicative refund, and retirement contributions.", href: "/tools/rrsp-calculator", badge: "Registered accounts" },
+  { name: "TFSA vs RRSP calculator", job: "Compare retirement values at the same net savings cost.", href: "/tools/tfsa-vs-rrsp-calculator", badge: "Registered accounts" },
   { name: "Mortgage payment calculator", job: "Compare rates, payment amounts, amortization and borrowing costs.", href: "/tools/mortgage-calculator", badge: "Housing" },
   { name: "FHSA calculator", job: "Model eligible first-home savings and related contribution scenarios.", href: "/tools/fhsa-calculator", badge: "First home" },
   { name: "Dividend income calculator", job: "Explore annual yield, estimated monthly cash flow and DRIP scenarios.", href: "/tools/dividend-calculator", badge: "Investing" },
