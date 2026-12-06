@@ -61,6 +61,7 @@ export const TOOL_ROUTES = [
   { route: "/tools/ai-cost-calculator", sourcePath: "src/pages/tools/AICostCalculator.jsx", group: "tools" },
   { route: "/tools/tfsa-calculator", sourcePath: "src/pages/tools/TFSACalculator.jsx", group: "tools" },
   { route: "/tools/rrsp-calculator", sourcePath: "src/pages/tools/RRSPCalculator.jsx", group: "tools" },
+  { route: "/tools/tfsa-vs-rrsp-calculator", sourcePath: "src/pages/tools/TfsaRrspCalculator.jsx", group: "tools" },
   { route: "/tools/dividend-calculator", sourcePath: "src/pages/tools/DividendCalculator.jsx", group: "tools" },
   { route: "/tools/budget-tracker", sourcePath: "src/pages/tools/BudgetTracker.jsx", group: "tools" },
   { route: "/tools/investment-tracker", sourcePath: "src/pages/tools/InvestmentTracker.jsx", group: "tools" },
