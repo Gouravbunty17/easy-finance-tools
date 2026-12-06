@@ -14,6 +14,8 @@ const CASES = [
   {slug:"rrsp",path:"/tools/rrsp-calculator",input:"#rrsp-planned-annual-contribution",value:"1500",result:"#rrsp-quick-results",advanced:"Retirement projections",advancedField:"#rrsp-current-rrsp-balance"},
   {slug:"mortgage",path:"/tools/mortgage-calculator",input:"#mortgage-home-price",value:"450000",result:"#mortgage-quick-results",advanced:"More payment options",advancedField:"#mortgage-payment-frequency"},
   {slug:"french-mortgage",path:"/fr/outils/calculateur-hypothecaire",input:"#fr-home-price",value:"450000",result:"#fr-mortgage-results"},
+  {slug:"french-tax",path:"/fr/outils/calculateur-impot-revenu",input:"#fr-tax-income",value:"112000",result:"#fr-tax-results"},
+  {slug:"french-tfsa-room",path:"/fr/outils/calculateur-droits-celi",input:"#fr-tfsa-birth",value:"1995",result:"#fr-tfsa-results"},
   {slug:"fhsa",path:"/tools/fhsa-calculator",input:"#fhsa-planned-annual-contribution",value:"1500",result:"#fhsa-quick-results"},
   {slug:"income-tax",path:"/tools/income-tax-calculator",input:'input[type="number"]',value:"112000",result:"#income-tax-quick-results",advanced:"Published 2026 / 2027 limits",advancedField:"#tax-year-reference"}
 ];
