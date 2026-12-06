@@ -49,6 +49,7 @@ import {
 import { dividendTaxOfficialSources, tfsaOfficialSources } from '../../config/officialSources';
 import { trackToolCalculate, trackToolStart } from '../../lib/analytics';
 import { asNumber, parseNumericInput } from '../../lib/numericInputs';
+import { distributionTaxAssumption, distributionReporting } from '../../lib/dividendTaxEstimate.mjs';
 
 ChartJS.register(CategoryScale, Filler, Legend, LineElement, LinearScale, PointElement, Tooltip);
 
@@ -90,7 +91,10 @@ function buildDividendInitialState(initialValues = {}) {
     years: initialValues.years ?? DEFAULT_ASSUMPTIONS.etfIncome.years,
     additionalMonthly: initialValues.additionalMonthly ?? DEFAULT_ASSUMPTIONS.etfIncome.additionalMonthly,
     dripEnabled: initialValues.dripEnabled ?? DEFAULT_ASSUMPTIONS.etfIncome.dripEnabled,
-    useTfsa: initialValues.useTfsa ?? DEFAULT_ASSUMPTIONS.etfIncome.useTfsa,
+    accountType: initialValues.accountType ?? ((initialValues.useTfsa ?? DEFAULT_ASSUMPTIONS.etfIncome.useTfsa) ? 'tfsa' : 'taxable'),
+    distributionType: initialValues.distributionType ?? 'mixed',
+    provincialCredit: initialValues.provincialCredit ?? 0,
+    unrecoveredWithholding: initialValues.unrecoveredWithholding ?? 0,
     marginalTaxRate: initialValues.marginalTaxRate ?? DEFAULT_ASSUMPTIONS.etfIncome.marginalTaxRate,
   };
 }
@@ -155,6 +159,33 @@ function NumericField({ label, value, onChange, step, min, max, suffix, helpText
   );
 }
 
+function DividendTaxControls({model}) {
+  const {accountType,setAccountType,distributionType,setDistributionType,provincialCredit,setProvincialCredit,unrecoveredWithholding,setUnrecoveredWithholding,marginalTaxRate,setMarginalTaxRate,results,trackStartOnce} = model;
+  const taxable=accountType==='taxable';
+  const canadian=distributionType==='eligible'||distributionType==='noneligible';
+  const reporting=distributionReporting(results.firstYearIncome,distributionType);
+  const selectClass="mt-2 w-full rounded-xl border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900";
+  const setNumeric=setter=>event=>{trackStartOnce();setter(parseNumericInput(event.target.value));};
+  return <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
+    <label className="block text-sm font-semibold">Account type<select className={selectClass} value={accountType} onChange={e=>{trackStartOnce();setAccountType(e.target.value);trackToolCalculate('etf_income_dividend_simulator',{action:'account_type_toggle',account_type:e.target.value,use_tfsa:e.target.value==='tfsa'});}}><option value="tfsa">TFSA</option><option value="rrsp">RRSP (before withdrawal tax)</option><option value="taxable">Non-registered</option></select></label>
+    {taxable && <>
+      <label className="block text-sm font-semibold">Distribution tax character<select className={selectClass} value={distributionType} onChange={e=>{trackStartOnce();setDistributionType(e.target.value);}}>
+        <option value="mixed">Mixed ETF distribution / custom effective tax rate</option>
+        <option value="eligible">Eligible Canadian dividends</option>
+        <option value="noneligible">Non-eligible Canadian dividends</option>
+        <option value="ordinary">Foreign dividends or interest</option>
+        <option value="capitalGain">Capital gain distributions</option>
+        <option value="roc">Return of capital (adequate cost base only)</option>
+      </select></label>
+      {distributionType!=='roc' && <NumericField label={distributionType==='mixed'?'Assumed effective Canadian tax on cash distributions':'Assumed combined ordinary marginal tax rate'} value={marginalTaxRate} onChange={setNumeric(setMarginalTaxRate)} min={0} max={100} step={0.5} suffix="%" helpText={distributionType==='mixed'?'Enter a blended rate from your own tax estimate; not an automatic ETF tax rate.':'Flat-rate estimate only; does not calculate brackets, surtax or credit phaseouts.'}/>}
+      {canadian && <><NumericField label="Provincial dividend credit (% of grossed-up dividend)" value={provincialCredit} onChange={setNumeric(setProvincialCredit)} min={0} max={100} step={0.01} suffix="%" helpText="Enter your province and year’s applicable credit rate; default 0 omits it. Not suitable for Quebec abatement or Ontario surtax interactions."/><p className="text-xs leading-6">First-year taxable dividend: {formatDividendCurrency(reporting.taxableAmount,2)}. Potential federal dividend credit: {formatDividendCurrency(reporting.federalCredit,2)}. Assumes usable credits; negative incremental tax is not modeled.</p></>}
+      {distributionType==='roc' && <p className="text-xs leading-6 text-amber-800 dark:text-amber-200">Return of capital generally reduces ACB. Amounts below zero can trigger a capital gain; this projection does not track ACB or tax at sale. Use only for an illustrative period with adequate remaining ACB.</p>}
+    </>}
+    <NumericField label="Unrecovered foreign withholding (% of gross distributions)" value={unrecoveredWithholding} onChange={setNumeric(setUnrecoveredWithholding)} min={0} max={100} step={0.5} suffix="%" helpText="Enter only additional withholding not already reflected in yield or recovered through credits. Default 0 is an assumption, not a treaty determination."/>
+    <p className="text-xs leading-6">Modeled domestic tax: {formatDividendPercent(results.taxAssumption.domesticRate*100)}. Combined cash tax drag: {formatDividendPercent(results.taxAssumption.totalRate*100)}. {accountType==='rrsp'?'Distributions remain inside the RRSP; withdrawals are generally taxable and are not modeled.':accountType==='tfsa'?'Qualified holdings generally have no Canadian income tax inside a TFSA; foreign withholding may still apply.':'Verify tax-slip character and credits; this is not a tax return.'}</p>
+  </div>;
+}
+
 export function useDividendCalculatorModel(initialValues = {}) {
   const initialScenario = buildDividendInitialState(initialValues);
   const [selectedEtfId, setSelectedEtfId] = useState(initialScenario.selectedEtfId);
@@ -165,7 +196,12 @@ export function useDividendCalculatorModel(initialValues = {}) {
   const [years, setYears] = useState(initialScenario.years);
   const [additionalMonthly, setAdditionalMonthly] = useState(initialScenario.additionalMonthly);
   const [dripEnabled, setDripEnabled] = useState(initialScenario.dripEnabled);
-  const [useTfsa, setUseTfsa] = useState(initialScenario.useTfsa);
+  const [accountType, setAccountType] = useState(initialScenario.accountType);
+  const useTfsa = accountType === 'tfsa';
+  const setUseTfsa = checked => setAccountType(checked ? 'tfsa' : 'taxable');
+  const [distributionType,setDistributionType] = useState(initialScenario.distributionType);
+  const [provincialCredit,setProvincialCredit] = useState(initialScenario.provincialCredit);
+  const [unrecoveredWithholding,setUnrecoveredWithholding] = useState(initialScenario.unrecoveredWithholding);
   const [marginalTaxRate, setMarginalTaxRate] = useState(initialScenario.marginalTaxRate);
   const [hasTrackedStart, setHasTrackedStart] = useState(false);
 
@@ -197,7 +233,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
     const safePriceGrowth = asNumber(priceGrowth);
     const safeYears = Math.max(1, asNumber(years, 1));
     const safeAdditionalMonthly = Math.max(0, asNumber(additionalMonthly));
-    const safeTaxRate = Math.max(0, asNumber(marginalTaxRate));
+    const taxAssumption = distributionTaxAssumption({accountType,distributionType,ordinaryRate:asNumber(marginalTaxRate),provincialCredit:asNumber(provincialCredit),unrecoveredWithholding:asNumber(unrecoveredWithholding)});
 
     let balance = safeInvestment;
     let totalContributions = safeInvestment;
@@ -208,7 +244,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
     for (let year = 1; year <= safeYears; year += 1) {
       const currentYield = safeYield * Math.pow(1 + safeDividendGrowth / 100, year - 1);
       const grossAnnualIncome = balance * (currentYield / 100);
-      const afterTaxIncome = useTfsa ? grossAnnualIncome : grossAnnualIncome * (1 - safeTaxRate / 100 * 0.5);
+      const afterTaxIncome = grossAnnualIncome * taxAssumption.retainedFraction;
 
       if (dripEnabled) {
         balance += afterTaxIncome;
@@ -233,18 +269,18 @@ export function useDividendCalculatorModel(initialValues = {}) {
     }
 
     const firstYearIncome = safeInvestment * (safeYield / 100);
-    const afterTaxFirstYearIncome = useTfsa ? firstYearIncome : firstYearIncome * (1 - safeTaxRate / 100 * 0.5);
+    const afterTaxFirstYearIncome = firstYearIncome * taxAssumption.retainedFraction;
     const finalYear = rows[rows.length - 1] || {
       afterTaxIncome: afterTaxFirstYearIncome,
       monthlyIncome: afterTaxFirstYearIncome / 12,
       balance: safeInvestment,
       totalCashTaken,
     };
-    const effectiveYield = useTfsa ? safeYield / 100 : (safeYield / 100) * (1 - safeTaxRate / 100 * 0.5);
+    const effectiveYield = safeYield / 100 * taxAssumption.retainedFraction;
     const capitalRequired = DIVIDEND_INCOME_GOALS.map((goal) => ({
       goal,
       monthlyIncome: goal,
-      capital: effectiveYield > 0 ? (goal * 12) / effectiveYield : 0,
+      capital: effectiveYield > 0 ? (goal * 12) / effectiveYield : null,
     }));
 
     let interpretation = 'This income plan works best if the ETF actually matches the job of the account and the yield assumption is realistic.';
@@ -258,6 +294,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
 
     return {
       firstYearIncome,
+      taxAssumption,
       afterTaxFirstYearIncome,
       finalAnnualIncome: finalYear.afterTaxIncome,
       finalMonthlyIncome: finalYear.monthlyIncome,
@@ -269,7 +306,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
       rows,
       interpretation,
     };
-  }, [additionalMonthly, dividendGrowth, dripEnabled, investmentAmount, marginalTaxRate, priceGrowth, useTfsa, yieldInput, years]);
+  }, [additionalMonthly, dividendGrowth, dripEnabled, investmentAmount, marginalTaxRate, priceGrowth, accountType,distributionType,provincialCredit,unrecoveredWithholding,yieldInput, years]);
 
   const chartData = useMemo(() => ({
     labels: results.rows.map((row) => `Year ${row.year}`),
@@ -314,6 +351,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
     setDripEnabled,
     useTfsa,
     setUseTfsa,
+    accountType,setAccountType,distributionType,setDistributionType,provincialCredit,setProvincialCredit,unrecoveredWithholding,setUnrecoveredWithholding,
     marginalTaxRate,
     setMarginalTaxRate,
     selectedEtf,
@@ -414,7 +452,7 @@ export function EmbeddedDividendCalculator({
             <SummaryCard
               label="Annual income now"
               value={formatDividendCurrency(results.afterTaxFirstYearIncome)}
-              hint={useTfsa ? 'Based on the current TFSA assumption.' : 'After a simplified tax-drag assumption.'}
+              hint='After modeled distribution tax and withholding; before any RRSP withdrawal tax.'
               tone="primary"
             />
             <SummaryCard
@@ -512,18 +550,7 @@ export function EmbeddedDividendCalculator({
               Reinvest distributions (DRIP)
             </label>
 
-            <label className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-sm font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-              <input
-                type="checkbox"
-                checked={useTfsa}
-                onChange={(event) => {
-                  trackStartOnce();
-                  setUseTfsa(event.target.checked);
-                }}
-                className="h-5 w-5 accent-primary"
-              />
-              Model this inside a TFSA
-            </label>
+            <DividendTaxControls model={model} />
           </div>
         </aside>
       </div>
@@ -583,7 +610,7 @@ export default function DividendCalculator() {
           <h1 className="eft-display break-words text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">ETF income and dividend simulator</h1>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for planning assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
-            Compare popular Canadian dividend ETFs, test a custom yield assumption, and see how much capital and reinvestment it may take to reach practical income goals inside a TFSA or taxable account.
+            Compare popular Canadian dividend ETFs, test a custom yield assumption, and see how much capital and reinvestment it may take to reach practical income goals inside a TFSA, RRSP or taxable account (RRSP results are before withdrawal tax).
           </p>
 
           <div className="mt-6">
@@ -607,7 +634,7 @@ export default function DividendCalculator() {
             <SummaryCard
               label="Estimated annual income now"
               value={formatDividendCurrency(results.afterTaxFirstYearIncome)}
-              hint={useTfsa ? 'Based on the current yield assumption inside a TFSA.' : 'After a simplified dividend tax drag assumption.'}
+              hint='After modeled distribution tax and withholding; before any RRSP withdrawal tax.'
               tone="primary"
             />
             <SummaryCard
@@ -720,9 +747,9 @@ export default function DividendCalculator() {
               {results.capitalRequired.map((goal) => (
                 <div key={goal.goal} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900/60">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{formatDividendCurrency(goal.monthlyIncome)} per month</p>
-                  <p className="mt-2 text-2xl font-bold text-primary dark:text-accent">{formatDividendCurrency(goal.capital)}</p>
+                  <p className="mt-2 text-2xl font-bold text-primary dark:text-accent">{goal.capital===null?'Not attainable at this yield':formatDividendCurrency(goal.capital)}</p>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Based on the current yield assumption and {useTfsa ? 'tax-free TFSA income.' : 'a simplified after-tax dividend rate.'}
+                    Based on the current yield assumption and the modeled distribution tax drag (before any RRSP withdrawal tax).
                   </p>
                 </div>
               ))}
@@ -807,10 +834,8 @@ export default function DividendCalculator() {
                     : 'Taking cash now may fit an income goal, but it usually reduces the future compounding path compared with reinvestment.',
                 },
                 {
-                  title: useTfsa ? 'TFSA income is tax-free, but investment risk remains' : 'Taxable income needs more detail',
-                  body: useTfsa
-                    ? 'A TFSA can shelter eligible growth and withdrawals, but TFSA room should still be used for investments that fit the broader plan.'
-                    : 'A taxable account may involve dividend credits, foreign withholding, capital gains, and adjusted-cost-base tracking that this simplified model does not fully capture.',
+                  title: 'Account type and distribution character matter',
+                  body: 'A TFSA generally shelters Canadian tax; an RRSP defers tax until withdrawals; a taxable account requires distribution character and cost-base records. Foreign withholding may apply in any account.',
                 },
               ]}
             />
@@ -836,7 +861,7 @@ export default function DividendCalculator() {
               assumptions={[
                 `The model uses ${formatDividendCurrency(asNumber(investmentAmount))}, ${formatDividendPercent(asNumber(yieldInput))} yield, and ${formatDividendPercent(asNumber(priceGrowth))} price growth.`,
                 dripEnabled ? 'Distributions are reinvested in this scenario.' : 'Distributions are taken as cash in this scenario.',
-                useTfsa ? 'The scenario assumes TFSA sheltering for eligible growth and withdrawals.' : 'The scenario uses a simplified taxable-account dividend drag.',
+                'The scenario uses the selected account and distribution-character assumptions. RRSP withdrawals and future sale tax are excluded.',
               ]}
               canadianTaxCaveat="Dividend tax treatment depends on account type, eligible dividend status, foreign withholding, return of capital, and adjusted-cost-base tracking. Verify taxable-account details with CRA or a qualified tax professional."
               sources={[dividendTaxOfficialSources[0], dividendTaxOfficialSources[1], tfsaOfficialSources[0]]}
@@ -1077,42 +1102,7 @@ export default function DividendCalculator() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
-              <div className="flex items-center gap-3">
-                <input
-                  id="tfsa-mode"
-                  type="checkbox"
-                  checked={useTfsa}
-                  onChange={(event) => {
-                    trackStartOnce();
-                    setUseTfsa(event.target.checked);
-                    trackToolCalculate('etf_income_dividend_simulator', { action: 'account_type_toggle', use_tfsa: event.target.checked });
-                  }}
-                  className="h-5 w-5 accent-primary"
-                />
-                <label htmlFor="tfsa-mode" className="cursor-pointer text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Model this inside a TFSA
-                </label>
-              </div>
-
-              {!useTfsa ? (
-                <div className="mt-4">
-                  <NumericField
-                    label="Marginal tax rate"
-                    value={marginalTaxRate}
-                    onChange={(event) => {
-                      trackStartOnce();
-                      setMarginalTaxRate(parseNumericInput(event.target.value));
-                    }}
-                    min={0}
-                    max={55}
-                    step={0.5}
-                    suffix="%"
-                    helpText="Simplified tax-drag assumption for planning only."
-                  />
-                </div>
-              ) : null}
-            </div>
+            <DividendTaxControls model={model} />
           </div>
 
           <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm dark:border-blue-800 dark:bg-blue-900/20">
@@ -1158,7 +1148,7 @@ export default function DividendCalculator() {
         ]}
         result="The calculator translates the monthly income goal into required capital and shows how DRIP assumptions change the long-term path."
         interpretation="If the plan only works at a very high yield, the risk may be hidden in slower growth, covered-call tradeoffs, or falling unit prices. A lower-yield, better-diversified ETF may require more capital but less concentration risk."
-        limitation="ETF distributions can change. The calculator does not model exact tax slips, adjusted cost base, foreign withholding, or issuer-specific distribution changes."
+        limitation="ETF distributions can change. The calculator does not model exact tax slips, adjusted cost base, foreign tax credit eligibility, RRSP withdrawal tax, or issuer-specific distribution changes."
       />
 
       <MethodologyPanel
@@ -1170,10 +1160,12 @@ export default function DividendCalculator() {
           'ETF rows are illustrative planning snapshots and should be refreshed before real investing decisions.',
           'Dividend yield, dividend growth, and price growth are treated as stable inputs even though markets move unevenly.',
           'If DRIP is enabled, after-tax distributions are reinvested into the same ETF instead of being taken as cash.',
-          'Tax handling outside a TFSA is simplified and does not model every provincial dividend-credit detail or foreign withholding rule.',
+          'Taxable distributions use an explicit character or user-entered effective rate; Canadian dividend gross-ups and federal credits are modeled at a flat assumed marginal rate. Provincial credit is user-supplied; unrecovered foreign withholding is separate. No ACB, tax at sale, or RRSP withdrawal tax is modeled.',
         ]}
         sources={[
           { label: 'CRA: Tax-Free Savings Account', href: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account.html' },
+          { label: 'CRA: T5 reporting and dividend gross-up/credit', href: 'https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4015/t5-guide-return-investment-income.html' },
+          { label: 'CRA: Tax treatment of mutual funds and return of capital', href: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/completing-schedule-3/tax-treatment-mutual-funds.html' },
           { label: 'EasyFinanceTools methodology', href: 'https://easyfinancetools.com/methodology' },
         ]}
         note="Educational planning tool only. Verify live ETF factsheets, fees, tax treatment, and suitability before acting."
