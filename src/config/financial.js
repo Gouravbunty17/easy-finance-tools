@@ -1,5 +1,5 @@
 ﻿export const FINANCIAL_YEAR = 2026;
-// Verified against CRA publications on 2026-11-03. Do not roll forward 2027 TFSA limits until CRA publishes them.
+// 2026 model retained; 2027 TFSA annual limit verified against CRA on 2026-12-06.
 export const CRA_RULES_LAST_VERIFIED = '2026-11-03';
 export const CONTENT_LAST_REVIEWED = 'April 22, 2026';
 export const DATA_SNAPSHOT_LABEL = 'Illustrative planning snapshot for April 2026';
@@ -145,6 +145,7 @@ export const TFSA_ANNUAL_LIMITS = {
   2024: 7000,
   2025: 7000,
   2026: 7000,
+  2027: 7500,
 };
 
 export const RRSP_RULES = {
