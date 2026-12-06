@@ -5,7 +5,8 @@ const scenario={income:70000,contribution:20000,availableRoom:25000,province:'AB
 test('deduction crosses federal and Alberta brackets, not a flat marginal rate',()=>{
  const r=estimateRegisteredContribution(scenario);
  // Federal: 11,477 * 20.5% + 8,523 * 14%; AB: 8,800 * 10% + 11,200 * 8%.
- assert.ok(Math.abs(r.taxSaving-5322.01)<=.01);
+ // Unrounded independent bracket total is $5,322.005; either cent rounding is acceptable.
+ assert.ok(Math.abs(r.taxSaving-5322.005)<.006, `Unexpected tax saving: ${r.taxSaving}`);
  assert.equal(r.eligible,20000);
  assert.equal(r.remainingRoom,5000);
  assert.equal(r.projectedBalance,33075);

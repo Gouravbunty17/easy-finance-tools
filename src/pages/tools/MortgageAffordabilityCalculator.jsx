@@ -235,8 +235,8 @@ export default function MortgageAffordabilityCalculator() {
   return (
     <main className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="Mortgage Affordability Decision Tool Canada 2026"
-        description="Estimate an affordable home price in Canada using stress-test rules, debt ratios, property tax, and other housing-cost assumptions for 2026 planning."
+        title="Mortgage Affordability Calculator Canada | How Much House Can I Afford?"
+        description="How much house can you afford in Canada? Estimate your mortgage and home-price range using household income, down payment, debts, housing costs and the stress test."
         canonical="https://easyfinancetools.com/tools/mortgage-affordability-calculator"
       />
       <ToolPageSchema
@@ -251,10 +251,10 @@ export default function MortgageAffordabilityCalculator() {
           <div className="mb-5 inline-flex rounded-full bg-slate-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:bg-slate-800">
             Home-buying qualification workflow
           </div>
-          <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">Mortgage affordability and approval-range planner</h1>
+          <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">Mortgage Affordability Calculator Canada</h1>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against lender stress-test assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
-            Use this page to estimate a realistic home-price ceiling after debt ratios, property taxes, condo fees, and the mortgage stress test all have their say.
+            How much house can you afford? Enter your household income, down payment, debts and housing costs to estimate a mortgage qualification range and a home-price ceiling. This is a planning estimate, not a lender approval.
           </p>
 
           <div className="mt-6">
@@ -506,9 +506,9 @@ export default function MortgageAffordabilityCalculator() {
 
           <section className="mt-10 grid gap-4 md:grid-cols-3">
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
-              <h2 className="text-xl font-bold text-primary dark:text-accent">How this tool works</h2>
+              <h2 className="text-xl font-bold text-primary dark:text-accent">How much can I afford to spend on a house?</h2>
               <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                The planner starts from gross household income, subtracts taxes, heat, condo-fee treatment, and existing debt, then backs into a mortgage size using the stress-test rate.
+                Your affordable mortgage depends on gross household income, existing debt, qualifying interest rate, property taxes, heating and applicable condo fees. The planner uses these assumptions to estimate mortgage capacity and combines it with your down payment to estimate a purchase price. Keep closing costs and an emergency reserve separate.
               </p>
             </div>
             <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">

@@ -42,11 +42,12 @@ function pct(n) {
 }
 
 const FAQS = [
+  { q: "How much income tax will I pay in Canada in 2027?", a: "Select the 2027 preview, your province or territory, annual income and eligible RRSP deduction. The calculator estimates tax from published progressive brackets and selected credits and payroll contributions. Quebec 2027 is not available. Actual tax depends on your personal circumstances and final applicable rules." },
   { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It includes Ontario surtax and health premium, Ontario and BC basic tax reductions, but not every other credit or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
   { q: "Does this calculator include CPP and EI deductions?", a: "Yes. It estimates CPP contributions and EI premiums based on the income entered, with a self-employed toggle that removes EI and doubles CPP exposure." },
-  { q: "What is the difference between marginal and effective tax rate?", a: "Marginal rate is the tax rate on your next dollar of income. Effective rate is total deductions divided by total income. They are not the same, and a higher marginal bracket does not mean all income is taxed at that top rate." },
+  { q: "What is the difference between marginal and effective tax rate?", a: "The nominal marginal bracket rate is the combined federal and provincial bracket rate on additional taxable income. Actual incremental tax can differ because of surtaxes, credits and benefit phaseouts. The displayed average deduction rate includes modeled payroll contributions. A higher bracket does not mean all your income is taxed at that rate." },
   { q: "Does this calculator work for self-employed income?", a: "It provides a directional estimate for self-employed users by removing EI and doubling CPP, but it does not model every business deduction or filing nuance." },
-  { q: "What about RRSP deductions?", a: "RRSP contributions reduce taxable income before income tax is calculated, which is why they can increase take-home results in this tool." },
+  { q: "What about RRSP deductions?", a: "An eligible RRSP deduction can reduce income tax. The displayed income after tax and payroll contributions does not subtract the cash you contribute to the RRSP; a tax saving is not a guaranteed refund." },
 ];
 
 export default function IncomeTaxCalculator() {
@@ -80,8 +81,8 @@ export default function IncomeTaxCalculator() {
   return (
     <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="Canadian Income Tax Calculator 2026 & 2027 | Take-Home Pay"
-        description="Free 2026 and 2027 Canadian income tax estimator. Estimate federal and provincial income tax, CPP, EI, take-home pay, and marginal versus effective tax rate."
+        title="Income Tax Calculator Canada 2026 & 2027 | Free Estimator"
+        description="Estimate your Canadian income tax and take-home pay for 2026 or 2027. Compare federal and provincial tax, CPP, EI and RRSP deductions with a free calculator."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
       />
       <ToolPageSchema
@@ -92,10 +93,10 @@ export default function IncomeTaxCalculator() {
       />
 
       <div className="mb-8">
-        <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income tax calculator</h1>
+        <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income Tax Calculator Canada</h1>
         <ToolByline />
         <p className="mt-3 text-lg text-gray-600 dark:text-gray-300">
-          Estimate take-home pay after federal tax, provincial tax, CPP, and EI for any province or territory in Canada.
+          Use this free income tax estimator for 2026 or the 2027 preview. Enter your annual income and province to estimate federal and provincial tax, CPP, EI and take-home pay. Quebec estimates are limited to 2026 and do not fully model RRQ and RQAP.
         </p>
       </div>
 
@@ -275,6 +276,12 @@ export default function IncomeTaxCalculator() {
             That limitation is normal for a fast planning tool. The point is to understand directionally how income, province, and RRSP deductions affect the result before you move into filing or professional advice.
           </p>
         </div>
+      </section>
+
+      <section className="eft-surface mt-8 space-y-3 p-6 text-sm leading-7">
+        <h2 className="text-xl font-bold text-primary dark:text-white">How do TFSA, RRSP and FHSA contributions affect your tax bracket?</h2>
+        <p>TFSA contributions are not deductible. Eligible RRSP and FHSA deductions can reduce taxable income, sometimes moving part of your income into a lower tax bracket. The saving is the difference in tax before and after the deduction, not necessarily the entire contribution multiplied by your highest bracket rate.</p>
+        <p><SurfaceTrackedLink to="/blog/tfsa-vs-rrsp-vs-fhsa-canada" eventName="tool_result_cta_click" ctaLabel="registered_account_tax_guide" trackingParams={{tool_name:"income_tax_calculator",section:"tax_account_guide",destination_type:"guide"}} className="font-semibold underline">Compare TFSA, RRSP and FHSA tax treatment</SurfaceTrackedLink> · <SurfaceTrackedLink to="/blog/canadian-tax-brackets-2026" eventName="tool_result_cta_click" ctaLabel="tax_brackets_guide" trackingParams={{tool_name:"income_tax_calculator",section:"tax_account_guide",destination_type:"guide"}} className="font-semibold underline">See Canadian tax brackets for 2026 and 2027</SurfaceTrackedLink></p>
       </section>
 
       <OfficialSourceNote

@@ -1,19 +1,22 @@
 ﻿import React from "react";
 import CanadianEducationArticle from "./CanadianEducationArticle";
+import { getTaxYearReference } from "../../lib/taxYearReference.mjs";
+import { REGISTERED_ACCOUNT_LIMITS } from "../../config/financial";
+const dollars=n=>"$"+n.toLocaleString("en-CA");
 
 const article = {
   slug: "tfsa-vs-rrsp-vs-fhsa-canada",
   title: "TFSA vs RRSP vs FHSA: Which Account Should Canadians Use First?",
-  seoTitle: "FHSA vs TFSA vs RRSP in Canada (2026): Which First?",
-  metaDescription: "FHSA vs TFSA, FHSA vs RRSP and TFSA vs RRSP in Canada: compare 2026 rules, eligible first-home withdrawals, flexibility and tax deductions.",
+  seoTitle: "TFSA vs RRSP vs FHSA Canada 2026–2027: Compare Accounts",
+  metaDescription: "Compare TFSA, RRSP and FHSA contribution limits for 2026 and 2027, tax deductions, withdrawals and account priorities. Try free Canadian account calculators.",
   canonical: "https://easyfinancetools.com/blog/tfsa-vs-rrsp-vs-fhsa-canada",
   category: "TFSA | RRSP | FHSA",
   icon: "3AC",
   gradient: "from-blue-600 to-emerald-700",
-  displayDate: "Last updated April 29, 2026",
-  lastUpdated: "April 29, 2026",
+  displayDate: "Last updated December 6, 2026",
+  lastUpdated: "December 6, 2026",
   datePublished: "2026-04-29",
-  dateModified: "2026-04-29",
+  dateModified: "2026-12-06",
   readTime: "11 min read",
   shortAnswerHeadline: "Which registered account should Canadians use first?",
   shortAnswer: "If you are an eligible first-time home buyer with a realistic home timeline, the FHSA often deserves first consideration. If not, the TFSA often comes first for flexibility and lower income, while the RRSP becomes stronger when your current tax rate is meaningfully higher than your expected retirement tax rate.",
@@ -38,6 +41,8 @@ const article = {
     ],
   },
   quickTools: [
+    {label:"Income tax calculator",href:"/tools/income-tax-calculator",description:"Estimate tax before and after an eligible RRSP deduction using progressive brackets."},
+    {label:"TFSA vs RRSP vs FHSA decision tool",href:"/tools/account-decision-tool",description:"Compare account priorities based on your savings goal."},
     { label: "FHSA calculator", href: "/tools/fhsa-calculator", description: "Estimate your deduction and first-home contribution room." },
     { label: "TFSA calculator", href: "/tools/tfsa-calculator", description: "Check room and tax-free savings projections." },
     { label: "RRSP calculator", href: "/tools/rrsp-calculator", description: "Model a current deduction and retirement tradeoffs." },
@@ -47,6 +52,11 @@ const article = {
     "This guide compares TFSA, RRSP, and FHSA priorities using plain-language rules, Canadian examples, and practical mistakes to avoid. It does not tell you what to buy or promise that one account is always best.",
   ],
   sections: [
+    {
+      heading: "2026 and 2027 contribution limits and income tax treatment",
+      paragraphs: ["These are national reference limits, not a confirmation of personal room. An eligible RRSP or FHSA deduction reduces taxable income, while a TFSA contribution does not. A deduction can move part of your taxable income into a lower bracket; tax savings depend on the income before and after deduction. Use the linked income tax calculator to compare scenarios."],
+      table: {headers:["Account","2026 reference","2027 reference","Deductible contribution?"],rows:[["TFSA",dollars(getTaxYearReference(2026).tfsaAnnualLimit),dollars(getTaxYearReference(2027).tfsaAnnualLimit),"No"],["RRSP",dollars(getTaxYearReference(2026).rrspDollarLimit),dollars(getTaxYearReference(2027).rrspDollarLimit),"Generally yes, within available deduction room"],["FHSA",dollars(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit),dollars(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit),"Generally yes; eligibility and participation room apply"]]},
+    },
     {
       heading: "The simple priority framework",
       paragraphs: [
@@ -169,7 +179,7 @@ const article = {
     summary: "This article compares Canadian registered accounts using contribution mechanics, withdrawal treatment, deduction value, and goal fit. It uses simplified examples rather than personalized account-order advice.",
     assumptions: [
       "FHSA annual room is discussed using an $8,000 reference and a $40,000 lifetime limit.",
-      "TFSA 2026 annual room is discussed using a $7,000 reference.",
+      "TFSA and RRSP annual national limits for 2026 and 2027 come from the shared tax-year references; personal room can differ.",
       "RRSP value depends on marginal tax rate today versus future withdrawal years.",
     ],
     sources: [
@@ -181,6 +191,7 @@ const article = {
   },
   disclaimer: "This article is educational only and is not financial, investment, tax, mortgage, or legal advice. Account priority depends on personal facts, contribution room, eligibility, and future plans.",
   faqs: [
+    { q: "How do registered accounts affect my tax bracket in Canada?", a: "An eligible RRSP or FHSA deduction reduces taxable income and may move part of it into a lower tax bracket. TFSA contributions are not deductible. RRSP withdrawals are generally taxable, while qualifying FHSA home withdrawals and TFSA withdrawals are generally tax-free in Canada." },
     { q: "Should FHSA come before TFSA and RRSP?", a: "If you are eligible and a first home is a realistic goal, FHSA often deserves first consideration. If not, compare TFSA and RRSP normally." },
     { q: "Is TFSA better than RRSP?", a: "Not always. TFSA is often better for flexibility and lower income; RRSP can be better when your current tax rate is high and retirement is the goal." },
     { q: "Can I use all three accounts?", a: "Yes. Many Canadians eventually use FHSA for a first home, TFSA for flexibility and tax-free growth, and RRSP for retirement deduction planning." },
