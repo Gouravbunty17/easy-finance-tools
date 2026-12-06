@@ -11,6 +11,8 @@ test("only existing translated routes have reciprocal hreflang and exact languag
   ["/tools/mortgage-calculator","/fr/outils/calculateur-hypothecaire"],
   ["/tools/income-tax-calculator","/fr/outils/calculateur-impot-revenu"],
   ["/blog/tfsa-contribution-room-calculator","/fr/outils/calculateur-droits-celi"],
+  ["/tools/rrsp-calculator","/fr/outils/calculateur-reer"],
+  ["/tools/fhsa-calculator","/fr/outils/calculateur-celiapp"],
  ]);
  for(const [en,fr] of LOCALE_PAIRS){
   assert.deepEqual(getLanguageAlternates(en),getLanguageAlternates(fr));
@@ -18,8 +20,8 @@ test("only existing translated routes have reciprocal hreflang and exact languag
   assert.equal(getLanguageSwitchPath(fr),en);
   assert.equal(getLanguageAlternates(en).length,2);
  }
- assert.deepEqual(getLanguageAlternates("/tools/rrsp-calculator"),[]);
- assert.equal(getLanguageSwitchPath("/tools/rrsp-calculator"),"/fr");
+ assert.deepEqual(getLanguageAlternates("/tools/dividend-calculator"),[]);
+ assert.equal(getLanguageSwitchPath("/tools/dividend-calculator"),"/fr");
  assert.equal(isFrenchRoute("/fr/outils"),true);
  assert.equal(isFrenchRoute("/tools"),false);
 });
