@@ -7,29 +7,17 @@ import TLDRBox from "../../components/TLDRBox";
 import FAQSchema from "../../components/FAQSchema";
 import ArticleSchema from "../../components/ArticleSchema";
 
-const payments = [
-  { month: "January",   date: "January 29, 2026",   amount: "Varies" },
-  { month: "February",  date: "February 26, 2026",  amount: "Varies" },
-  { month: "March",     date: "March 27, 2026",     amount: "Varies" },
-  { month: "April",     date: "April 28, 2026",     amount: "Varies" },
-  { month: "May",       date: "May 27, 2026",       amount: "Varies" },
-  { month: "June",      date: "June 26, 2026",      amount: "Varies" },
-  { month: "July",      date: "July 29, 2026",      amount: "Varies" },
-  { month: "August",    date: "August 27, 2026",    amount: "Varies" },
-  { month: "September", date: "September 25, 2026", amount: "Varies" },
-  { month: "October",   date: "October 29, 2026",   amount: "Varies" },
-  { month: "November",  date: "November 26, 2026",  amount: "Varies" },
-  { month: "December",  date: "December 22, 2026",  amount: "Varies" },
-];
+import { PENSION_PAYMENT_DAYS, PENSION_MONTHS } from "../../lib/benefitReference.mjs";
+const payments = PENSION_MONTHS.map((month,i)=>({month,date:`${month} ${PENSION_PAYMENT_DAYS[2026][i]}, 2026`,nextDate:`${month} ${PENSION_PAYMENT_DAYS[2027][i]}, 2027`}));
 
 const FAQS = [
   {
     q: "When are CPP payments made in 2026?",
-    a: "CPP payments in 2026 are generally issued on the third-to-last business day of each month. If you use direct deposit, the money typically lands on the scheduled payment date shown by Service Canada.",
+    a: "CPP payments in 2026 are generally issued on the published monthly Service Canada dates. If you use direct deposit, the money typically lands on the scheduled payment date shown by Service Canada.",
   },
   {
     q: "What is the maximum CPP amount in 2026?",
-    a: "The maximum monthly CPP retirement pension at age 65 in 2026 is about $1,433, but most Canadians receive less because the maximum requires many years of contributions at or near the annual maximum pensionable earnings level.",
+    a: "The maximum monthly CPP retirement pension at age 65 in 2026 is $1,507.65 for new pensions beginning in January 2026, but most Canadians receive less because the maximum requires many years of contributions at or near the annual maximum pensionable earnings level.",
   },
   {
     q: "Should I take CPP at 60, 65, or 70?",
@@ -49,42 +37,43 @@ export default function CPPPaymentDates2026() {
   return (
     <div>
       <SEO
-        title="CPP Payment Dates 2026: Complete Schedule + Maximum Amounts"
-        description="All 12 CPP payment dates for 2026, maximum monthly amounts, how to sign up for direct deposit, and when to start collecting CPP at 60, 65, or 70."
+        title="CPP Payment Dates 2026 & 2027: Complete Schedule + Maximum Amounts"
+        description="All CPP payment dates for 2026 and 2027, maximum monthly amounts, how to sign up for direct deposit, and when to start collecting CPP at 60, 65, or 70."
         canonical="https://easyfinancetools.com/blog/cpp-payment-dates-2026"
       />
       <ArticleSchema
-        headline="CPP Payment Dates 2026: Complete Schedule + Maximum Amounts"
-        description="See all CPP payment dates for 2026, key maximum amounts, and the main tradeoffs in starting CPP at age 60, 65, or 70."
+        headline="CPP Payment Dates 2026 & 2027: Complete Schedule + Maximum Amounts"
+        description="See CPP payment dates for 2026 and 2027, key maximum amounts, and the main tradeoffs in starting CPP at age 60, 65, or 70."
         url="https://easyfinancetools.com/blog/cpp-payment-dates-2026"
         datePublished="2026-03-29"
-        dateModified="2026-04-07"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
       <BlogHero
         icon="🇨🇦"
         category="Retirement · CPP"
-        title="CPP Payment Dates 2026: Complete Schedule + Maximum Amounts"
-        date="March 29, 2026"
+        title="CPP Payment Dates 2026 & 2027: Complete Schedule + Maximum Amounts"
+        date="Updated December 6, 2026"
         readTime="7 min read"
         gradient="from-purple-500 to-purple-700"
       />
       <section className="max-w-3xl mx-auto px-4 py-12">
         <TLDRBox
-          headline="What are the CPP payment dates for 2026?"
-          answer="CPP payments in 2026 are made on the third-to-last business day of each month, with direct deposit usually arriving on that exact date. The maximum age-65 retirement pension is about $1,433 per month in 2026, but most Canadians receive less because the final amount depends on lifetime contributions and the age you start benefits."
+          headline="What are the CPP payment dates for 2026 and 2027?"
+          answer="CPP payments in 2026 and 2027 are made on the published monthly Service Canada dates, with direct deposit usually arriving on that exact date. The maximum age-65 retirement pension for new January 2026 pensions is $1,507.65 per month, but most Canadians receive less because the final amount depends on lifetime contributions and the age you start benefits."
           points={[
-            "CPP is normally paid monthly on the third-to-last business day",
+            "CPP is paid on the published Service Canada schedule",
             "Direct deposit is the fastest way to receive benefits",
             "The maximum benefit is much higher than the average actual payment",
             "Starting at 60, 65, or 70 changes your lifetime monthly amount",
           ]}
         />
         <article className="prose prose-lg prose-neutral dark:prose-invert max-w-none">
+        <p>Reviewed December 6, 2026. Official sources: <a href="https://www.canada.ca/en/services/benefits/calendar.html">Service Canada payment calendar</a> and <a href="https://www.canada.ca/en/employment-social-development/programs/pensions/pension/statistics/2026-quarterly-october-december.html">CPP and OAS quarterly rate card</a>.</p>
 
-        <h2>CPP Payment Dates 2026 — Full Schedule</h2>
+        <h2>CPP Payment Dates 2026 and 2027 — Full Schedule</h2>
         <p>
-          CPP payments are deposited on the third-to-last business day of each month. Service Canada processes all payments automatically — if you have direct deposit set up, funds arrive on these exact dates:
+          CPP payments are deposited on the published monthly Service Canada dates. Service Canada processes all payments automatically — if you have direct deposit set up, payments are issued on the dates below, though arrival can vary:
         </p>
 
         <div className="not-prose overflow-x-auto my-6">
@@ -92,8 +81,8 @@ export default function CPPPaymentDates2026() {
             <thead className="bg-primary text-white text-left">
               <tr>
                 <th className="px-4 py-3 font-semibold">Month</th>
-                <th className="px-4 py-3 font-semibold">Payment Date</th>
-                <th className="px-4 py-3 font-semibold">Days Until Payment</th>
+                <th className="px-4 py-3 font-semibold">2026 Payment Date</th>
+                <th className="px-4 py-3 font-semibold">2027 Payment Date</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
@@ -101,7 +90,7 @@ export default function CPPPaymentDates2026() {
                 <tr key={p.month} className={i % 2 === 0 ? "bg-white dark:bg-gray-900" : "bg-gray-50 dark:bg-gray-800"}>
                   <td className="px-4 py-3 font-medium">{p.month}</td>
                   <td className="px-4 py-3 text-primary dark:text-accent font-semibold">{p.date}</td>
-                  <td className="px-4 py-3 text-gray-500">—</td>
+                  <td className="px-4 py-3 text-primary dark:text-accent font-semibold">{p.nextDate}</td>
                 </tr>
               ))}
             </tbody>
@@ -111,7 +100,7 @@ export default function CPPPaymentDates2026() {
         <div className="not-prose bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5 my-6">
           <p className="font-bold text-blue-800 dark:text-blue-300 mb-2">Pro Tip: Set Up Direct Deposit</p>
           <p className="text-sm text-blue-700 dark:text-blue-400">
-            Payments arrive same-day with direct deposit. Without it, cheques may take 5–10 business days to arrive. Set up direct deposit through <strong>My Service Canada Account</strong> at canada.ca.
+            Direct deposits usually arrive on the scheduled date. Without it, cheques may take 5–10 business days to arrive. Set up direct deposit through <strong>My Service Canada Account</strong> at canada.ca.
           </p>
         </div>
 
@@ -123,20 +112,20 @@ export default function CPPPaymentDates2026() {
             <thead className="bg-gray-100 dark:bg-gray-800 text-left">
               <tr>
                 <th className="px-4 py-3 font-semibold">CPP Benefit Type</th>
-                <th className="px-4 py-3 font-semibold">Maximum Monthly (2026)</th>
-                <th className="px-4 py-3 font-semibold">Average Monthly (2026)</th>
+                <th className="px-4 py-3 font-semibold">January 2026 maximum (monthly unless noted)</th>
+                <th className="px-4 py-3 font-semibold">Average for new beneficiaries (April 2026)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {[
-                ["Retirement pension (age 65)", "$1,433.00", "~$815"],
-                ["Retirement pension (age 60, early)", "$1,002.10", "~$570"],
-                ["Retirement pension (age 70, delayed)", "$2,034.86", "~$1,156"],
-                ["Post-retirement benefit", "$40.25/month max", "Varies"],
-                ["Disability benefit", "$1,673.24", "~$1,100"],
-                ["Survivor's pension (under 65)", "$739.31", "~$500"],
-                ["Survivor's pension (65+)", "$859.80", "~$300"],
-                ["Death benefit (one-time)", "$2,500", "$2,500"],
+                ["Retirement pension (age 65)", "$1,507.65", "$877.01"],
+                ["Illustration: age 60 (64% of age-65 maximum)", "$964.90", "Illustrative"],
+                ["Illustration: age 70 (142% of age-65 maximum)", "$2,140.86", "Illustrative"],
+                ["Post-retirement benefit", "$54.69", "$25.76"],
+                ["Disability benefit", "$1,741.20", "$1,234.68"],
+                ["Survivor's pension (under 65)", "$803.54", "$549.62"],
+                ["Survivor's pension (65+)", "$904.59", "$339.36"],
+                ["Death benefit (one-time)", "$2,500 base; extra $2,500 if eligible", "Varies"],
               ].map(([type, max, avg]) => (
                 <tr key={type} className="bg-white dark:bg-gray-900">
                   <td className="px-4 py-3 font-medium text-gray-700 dark:text-gray-300">{type}</td>
@@ -149,7 +138,7 @@ export default function CPPPaymentDates2026() {
         </div>
 
         <p>
-          <strong>Important:</strong> Very few Canadians receive the maximum CPP — you'd need to have earned the Year's Maximum Pensionable Earnings (YMPE) every year from age 18 to 65 and contributed the maximum each year. The average Canadian receives about 57% of the maximum.
+          <strong>Important:</strong> Many Canadians receive less than the maximum. Actual entitlement depends on contribution history, start age, drop-out provisions and the enhancement. The maximum shown applies to new January 2026 pensions; later start months can differ. Existing CPP benefits rise 2.7% in January 2027, which is not the new-pension maximum.
         </p>
 
         <h2>Should You Take CPP at 60, 65, or 70?</h2>
@@ -161,15 +150,15 @@ export default function CPPPaymentDates2026() {
               <tr>
                 <th className="px-4 py-3 font-semibold">Start Age</th>
                 <th className="px-4 py-3 font-semibold">Adjustment</th>
-                <th className="px-4 py-3 font-semibold">Monthly (on $815 avg)</th>
+                <th className="px-4 py-3 font-semibold">Monthly (illustrative $815 at 65)</th>
                 <th className="px-4 py-3 font-semibold">Break-Even Age</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {[
-                ["60 (early)", "−36% (0.6% × 60 months)", "$522/month", "74.4"],
+                ["60 (early)", "−36% (0.6% × 60 months)", "$522/month", "73.9"],
                 ["65 (standard)", "No adjustment", "$815/month", "—"],
-                ["70 (delayed)", "+42% (0.7% × 60 months)", "$1,157/month", "~73.9"],
+                ["70 (delayed)", "+42% (0.7% × 60 months)", "$1,157/month", "81.9"],
               ].map(([age, adj, monthly, breakeven]) => (
                 <tr key={age} className="bg-white dark:bg-gray-900">
                   <td className="px-4 py-3 font-medium">{age}</td>
@@ -185,17 +174,17 @@ export default function CPPPaymentDates2026() {
         <h3>The General Rule of Thumb:</h3>
         <ul>
           <li><strong>Take CPP early (age 60–64)</strong> if you have a serious health condition, you need the income now, or you have other savings to supplement</li>
-          <li><strong>Take CPP at 65</strong> if you're in average health and unsure — the breakeven point is around 75</li>
-          <li><strong>Delay to 70</strong> if you're in good health, still working, or want to maximize lifetime income — the 42% boost is significant</li>
+          <li><strong>Take CPP at 65</strong> if you're in average health and unsure — the illustrative break-even age for starting at 60 versus 65 is about 73.9 (ignoring taxes, indexation and investment returns)</li>
+          <li><strong>Delay to 70</strong> if you're in good health, still working, or want a larger monthly pension — the 42% boost is significant</li>
         </ul>
 
-        <h2>CPP Enhancement: The Second Pension</h2>
+        <h2>CPP enhancement and second earnings ceiling</h2>
         <p>
-          Since 2019, the federal government has been phasing in CPP Enhancement — a second, additional pension on top of the base CPP. If you've worked since 2019, you're building two CPP pensions:
+          Since 2019, the federal government has been phasing in CPP enhancement, which increases the CPP retirement benefit:
         </p>
         <ul>
           <li><strong>Base CPP</strong> — replaces 25% of average career earnings (up to YMPE)</li>
-          <li><strong>Enhanced CPP</strong> — adds up to 8.33% more replacement of earnings above the YMPE threshold</li>
+          <li><strong>Enhanced CPP</strong> — gradually raises the replacement rate to one-third of covered earnings, including additional covered earnings between YMPE and YAMPE since 2024</li>
         </ul>
         <p>
           By the time workers who started contributing in 2019 retire, CPP will replace up to 33.33% of average career earnings — a significant increase from the old 25%.
@@ -217,7 +206,7 @@ export default function CPPPaymentDates2026() {
 
         <h2>Also Collecting OAS?</h2>
         <p>
-          Most Canadians collecting CPP also receive Old Age Security (OAS). OAS has different payment dates and its own set of rules. See our{" "}
+          Most Canadians collecting CPP also receive Old Age Security (OAS). OAS and GIS share the same payment calendar but have separate eligibility rules. See our{" "}
           <Link to="/blog/oas-payment-dates-2026" className="text-primary underline">OAS Payment Dates 2026</Link> guide for the full schedule.
         </p>
 

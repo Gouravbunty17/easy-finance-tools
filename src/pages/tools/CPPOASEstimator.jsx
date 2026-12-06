@@ -105,7 +105,7 @@ export default function CPPOASEstimator() {
     <section className="eft-calculator-page eft-workspace mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
         title="CPP and OAS Estimator Canada 2026 | Retirement Income"
-        description="Estimate Canadian CPP, OAS, OAS clawback risk, rough GIS eligibility, and collection-age scenarios for retirement income planning."
+        description="Estimate Canadian CPP, OAS, OAS clawback risk, collection-age scenarios (GIS excluded) for retirement income planning."
         canonical="https://easyfinancetools.com/tools/cpp-oas-estimator"
       />
       <ToolPageSchema
@@ -182,7 +182,7 @@ export default function CPPOASEstimator() {
           </div>
 
           <div className="rounded-xl border border-gray-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-gray-700 dark:bg-slate-900/60 dark:text-slate-300">
-            Use My Service Canada for official records. The 2026 CPP earnings ceilings are {fmtCurrency(YMPE_2026)} and {fmtCurrency(YAMPE_2026)}. OAS uses the Oct–Dec 2026 maximum. GIS is excluded. These are current-dollar illustrations, not forecasts.
+            Use My Service Canada for official records. The 2026 CPP earnings ceilings are {fmtCurrency(YMPE_2026)} and {fmtCurrency(YAMPE_2026)}. Published 2027 CPP earnings ceilings are $76,700 and $87,400. Existing CPP benefits rise 2.7% in 2027; OAS rates rise 0.4% for January–March 2027. The calculator intentionally retains its 2026 current-dollar reference amounts until new benefit maxima are verified. GIS is excluded. These are current-dollar illustrations, not forecasts.
           </div>
 
           <button onClick={calculate} className="w-full rounded-xl bg-primary py-4 text-lg font-bold text-white transition-colors hover:bg-secondary">
@@ -281,7 +281,7 @@ export default function CPPOASEstimator() {
             ["CPP start age", "Starting before 65 reduces the modeled monthly amount; starting after 65 increases it in this simplified model."],
             ["Contribution years and average income", "These provide a rough proxy. Enhanced contributions on income from $74,600 to $85,000 are not separately modeled."],
             ["Years in Canada after 18", "OAS is modeled from residency years, capped at the full-residency assumption."],
-            ["Expected retirement income", "Used to estimate whether OAS clawback or rough GIS eligibility may be relevant."],
+            ["Expected retirement income", "Used to estimate OAS recovery tax only. GIS is not modeled."],
           ].map(([title, body]) => (
             <div key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
               <h3 className="font-bold text-primary dark:text-accent">{title}</h3>
