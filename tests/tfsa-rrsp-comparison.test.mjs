@@ -17,10 +17,19 @@ test('lower withdrawal tax increases RRSP modeled value; higher tax reduces it',
  assert.ok(compareTfsaRrsp({...base,withdrawalTaxRate:40}).difference<0);
 });
 test('progressive deduction crossing Alberta and federal brackets',()=>{
- const r=compareTfsaRrsp({...base,income:70000,budget:14677.99,rrspRoom:20000,tfsaRoom:20000,years:0});
+ // Independent unrounded saving is $5,322.005. Allow either cent rounding,
+ // so a $14,678 budget is sufficient for the full $20,000 contribution.
+ const scenario={...base,income:70000,budget:14678,rrspRoom:20000,tfsaRoom:20000,years:0};
+ const r=compareTfsaRrsp(scenario);
  assert.equal(r.rrspContribution,20000);
- close(r.taxSaving,5322.005);
- close(r.matchedBudget,14677.99);
+ close(r.taxSaving,5322.005,.006);
+ close(r.matchedBudget,20000-r.taxSaving,.001);
+ assert.ok(r.matchedBudget<=scenario.budget);
+ // A one-cent tighter budget must never be exceeded to reach the gross target.
+ const tight=compareTfsaRrsp({...scenario,budget:14677.99});
+ assert.ok(tight.matchedBudget<=14677.99);
+ assert.ok(tight.rrspContribution<=20000);
+ close(tight.rrspContribution-tight.taxSaving,tight.tfsaContribution,.001);
 });
 test('both room limits enforce equal net costs',()=>{
  for(const scenario of [{tfsaRoom:2000},{rrspRoom:3000},{tfsaRoom:0},{rrspRoom:0}]){
