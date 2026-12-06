@@ -12,6 +12,8 @@ import Home from './pages/Home';
 import FrenchHome from './pages/fr/FrenchHome';
 import FrenchTools from './pages/fr/FrenchTools';
 import FrenchMortgageCalculator from './pages/fr/FrenchMortgageCalculator';
+import FrenchIncomeTaxCalculator from './pages/fr/FrenchIncomeTaxCalculator';
+import FrenchTfsaRoomCalculator from './pages/fr/FrenchTfsaRoomCalculator';
 import { isFrenchRoute } from './config/localizedRoutes.mjs';
 
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
@@ -131,6 +133,8 @@ const routeEntries = [
   ['/fr', FrenchHome],
   ['/fr/outils', FrenchTools],
   ['/fr/outils/calculateur-hypothecaire', FrenchMortgageCalculator],
+  ['/fr/outils/calculateur-impot-revenu', FrenchIncomeTaxCalculator],
+  ['/fr/outils/calculateur-droits-celi', FrenchTfsaRoomCalculator],
   ['/blog', Blog],
   ['/blog/investing', InvestingCategory],
   ['/topics/tfsa', TopicHub],
