@@ -7,13 +7,13 @@ const money = new Intl.NumberFormat("fr-CA",{style:"currency",currency:"CAD",max
 const tools = [
  {name:"Calculateur hypothécaire",desc:"Estimez les versements mensuels, l'assurance prêt et le taux de qualification.",path:"/fr/outils/calculateur-hypothecaire",fr:true},
  {name:"CELI",desc:"Estimez les droits de cotisation au CELI en 2026 et 2027.",path:"/fr/outils/calculateur-droits-celi",fr:true},
- {name:"REER",desc:"Comparez les déductions fiscales et l'épargne-retraite.",path:"/tools/rrsp-calculator"},
- {name:"CELIAPP",desc:"Planifiez une première habitation et les cotisations admissibles.",path:"/tools/fhsa-calculator"},
+ {name:"REER",desc:"Comparez les déductions fiscales et l'épargne-retraite.",path:"/fr/outils/calculateur-reer",fr:true},
+ {name:"CELIAPP",desc:"Planifiez une première habitation et les cotisations admissibles.",path:"/fr/outils/calculateur-celiapp",fr:true},
  {name:"Impôt sur le revenu",desc:"Estimez l’impôt et les cotisations selon la province, avec les limites précisées pour le Québec.",path:"/fr/outils/calculateur-impot-revenu",fr:true}
 ];
 export default function FrenchHome(){
  return <main className="flex-1">
-  <SEO title="Calculateurs financiers gratuits au Canada | EasyFinanceTools" description="Des outils financiers canadiens gratuits. Calculez votre hypothèque, vos droits CELI et votre impôt en français. Découvrez aussi les outils REER et CELIAPP en anglais." canonical="https://easyfinancetools.com/fr"/>
+  <SEO title="Calculateurs financiers gratuits au Canada | EasyFinanceTools" description="Des outils financiers canadiens gratuits. Calculez votre hypothèque, vos droits CELI, votre impôt et vos cotisations REER et CELIAPP en français." canonical="https://easyfinancetools.com/fr"/>
   <section className="bg-[#0B2447] px-4 py-14 text-white sm:py-20">
    <div className="mx-auto max-w-6xl">
     <p className="text-xs font-bold uppercase tracking-[.15em] text-[#70DEC5]">Outils financiers pour les Canadiens</p>
@@ -23,7 +23,7 @@ export default function FrenchHome(){
      <Link to="/fr/outils/calculateur-hypothecaire" className="eft-brand-button !bg-[#60DABF] !text-[#092941]">Calculer mon hypothèque →</Link>
      <Link to="/fr/outils" className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-white/30 px-5 text-sm font-bold text-white hover:bg-white/10">Voir tous les outils</Link>
     </div>
-    <p className="mt-6 max-w-3xl text-sm leading-6 text-blue-100">La version française est lancée progressivement : l'hypothèque, les droits CELI et l'impôt sur le revenu sont accessibles en français. Les outils REER et CELIAPP restent en anglais pour le moment.</p>
+    <p className="mt-6 max-w-3xl text-sm leading-6 text-blue-100">La version française est lancée progressivement : l'hypothèque, les droits CELI et l'impôt sur le revenu sont accessibles en français. Les calculateurs REER et CELIAPP sont aussi accessibles en français. D'autres outils et articles restent en anglais.</p>
    </div>
   </section>
   <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
