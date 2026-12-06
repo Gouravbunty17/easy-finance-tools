@@ -60,9 +60,9 @@ export default function CPPPaymentDates2026() {
       <section className="max-w-3xl mx-auto px-4 py-12">
         <TLDRBox
           headline="What are the CPP payment dates for 2026 and 2027?"
-          answer="CPP payments in 2026 and 2027 are made on the published monthly Service Canada dates, with direct deposit usually arriving on that exact date. The maximum age-65 retirement pension is $1,507.65 for new pensions beginning in January 2026 per month in 2026, but most Canadians receive less because the final amount depends on lifetime contributions and the age you start benefits."
+          answer="CPP payments in 2026 and 2027 are made on the published monthly Service Canada dates, with direct deposit usually arriving on that exact date. The maximum age-65 retirement pension for new January 2026 pensions is $1,507.65 per month, but most Canadians receive less because the final amount depends on lifetime contributions and the age you start benefits."
           points={[
-            "CPP is normally paid monthly on the published monthly schedule",
+            "CPP is paid on the published Service Canada schedule",
             "Direct deposit is the fastest way to receive benefits",
             "The maximum benefit is much higher than the average actual payment",
             "Starting at 60, 65, or 70 changes your lifetime monthly amount",
@@ -112,7 +112,7 @@ export default function CPPPaymentDates2026() {
             <thead className="bg-gray-100 dark:bg-gray-800 text-left">
               <tr>
                 <th className="px-4 py-3 font-semibold">CPP Benefit Type</th>
-                <th className="px-4 py-3 font-semibold">Maximum Monthly (2026)</th>
+                <th className="px-4 py-3 font-semibold">January 2026 maximum (monthly unless noted)</th>
                 <th className="px-4 py-3 font-semibold">Average for new beneficiaries (April 2026)</th>
               </tr>
             </thead>
@@ -156,9 +156,9 @@ export default function CPPPaymentDates2026() {
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {[
-                ["60 (early)", "−36% (0.6% × 60 months)", "$522/month", "74.4"],
+                ["60 (early)", "−36% (0.6% × 60 months)", "$522/month", "73.9"],
                 ["65 (standard)", "No adjustment", "$815/month", "—"],
-                ["70 (delayed)", "+42% (0.7% × 60 months)", "$1,157/month", "~73.9"],
+                ["70 (delayed)", "+42% (0.7% × 60 months)", "$1,157/month", "81.9"],
               ].map(([age, adj, monthly, breakeven]) => (
                 <tr key={age} className="bg-white dark:bg-gray-900">
                   <td className="px-4 py-3 font-medium">{age}</td>
@@ -174,8 +174,8 @@ export default function CPPPaymentDates2026() {
         <h3>The General Rule of Thumb:</h3>
         <ul>
           <li><strong>Take CPP early (age 60–64)</strong> if you have a serious health condition, you need the income now, or you have other savings to supplement</li>
-          <li><strong>Take CPP at 65</strong> if you're in average health and unsure — the breakeven point is around 75</li>
-          <li><strong>Delay to 70</strong> if you're in good health, still working, or want to maximize lifetime income — the 42% boost is significant</li>
+          <li><strong>Take CPP at 65</strong> if you're in average health and unsure — the illustrative break-even age for starting at 60 versus 65 is about 73.9 (ignoring taxes, indexation and investment returns)</li>
+          <li><strong>Delay to 70</strong> if you're in good health, still working, or want a larger monthly pension — the 42% boost is significant</li>
         </ul>
 
         <h2>CPP enhancement and second earnings ceiling</h2>
