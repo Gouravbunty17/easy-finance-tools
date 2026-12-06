@@ -10,6 +10,7 @@ const BASE = "http://" + HOST + ":" + PORT;
 const OUT = path.resolve(process.cwd(), "reports/browser-qa");
 const TYPES = {".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".webp":"image/webp",".woff2":"font/woff2"};
 const CASES = [
+  {slug:"dividend-tax",path:"/tools/dividend-tax-calculator",input:"#dividend-tax-eligible",value:"10000",result:"#dividend-tax-results"},
   {slug:"tfsa-rrsp-comparison",path:"/tools/tfsa-vs-rrsp-calculator",input:"#compare-budget",value:"2500",result:"#tfsa-rrsp-results"},
   {slug:"tfsa",path:"/tools/tfsa-calculator",input:"#tfsa-planned-annual-contribution",value:"1500",result:"#tfsa-quick-results",advanced:"More tax-context options",advancedField:"#tfsa-province"},
   {slug:"rrsp",path:"/tools/rrsp-calculator",input:"#rrsp-planned-annual-contribution",value:"1500",result:"#rrsp-quick-results",advanced:"Retirement projections",advancedField:"#rrsp-current-rrsp-balance"},
