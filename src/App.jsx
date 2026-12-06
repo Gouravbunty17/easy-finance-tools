@@ -39,6 +39,7 @@ const Corrections = lazyWithPreload(() => import('./pages/Corrections'));
 const DividendCalculator = lazyWithPreload(() => import('./pages/tools/DividendCalculator'));
 const TFSACalculator = lazyWithPreload(() => import('./pages/tools/TFSACalculator'));
 const RRSPCalculator = lazyWithPreload(() => import('./pages/tools/RRSPCalculator'));
+const TfsaRrspCalculator = lazyWithPreload(() => import('./pages/tools/TfsaRrspCalculator'));
 const BudgetTracker = lazyWithPreload(() => import('./pages/tools/BudgetTracker'));
 const InvestmentTracker = lazyWithPreload(() => import('./pages/tools/InvestmentTracker'));
 const FHSACalculator = lazyWithPreload(() => import('./pages/tools/FHSACalculator'));
@@ -178,6 +179,7 @@ const routeEntries = [
   ['/tools/dividend-calculator', DividendCalculator],
   ['/tools/tfsa-calculator', TFSACalculator],
   ['/tools/rrsp-calculator', RRSPCalculator],
+  ['/tools/tfsa-vs-rrsp-calculator', TfsaRrspCalculator],
   ['/tools/budget-tracker', BudgetTracker],
   ['/tools/investment-tracker', InvestmentTracker],
   ['/tools/fhsa-calculator', FHSACalculator],
