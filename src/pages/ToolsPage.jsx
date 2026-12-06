@@ -206,6 +206,7 @@ const CORE_CALCULATOR_PATHS = [
   { name: "Mortgage payment calculator", job: "Compare rates, payment amounts, amortization and borrowing costs.", href: "/tools/mortgage-calculator", badge: "Housing" },
   { name: "FHSA calculator", job: "Model eligible first-home savings and related contribution scenarios.", href: "/tools/fhsa-calculator", badge: "First home" },
   { name: "Dividend income calculator", job: "Explore annual yield, estimated monthly cash flow and DRIP scenarios.", href: "/tools/dividend-calculator", badge: "Investing" },
+  { name: "Dividend tax calculator", job: "Estimate tax on Canadian and foreign distributions and compare registered accounts.", href: "/tools/dividend-tax-calculator", badge: "Investing" },
   { name: "Mortgage affordability calculator", job: "Pressure-test home buying against income, debt and lender constraints.", href: "/tools/mortgage-affordability-calculator", badge: "Housing" },
   { name: "Compound interest calculator", job: "Compare contributions, return assumptions and long-term growth.", href: "/tools/compound-interest-calculator", badge: "Savings" },
 ];
