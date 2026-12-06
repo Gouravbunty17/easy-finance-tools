@@ -56,8 +56,8 @@ const RRSP_FAQS = [
     a: 'The base RRSP annual limit for 2026 is 18% of 2025 earned income up to $33,810. Your actual available room can be higher if you have unused carryforward from prior years, so check your CRA Notice of Assessment.',
   },
   {
-    q: 'When is the RRSP deduction deadline for 2026?',
-    a: 'Contributions that count toward the 2025 tax year are generally due by March 2, 2026. Contributions after that date usually count toward a later tax year unless you have specific carryforward planning in mind.',
+    q: 'When is the RRSP contribution deadline for the 2026 tax year?',
+    a: 'The contribution deadline for the 2026 tax year is March 1, 2027. The deadline for the 2025 tax year was March 2, 2026. Contributions must respect your personal available room; unused deductions may be carried forward.',
   },
   {
     q: 'Why does reinvesting the RRSP refund matter so much?',

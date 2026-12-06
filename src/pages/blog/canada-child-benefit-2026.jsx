@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "What happens when my child turns 18?",
-    a: "CCB payments normally stop the month after a child turns 18. CRA records are used to manage the age cutoff.",
+    a: "The last eligible payment is generally for the month your child turns 18. CRA records are used to manage the age cutoff.",
   },
   {
     q: "What if I share custody?",
@@ -42,7 +42,7 @@ export default function CanadaChildBenefit2026() {
         description="A Canadian guide to 2026 Canada Child Benefit amounts, payment dates, eligibility, income phaseouts, and CRA application options."
         url={PAGE_CANONICAL}
         datePublished="2026-04-02"
-        dateModified="2026-04-02"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
 
@@ -59,16 +59,18 @@ export default function CanadaChildBenefit2026() {
         <article className="prose prose-lg prose-neutral dark:prose-invert max-w-none">
 
           <p className="lead">
-            The Canada Child Benefit (CCB) is a tax-free monthly payment from the CRA for families with children under 18. In 2026, eligible families can receive up to <strong>$7,786.92 per year</strong> per child under 6, and up to <strong>$6,570 per year</strong> per child aged 6–17. Here's everything you need to know.
+            The Canada Child Benefit (CCB) is a tax-free monthly payment from the CRA for families with children under 18. For July 2026 through June 2027, eligible families can receive up to <strong>$8,157 per year</strong> per child under 6, and up to <strong>$6,883 per year</strong> per child aged 6–17. Here's everything you need to know.
           </p>
 
           <div className="not-prose my-6 grid gap-4">
             <ContributorReviewBox />
             <SourceVerificationBlock
-              lastUpdated="April 2, 2026"
+              lastUpdated="December 6, 2026"
               sources={[
                 { label: "CRA: Canada child benefit", href: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html" },
                 { label: "CRA: Benefit payment dates", href: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" },
+                { label: "CRA: CCB amounts and reduction rules", href: "https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4114/canada-child-benefit.html" },
+                { label: "Government of Canada: 2026 and 2027 benefit dates", href: "https://www.canada.ca/en/services/benefits/calendar.html" },
                 taxOfficialSources[0],
               ]}
               checked={["CCB amount and eligibility caveats", "Payment-date context", "Income and tax-planning links", "Educational disclaimer"]}
@@ -76,9 +78,9 @@ export default function CanadaChildBenefit2026() {
             />
           </div>
 
-          <h2>2026 CCB Payment Amounts</h2>
+          <h2>CCB Payment Amounts: July 2026 to June 2027</h2>
           <p>
-            CCB amounts are based on your family's <strong>adjusted family net income (AFNI)</strong> and the <strong>age of your children</strong>. Here are the maximum annual and monthly amounts for 2026:
+            CCB amounts are based on your family's <strong>adjusted family net income (AFNI)</strong> and the <strong>age of your children</strong>. Here are the maximum annual and monthly amounts for July 2026 to June 2027, based on 2025 adjusted family net income:
           </p>
 
           <div className="not-prose overflow-x-auto my-6">
@@ -92,8 +94,8 @@ export default function CanadaChildBenefit2026() {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {[
-                  ["Under 6 years old", "$7,786.92", "$648.91"],
-                  ["6 to 17 years old", "$6,570.00", "$547.50"],
+                  ["Under 6 years old", "$8,157", "$679.75"],
+                  ["6 to 17 years old", "$6,883", "$573.58"],
                 ].map(([age, annual, monthly]) => (
                   <tr key={age} className="bg-white dark:bg-gray-900">
                     <td className="px-4 py-3 font-semibold">{age}</td>
@@ -108,13 +110,13 @@ export default function CanadaChildBenefit2026() {
           <div className="not-prose bg-orange-50 dark:bg-orange-900/20 border border-orange-200 dark:border-orange-800 rounded-xl p-5 my-6">
             <p className="font-bold text-orange-800 dark:text-orange-300 mb-1">📌 Important: CCB Reduces with Income</p>
             <p className="text-sm text-orange-700 dark:text-orange-400">
-              The maximum amounts above apply to families with <strong>adjusted family net income under $36,502</strong>. Above this threshold, the CCB is gradually reduced. However, many middle-income families still receive a significant partial benefit — it's worth calculating your specific amount on the CRA website.
+              The maximum amounts above apply to families with <strong>adjusted family net income of $38,237 or less</strong>. Above this threshold, the CCB is gradually reduced. However, many middle-income families still receive a significant partial benefit — it's worth calculating your specific amount on the CRA website.
             </p>
           </div>
 
           <h2>How CCB Phases Out by Income</h2>
           <p>
-            The CCB reduction rate depends on how many children you have and your family income:
+            The reduction depends on the number of eligible children and AFNI. In the first band, apply the percentage only to income above $38,237. In the second band, add the fixed amount to the percentage of income above $82,847.
           </p>
 
           <div className="not-prose overflow-x-auto my-6">
@@ -122,16 +124,16 @@ export default function CanadaChildBenefit2026() {
               <thead className="bg-gray-100 dark:bg-gray-800 text-left">
                 <tr>
                   <th className="px-4 py-3">Number of Children</th>
-                  <th className="px-4 py-3">Reduction Rate (Income $36,502–$79,087)</th>
-                  <th className="px-4 py-3">Reduction Rate (Income $79,087+)</th>
+                  <th className="px-4 py-3">Reduction on income above $38,237 through $82,847</th>
+                  <th className="px-4 py-3">Total reduction above $82,847</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {[
-                  ["1 child", "7%", "3.2%"],
-                  ["2 children", "13.5%", "5.7%"],
-                  ["3 children", "19%", "8%"],
-                  ["4+ children", "23%", "9.5%"],
+                  ["1 child", "7%", "$3,123 + 3.2% of excess"],
+                  ["2 children", "13.5%", "$6,022 + 5.7% of excess"],
+                  ["3 children", "19%", "$8,476 + 8% of excess"],
+                  ["4+ children", "23%", "$10,260 + 9.5% of excess"],
                 ].map(([n, r1, r2]) => (
                   <tr key={n} className="bg-white dark:bg-gray-900">
                     <td className="px-4 py-3 font-semibold">{n}</td>
@@ -145,7 +147,7 @@ export default function CanadaChildBenefit2026() {
 
           <h2>2026 CCB Payment Dates</h2>
           <p>
-            The CRA pays the CCB on or around the <strong>20th of each month</strong>. Here are all 12 payment dates for 2026:
+            The CRA pays the CCB on or around the <strong>20th of each month</strong>. Here are all 12 payment dates for 2026. January–June amounts use 2024 income; July–December amounts use 2025 income. For 2027 dates, see the official Government of Canada benefits calendar:
           </p>
 
           <div className="not-prose grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
@@ -153,15 +155,15 @@ export default function CanadaChildBenefit2026() {
               ["January", "January 20, 2026"],
               ["February", "February 20, 2026"],
               ["March", "March 20, 2026"],
-              ["April", "April 17, 2026"],
+              ["April", "April 20, 2026"],
               ["May", "May 20, 2026"],
-              ["June", "June 20, 2026"],
+              ["June", "June 19, 2026"],
               ["July", "July 20, 2026"],
               ["August", "August 20, 2026"],
-              ["September", "September 19, 2026"],
+              ["September", "September 18, 2026"],
               ["October", "October 20, 2026"],
               ["November", "November 20, 2026"],
-              ["December", "December 12, 2026"],
+              ["December", "December 11, 2026"],
             ].map(([month, date]) => (
               <div key={month} className="bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 rounded-xl p-3 text-center">
                 <p className="text-xs font-bold text-gray-600 dark:text-gray-300 uppercase">{month}</p>
@@ -213,7 +215,7 @@ export default function CanadaChildBenefit2026() {
 
           <h2>CCB and the Disability Tax Credit</h2>
           <p>
-            If your child has a severe and prolonged disability and is approved for the Disability Tax Credit (DTC), you also receive the <strong>Child Disability Benefit (CDB)</strong>. In 2026, the CDB adds up to <strong>$3,411/year</strong> ($284.25/month) on top of the regular CCB.
+            If your child has a severe and prolonged disability and is approved for the Disability Tax Credit (DTC), you also receive the <strong>Child Disability Benefit (CDB)</strong>. For July 2026 through June 2027, the CDB adds up to <strong>$3,480/year</strong> ($290/month) on top of the regular CCB.
           </p>
 
           <h2>Frequently Asked Questions</h2>
@@ -225,10 +227,10 @@ export default function CanadaChildBenefit2026() {
           <p>No — the CCB is not considered income for OAS clawback or GIS eligibility purposes.</p>
 
           <h3>What happens when my child turns 18?</h3>
-          <p>CCB payments stop the month after your child turns 18. You don't need to notify the CRA — they track this automatically.</p>
+          <p>The last eligible payment is generally for the month your child turns 18. Notify CRA of changes affecting eligibility.</p>
 
           <h3>What if I share custody?</h3>
-          <p>For shared custody (at least 40% of the time with each parent), the CCB is split 50/50 between both parents, paid monthly to each.</p>
+          <p>For shared custody (at least 40% of the time with each parent), each parent generally receives 50% of the benefit they would receive if they had full custody, calculated using their own adjusted family net income.</p>
 
           <h2>Calculate Your Income Tax</h2>
           <p>See how RRSP contributions reduce your net income (and potentially increase your CCB):</p>

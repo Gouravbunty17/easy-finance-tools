@@ -18,7 +18,7 @@ const article = {
   shortAnswerHeadline: "What is the RRSP deadline for 2026?",
   shortAnswer: "March 2, 2026 is the deadline to contribute to an RRSP for amounts you want to deduct on your 2025 Canadian income tax return. Contributions made after that date can still matter, but they generally apply to a later tax year.",
   keyPoints: [
-    "The March 2, 2026 deadline applies to 2025 RRSP deductions.",
+    "The March 2, 2026 deadline applies to 2025 RRSP deductions. For the 2026 tax year, the contribution deadline is March 1, 2027.",
     "The 2026 RRSP dollar maximum is $33,810, but your personal room depends on earned income and unused room.",
     "RRSP deductions are more valuable when your marginal tax rate is higher.",
     "Your CRA Notice of Assessment is the safest place to confirm personal RRSP room.",
@@ -39,7 +39,7 @@ const article = {
         rows: [
           ["March 3, 2025 to December 31, 2025", "2025", "Normal 2025 contribution period"],
           ["January 1, 2026 to March 2, 2026", "2025 or later", "First-60-days window"],
-          ["After March 2, 2026", "2026 or later", "Too late for the 2025 deduction"],
+          ["After March 2, 2026 through March 1, 2027", "2026 or later", "Too late for 2025; March 1, 2027 is the 2026 tax-year contribution deadline"],
         ],
       },
     },

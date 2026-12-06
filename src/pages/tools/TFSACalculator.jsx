@@ -27,8 +27,7 @@ import {
   CANADIAN_PROVINCES,
   CONTENT_LAST_REVIEWED,
   DEFAULT_ASSUMPTIONS,
-  FINANCIAL_YEAR,
-  REGISTERED_ACCOUNT_LIMITS,
+  TFSA_ANNUAL_LIMITS,
   getEstimatedMarginalTaxRate,
   getTfsaAccruedRoom,
   getTfsaEligibleYear,
@@ -39,7 +38,7 @@ import { asNumber, parseNumericInput } from '../../lib/numericInputs';
 const TFSA_FAQS = [
   {
     q: 'What is the TFSA annual limit for 2026?',
-    a: 'The TFSA annual limit for 2026 is $7,000. Unused room carries forward, so your actual available room can be much higher if you have not contributed in prior years.',
+    a: 'The TFSA annual limit for 2026 is $7,000; the published 2027 limit is $7,500, effective January 1, 2027. Unused room carries forward, so your actual available room can be much higher if you have not contributed in prior years.',
   },
   {
     q: 'How do TFSA withdrawals affect contribution room?',
@@ -129,6 +128,8 @@ function ScenarioInput({ label, value, onChange, type = 'number', step, min, max
 }
 
 export default function TFSACalculator() {
+  const [roomYear, setRoomYear] = useState(2026);
+  const annualLimit = TFSA_ANNUAL_LIMITS[roomYear];
   const [birthYear, setBirthYear] = useState(String(DEFAULT_ASSUMPTIONS.tfsa.birthYear));
   const [residencyYear, setResidencyYear] = useState(String(DEFAULT_ASSUMPTIONS.tfsa.residencyYear));
   const [province, setProvince] = useState(DEFAULT_ASSUMPTIONS.tfsa.province);
@@ -151,8 +152,8 @@ export default function TFSACalculator() {
     const safeExpectedReturn = asNumber(expectedReturn);
     const safeYears = asNumber(years, 1);
     const eligibleYear = getTfsaEligibleYear(safeBirthYear, safeResidencyYear);
-    const accruedRoom = getTfsaAccruedRoom(eligibleYear);
-    const netContributionsUsed = Math.max(0, safeLifetimeContributions - safeRestoredWithdrawals);
+    const accruedRoom = getTfsaAccruedRoom(eligibleYear, roomYear);
+    const netContributionsUsed = safeLifetimeContributions - safeRestoredWithdrawals;
     const estimatedRoomNow = Math.max(0, accruedRoom - netContributionsUsed);
     const currentRate = getEstimatedMarginalTaxRate(province, safeTaxableIncome);
     const yearlyContributionTarget = Math.max(0, safeAnnualContribution);
@@ -176,7 +177,8 @@ export default function TFSACalculator() {
 
       totalFutureContributions += contributionUsed;
       const roomAfterContribution = Math.max(0, roomThisYear - contributionUsed);
-      const nextYearRoom = roomAfterContribution + REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit;
+      const nextYearLimit = TFSA_ANNUAL_LIMITS[roomYear + year] ?? TFSA_ANNUAL_LIMITS[2027];
+      const nextYearRoom = roomAfterContribution + nextYearLimit;
 
       yearlyBreakdown.push({
         year,
@@ -196,9 +198,9 @@ export default function TFSACalculator() {
     const projectedGrowth = Math.round(Math.max(0, balance - safeCurrentBalance - totalFutureContributions));
     const contributionUsedYearOne = yearlyBreakdown[0]?.contributionUsed || 0;
     const roomUsage = contributionUsedYearOne / Math.max(estimatedRoomNow, 1);
-    const annualLimitUsage = contributionUsedYearOne / REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit;
+    const annualLimitUsage = contributionUsedYearOne / annualLimit;
     const taxableContext = Math.round(safeCurrentBalance * yearlyRate * currentRate);
-    const nextYearRoomEstimate = yearlyBreakdown[0]?.nextYearRoom || REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit;
+    const nextYearRoomEstimate = yearlyBreakdown[0]?.nextYearRoom ?? TFSA_ANNUAL_LIMITS[2027];
 
     let interpretation = 'The TFSA still looks useful, but the next dollar should be compared with RRSP or FHSA options if those accounts are also in play.';
     if (estimatedRoomNow === 0) {
@@ -207,7 +209,7 @@ export default function TFSACalculator() {
       interpretation = 'Your planned contribution is larger than the room estimate you entered today. The TFSA can still be the right account, but the contribution pace likely needs to be staged across multiple calendar years.';
     } else if (currentRate >= 0.3) {
       interpretation = 'At your current marginal tax rate, tax-free compounding is especially valuable whenever the alternative would be a taxable account. That does not make the TFSA better than the RRSP automatically, but it does make unused room more worth protecting.';
-    } else if (yearlyContributionTarget <= REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit) {
+    } else if (yearlyContributionTarget <= annualLimit) {
       interpretation = 'This is a straightforward TFSA funding plan: the annual contribution target fits within the current annual limit assumption, which makes the account easier to manage and easier to automate.';
     }
 
@@ -230,7 +232,7 @@ export default function TFSACalculator() {
       chartValues,
       yearlyBreakdown,
     };
-  }, [annualContribution, birthYear, currentBalance, expectedReturn, lifetimeContributions, province, residencyYear, restoredWithdrawals, taxableIncome, years]);
+  }, [roomYear, annualLimit, annualContribution, birthYear, currentBalance, expectedReturn, lifetimeContributions, province, residencyYear, restoredWithdrawals, taxableIncome, years]);
 
   const chartData = {
     labels: result.chartLabels,
@@ -250,12 +252,12 @@ export default function TFSACalculator() {
   return (
     <main className="eft-calculator-page eft-workspace mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="TFSA Calculator Canada 2026: Room, Growth & Account Fit"
-        description="Estimate TFSA room, carryforward, withdrawals, and tax-free growth in minutes with 2026 Canadian limits and source-linked caveats."
+        title="TFSA Calculator Canada 2026 & 2027: Room and Growth"
+        description="Estimate TFSA room, carryforward, withdrawals, and tax-free growth in minutes with published 2026 and 2027 Canadian limits and source-linked caveats."
         canonical="https://easyfinancetools.com/tools/tfsa-calculator"
       />
       <ToolPageSchema
-        name="TFSA Calculator Canada 2026"
+        name="TFSA Calculator Canada 2026 and 2027"
         description="Canadian TFSA planning tool for contribution room, tax-free growth, and account-priority decisions."
         canonical="https://easyfinancetools.com/tools/tfsa-calculator"
         category="FinanceApplication"
@@ -285,6 +287,14 @@ export default function TFSACalculator() {
           </p>
 
           <div className="mt-6 space-y-5">
+            <div>
+              <label htmlFor="tfsa-room-year" className="block text-sm font-semibold">Contribution room year</label>
+              <select id="tfsa-room-year" value={roomYear} onChange={e => setRoomYear(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900">
+                <option value={2026}>2026 · $7,000</option>
+                <option value={2027}>2027 · $7,500 (January 1 preview)</option>
+              </select>
+              <p className="mt-1 text-xs text-slate-500">2027 room is not available before January 1, 2027. Enter contributions through the selected year and eligible withdrawals from earlier years only. Tax-rate context remains a simplified 2026 estimate.</p>
+            </div>
             <ScenarioInput
               label="Planned annual contribution"
               value={annualContribution}
@@ -292,14 +302,14 @@ export default function TFSACalculator() {
               min={0}
               step={500}
               suffix="CAD"
-              helpText={`Current annual TFSA limit: ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit)}.`}
+              helpText={`Selected year TFSA limit: ${formatCurrency(annualLimit)}.`}
             />
             <ScenarioInput
               label="Birth year"
               value={birthYear}
               onChange={(event) => setBirthYear(parseNumericInput(event.target.value, { integer: true }))}
               min={1950}
-              max={2008}
+              max={roomYear - 18}
               step={1}
             />
             <ScenarioInput
@@ -307,7 +317,7 @@ export default function TFSACalculator() {
               value={residencyYear}
               onChange={(event) => setResidencyYear(parseNumericInput(event.target.value, { integer: true }))}
               min={2009}
-              max={FINANCIAL_YEAR}
+              max={roomYear}
               step={1}
               helpText="TFSA room starts from the later of age 18 or Canadian tax residency."
             />
@@ -395,7 +405,7 @@ export default function TFSACalculator() {
           </div>
         </aside>
         <div id="tfsa-quick-results" className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-label="Estimated TFSA results" aria-live="polite">
-          <p className="eft-eyebrow">LIVE SCENARIO · 2026</p>
+          <p className="eft-eyebrow">LIVE SCENARIO · {roomYear}{roomYear === 2027 ? ' PREVIEW' : ''}</p>
           <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Results update as you edit</h2>
           <div className="mt-4 grid gap-3">
             <ResultMetric
@@ -413,7 +423,7 @@ export default function TFSACalculator() {
             <ResultMetric
               label="Contribution used in year one"
               value={formatCurrency(result.contributionUsedYearOne)}
-              hint={`Uses ${Math.round(result.annualLimitUsage * 100)}% of the 2026 annual limit.`}
+              hint={`Uses ${Math.round(result.annualLimitUsage * 100)}% of the ${roomYear} annual limit.`}
               tone="warning"
             />
           </div>
@@ -435,7 +445,7 @@ export default function TFSACalculator() {
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[tfsaOfficialSources[0], tfsaOfficialSources[1], tfsaOfficialSources[2]]}
-              checked={["2026 TFSA annual limit context", "Withdrawal and recontribution timing", "Overcontribution caveats", "Result guidance and related links"]}
+              checked={["2026 and 2027 TFSA annual limit context", "Withdrawal and recontribution timing", "Overcontribution caveats", "Result guidance and related links"]}
               limitations={["CRA My Account and your own records remain the final source for personal TFSA room.", "The projection does not model market volatility or product-specific risk."]}
             />
           </div>
@@ -472,7 +482,7 @@ export default function TFSACalculator() {
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Next-year room estimate</p>
                 <p className="mt-2 text-lg font-bold text-primary dark:text-accent">{formatCurrency(result.nextYearRoomEstimate)}</p>
-                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Assumes the future annual TFSA limit stays at the current 2026 level.</p>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Uses the published $7,500 limit for 2027. For 2028 and beyond, $7,500 is a planning assumption, not a confirmed CRA limit.</p>
               </div>
             </div>
           </section>
@@ -666,7 +676,7 @@ export default function TFSACalculator() {
           <section className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
-                title: '2026 TFSA checklist',
+                title: `${roomYear} TFSA checklist`,
                 items: [
                   'Confirm your actual TFSA room in CRA My Account before making a large contribution.',
                   'Keep same-year withdrawals out of the restored-withdrawal input unless that room has actually come back.',
@@ -677,7 +687,7 @@ export default function TFSACalculator() {
               {
                 title: 'How the TFSA works',
                 items: [
-                  `Annual limit for ${FINANCIAL_YEAR}: ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit)}.`,
+                  `Annual limit for ${roomYear}: ${formatCurrency(annualLimit)}.`,
                   'Unused room carries forward, and eligible prior-year withdrawals are restored on January 1 of the following year.',
                   'Investment growth stays tax-free and does not use extra room.',
                   'Over-contributions can trigger a 1% monthly penalty on the excess amount.',
@@ -781,7 +791,7 @@ export default function TFSACalculator() {
         updated={CONTENT_LAST_REVIEWED}
         reviewer="Gourav Kumar"
         assumptions={[
-          `The ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit)} TFSA annual limit is used as the current-year and future-year planning assumption.`,
+          `Uses the published ${formatCurrency(annualLimit)} limit for ${roomYear}, $7,500 for 2027, and assumes $7,500 for later years until CRA publishes new limits.`,
           'Room is estimated from birth year, residency year, lifetime contributions, and withdrawals you say have already been restored to room.',
           'Same-year withdrawals are not automatically safe to re-contribute and should usually be excluded until room actually returns on January 1 of the following year.',
           'Growth uses a fixed annual return assumption and does not model real market volatility, fees, or product-level tax nuances.',
