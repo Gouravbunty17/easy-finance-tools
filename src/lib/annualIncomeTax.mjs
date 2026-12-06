@@ -69,9 +69,33 @@ export function annualCpp(earnings,year) {
   const cpp2=round(Math.max(0,Math.min(earnings,r.yampe)-r.ympe)*.04);
   return {cpp,cpp2,base,enhanced:round(first+cpp2),total:round(cpp+cpp2)};
 }
-// For employees outside Quebec: include CPP base/EI credits, enhanced CPP
-// deduction and federal employment amount. Provincial reductions/surtaxes,
-// health premiums, other credits and per-pay rounding are not included.
+// Ontario annual health premium, surtax, and basic (no dependants) tax reduction.
+// CRA T4032ON 2026 and T4127 January 2027, step 5 and table 8.2.
+export function ontarioHealthPremium(income) {
+  const a=Math.max(0,income);
+  if(a<=20000) return 0;
+  if(a<=36000) return Math.min(300,.06*(a-20000));
+  if(a<=48000) return Math.min(450,300+.06*(a-36000));
+  if(a<=72000) return Math.min(600,450+.25*(a-48000));
+  if(a<=200000) return Math.min(750,600+.25*(a-72000));
+  return Math.min(900,750+.25*(a-200000));
+}
+export function ontarioAdjustments(basicTax,income,year) {
+  getTaxYearReference(year);
+  const [first,second,reductionAmount]=year===2027?[5940,7603,306]:[5818,7446,300];
+  const surtax=.2*Math.max(0,basicTax-first)+.36*Math.max(0,basicTax-second);
+  const before=basicTax+surtax;
+  const reduction=Math.max(0,Math.min(before,2*reductionAmount-before));
+  const healthPremium=ontarioHealthPremium(income);
+  return {surtax,reduction,healthPremium,tax:before-reduction+healthPremium};
+}
+// Full-year BC amount, not the prorated July-December 2026 withholding amount.
+export function bcTaxReduction(basicTax,income) {
+  return Math.max(0,Math.min(basicTax,690-.0356*Math.max(0,income-25570)));
+}
+// Employees outside Quebec: CPP base/EI credits, enhanced CPP deduction,
+// federal employment amount, ON/BC basic adjustments and Yukon employment credit.
+// Other provincial reductions, other credits and per-pay rounding are not included.
 // Legacy 2026 Quebec and self-employed scenarios remain directional.
 export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEmployed=false}) {
   const gross=Math.max(0,Number(income)||0);
@@ -85,9 +109,12 @@ export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEm
   const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+(standardEmployee?Math.min(gross,f.employmentAmount):0));
   let bpa=province==='YT'?federalBasicPersonalAmount(taxableIncome,year):p.basicPersonal;
   if(province==='MB') bpa*=Math.max(0,Math.min(1,(400000-taxableIncome)/200000));
-  const provTax=bracketTax(taxableIncome,p.brackets,bpa+baseCredits);
+  const basicProvTax=bracketTax(taxableIncome,p.brackets,bpa+baseCredits+(standardEmployee&&province==='YT'?Math.min(gross,f.employmentAmount):0));
+  const ontario=province==='ON'?ontarioAdjustments(basicProvTax,taxableIncome,year):null;
+  const bcReduction=province==='BC'?bcTaxReduction(basicProvTax,taxableIncome):0;
+  const provTax=ontario?ontario.tax:basicProvTax-bcReduction;
   const cpp=selfEmployed?round(c.total*2):c.total;
   const totalDeductions=federalTax+provTax+cpp+ei;
   const marginalFederal=nominalMarginalRate(taxableIncome,f.brackets),marginalProv=nominalMarginalRate(taxableIncome,p.brackets);
-  return {taxableIncome,federalTax,provTax,cpp,cppBaseAndFirst:c.cpp,cpp2:c.cpp2,ei,totalDeductions,takeHome:gross-totalDeductions,effectiveRate:gross>0?totalDeductions/gross:0,marginalFederal,marginalProv,marginalCombined:marginalFederal+marginalProv};
+  return {taxableIncome,federalTax,provTax,ontarioHealthPremium:ontario?.healthPremium??0,ontarioSurtax:ontario?.surtax??0,provincialTaxReduction:ontario?.reduction??bcReduction,cpp,cppBaseAndFirst:c.cpp,cpp2:c.cpp2,ei,totalDeductions,takeHome:gross-totalDeductions,effectiveRate:gross>0?totalDeductions/gross:0,marginalFederal,marginalProv,marginalCombined:marginalFederal+marginalProv};
 }
