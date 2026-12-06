@@ -37,6 +37,7 @@ const Disclaimer = lazyWithPreload(() => import('./pages/Disclaimer'));
 const Corrections = lazyWithPreload(() => import('./pages/Corrections'));
 
 const DividendCalculator = lazyWithPreload(() => import('./pages/tools/DividendCalculator'));
+const DividendTaxCalculator = lazyWithPreload(() => import('./pages/tools/DividendTaxCalculator'));
 const TFSACalculator = lazyWithPreload(() => import('./pages/tools/TFSACalculator'));
 const RRSPCalculator = lazyWithPreload(() => import('./pages/tools/RRSPCalculator'));
 const TfsaRrspCalculator = lazyWithPreload(() => import('./pages/tools/TfsaRrspCalculator'));
@@ -177,6 +178,7 @@ const routeEntries = [
   ['/blog/tfsa-mistakes-canadians-make', () => <LegacyRedirect to="/blog/tfsa-investing-mistakes-canada" />],
   ['/blog/tfsa-vs-rrsp-canada', () => <LegacyRedirect to="/blog/tfsa-vs-rrsp-canada-2026" />],
   ['/tools/dividend-calculator', DividendCalculator],
+  ['/tools/dividend-tax-calculator', DividendTaxCalculator],
   ['/tools/tfsa-calculator', TFSACalculator],
   ['/tools/rrsp-calculator', RRSPCalculator],
   ['/tools/tfsa-vs-rrsp-calculator', TfsaRrspCalculator],
