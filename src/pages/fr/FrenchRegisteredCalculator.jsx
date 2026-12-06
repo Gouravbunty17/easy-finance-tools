@@ -19,7 +19,7 @@ export default function FrenchRegisteredCalculator({kind}){
  // Regular contribution-only scenario: available room is supplied from personal records.
  // FHSA annual room may include carryforward; re-participation and excess corrections excluded.
  const effectiveRoom=fhsa?Math.min(asNumber(room),limits.fhsaAnnualLimit+limits.fhsaMaxCarryforward,limits.fhsaLifetimeLimit):asNumber(room);
- const result=useMemo(()=>estimateRegisteredContribution({income:asNumber(income),contribution:asNumber(planned),availableRoom:effectiveRoom,lifetimeRemaining:Math.min(asNumber(deductibleRoom),fhsa?limits.fhsaLifetimeLimit:Infinity),province,year,balance:asNumber(balance),annualReturn:asNumber(rate),years:asNumber(years)}),[income,planned,effectiveRoom,deductibleRoom,fhsa,province,year,balance,rate,years]);
+ const result=useMemo(()=>estimateRegisteredContribution({income:asNumber(income),contribution:asNumber(planned),availableRoom:effectiveRoom,lifetimeRemaining:Math.min(asNumber(deductibleRoom),fhsa?limits.fhsaLifetimeLimit:Infinity),province,year,balance:asNumber(balance),annualReturn:asNumber(rate),years:fhsa?Math.min(15,asNumber(years)):asNumber(years)}),[income,planned,effectiveRoom,deductibleRoom,fhsa,province,year,balance,rate,years]);
  const title=fhsa?"Calculateur CELIAPP : épargne pour une première propriété":"Calculateur REER : déduction fiscale et épargne-retraite";
  const description=fhsa?"Estimez votre cotisation admissible au CELIAPP, la réduction d'impôt et la valeur projetée pour une première propriété en 2026 ou 2027.":"Estimez la réduction d'impôt liée à une cotisation REER, vos droits restants et la croissance de votre épargne pour 2026 ou 2027.";
  const annual=fhsa?limits.fhsaAnnualLimit:getTaxYearReference(year).rrspDollarLimit;
@@ -39,8 +39,8 @@ export default function FrenchRegisteredCalculator({kind}){
     <Field id={prefix+"-room"} label={fhsa?"Droits de participation CELIAPP restants ($ CA)":"Droits de cotisation REER restants ($ CA)"} value={room} set={setRoom} help="Utilisez vos droits personnels, après les cotisations et transferts déjà effectués. Actualisez-les en changeant d'année."/>
     <Field id={prefix+"-deductible-room"} label={fhsa?"Plafond à vie restant pour cotisations déductibles ($ CA)":"Maximum déductible restant pour cette cotisation ($ CA)"} value={deductibleRoom} set={setDeductibleRoom} help={fhsa?"Dans un scénario ordinaire, déduisez du plafond à vie les cotisations et transferts REER déjà effectués.":"Tenez compte des cotisations antérieures non déduites; ce modèle limite aussi la nouvelle cotisation à ce montant."}/>
     <Field id={prefix+"-balance"} label="Solde actuel du compte ($ CA)" value={balance} set={setBalance}/>
-    <Field id={prefix+"-rate"} label="Rendement annuel hypothétique (%)" value={rate} set={setRate} step="0.1" help="Hypothèse de 0 à 100 %; aucun rendement garanti."/>
-    <Field id={prefix+"-years"} label="Horizon de projection (années)" value={years} set={setYears} step="1" help="Maximum modélisé : 50 ans. Respectez les règles de fermeture de votre compte."/>
+    <Field id={prefix+"-rate"} label="Rendement annuel hypothétique (%)" value={rate} set={setRate} step="0.1" help="Hypothèse de −100 à 100 %; aucun rendement garanti."/>
+    <Field id={prefix+"-years"} label="Horizon de projection (années)" value={years} set={setYears} step="1" help={fhsa?"Vérifiez la période restante avant la fermeture obligatoire du CELIAPP. Projection limitée à 15 ans, sans vérification de votre admissibilité.":"Maximum modélisé : 50 ans. Respectez les règles de fermeture du REER."}/>
   </FrenchCalculatorFrame>
  </>;
 }
