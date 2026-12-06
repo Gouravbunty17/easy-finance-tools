@@ -122,7 +122,7 @@ export default function FHSAvsRRSPDownPaymentCanada2026() {
         description="Compare the FHSA against the RRSP Home Buyers Plan for a down payment in Canada, including deduction value, withdrawal rules, repayment tradeoffs, and which account usually comes first."
         url="https://easyfinancetools.com/blog/fhsa-vs-rrsp-down-payment-canada-2026"
         datePublished="2026-04-23"
-        dateModified="2026-04-23"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
 
@@ -147,6 +147,7 @@ export default function FHSAvsRRSPDownPaymentCanada2026() {
         />
 
         <article className="prose prose-lg prose-neutral max-w-none dark:prose-invert">
+      <p><strong>December 2026 HBP update:</strong> CRA guidance extends temporary repayment relief to first withdrawals through 2028. For first withdrawals during 2022–2028, the 15-year repayment period generally starts in the fifth year following withdrawal (2031 for a first withdrawal in 2026, or 2032 for one in 2027). Check the <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html">official Home Buyers' Plan rules</a>.</p>
           <p className="lead">
             The real question is not whether the FHSA or RRSP is better in the abstract. It is whether your next dollar should chase a cleaner first-home withdrawal, a stronger immediate deduction, or a more flexible savings path.
           </p>

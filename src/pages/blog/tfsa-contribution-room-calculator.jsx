@@ -12,15 +12,16 @@ import EducationalDisclaimer from "../../components/EducationalDisclaimer";
 import { REGISTERED_ACCOUNT_LIMITS, TFSA_ANNUAL_LIMITS, getTfsaAccruedRoom } from "../../config/financial";
 import { tfsaOfficialSources } from "../../config/officialSources";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
+import { calculateTfsaRoomFromTotals } from "../../lib/tfsaRoomEstimate.mjs";
 
 const canonical = "https://easyfinancetools.com/blog/tfsa-contribution-room-calculator";
-const pageTitle = "TFSA Contribution Room Calculator: Check Your 2026 Limit + Carryforward";
-const metaDescription = "Estimate TFSA contribution room for 2026, carryforward, withdrawals, and overcontribution risk, then verify against CRA My Account and your own records.";
+const pageTitle = "TFSA Contribution Room Calculator: Check Your 2026 & 2027 Limit + Carryforward";
+const metaDescription = "Estimate TFSA contribution room for 2026 and 2027, carryforward, withdrawals, and overcontribution risk, then verify against CRA My Account and your own records.";
 
 const faqs = [
   {
     q: "What is the TFSA contribution limit for 2026?",
-    a: "The 2026 TFSA annual dollar limit is $7,000. Your available room may be higher or lower because unused room carries forward and prior-year withdrawals can be added back.",
+    a: "The 2026 TFSA annual dollar limit is $7,000; the 2027 limit is $7,500. Your available room may be higher or lower because unused room carries forward and prior-year withdrawals can be added back.",
   },
   {
     q: "Is this calculator the same as CRA My Account?",
@@ -66,6 +67,7 @@ function InputField({ label, value, onChange, help }) {
 }
 
 function FlagshipRoomCalculator() {
+  const [roomYear, setRoomYear] = useState(2026);
   const [birthYear, setBirthYear] = useState("1992");
   const [residentSince, setResidentSince] = useState("2010");
   const [totalContributions, setTotalContributions] = useState("42000");
@@ -74,28 +76,27 @@ function FlagshipRoomCalculator() {
 
   const result = useMemo(() => {
     const eligibleYear = Math.max(2009, asNumber(birthYear) + 18, asNumber(residentSince));
-    const accruedRoom = getTfsaAccruedRoom(eligibleYear);
-    const usedRoom = Math.max(0, asNumber(totalContributions) - asNumber(priorWithdrawals) + asNumber(currentYearContributions));
-    const estimatedRoom = Math.max(0, accruedRoom - usedRoom);
-    const excess = Math.max(0, usedRoom - accruedRoom);
+    const accruedRoom = getTfsaAccruedRoom(eligibleYear, roomYear);
+    const {usedRoom,estimatedRoom,excess} = calculateTfsaRoomFromTotals({accruedRoom,priorContributions:asNumber(totalContributions),currentContributions:asNumber(currentYearContributions),restoredWithdrawals:asNumber(priorWithdrawals)});
     const penaltyEstimate = excess * 0.01;
     return { eligibleYear, accruedRoom, usedRoom, estimatedRoom, excess, penaltyEstimate };
-  }, [birthYear, currentYearContributions, priorWithdrawals, residentSince, totalContributions]);
+  }, [roomYear, birthYear, currentYearContributions, priorWithdrawals, residentSince, totalContributions]);
 
   return (
     <section className="rounded-3xl border border-blue-100 bg-blue-50 p-6 shadow-sm dark:border-blue-900/60 dark:bg-blue-950/20">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:text-emerald-300">Estimate your room</p>
       <h2 className="mt-2 text-3xl font-bold text-primary dark:text-accent">TFSA contribution room calculator</h2>
       <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-700 dark:text-slate-300">
-        Use this as a planning estimate before contributing. It does not replace CRA My Account, broker statements, or a personal transaction log.
+        Use this as a planning estimate before contributing. When changing the year, update the contribution and withdrawal history to match. Assumes continuous Canadian tax residency from the eligible year; it does not replace CRA records or a personal transaction log.
       </p>
       <div className="mt-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm font-bold">Room year<select className="mt-2 w-full rounded-xl border p-3 dark:bg-slate-900" value={roomYear} onChange={e=>setRoomYear(Number(e.target.value))}><option value={2026}>2026</option><option value={2027}>2027 preview (January 1)</option></select></label>
           <InputField label="Birth year" value={birthYear} onChange={setBirthYear} help="TFSA room starts when you are 18 and resident in Canada." />
           <InputField label="Resident in Canada since" value={residentSince} onChange={setResidentSince} help="New residents should not use full lifetime room." />
-          <InputField label="Lifetime TFSA contributions" value={totalContributions} onChange={setTotalContributions} help="Across every TFSA account combined." />
-          <InputField label="Withdrawals before 2026" value={priorWithdrawals} onChange={setPriorWithdrawals} help="Withdrawals from prior calendar years are generally restored." />
-          <InputField label="2026 contributions already made" value={currentYearContributions} onChange={setCurrentYearContributions} help="Current-year deposits reduce room immediately." />
+          <InputField label={`Total contributions before ${roomYear}`} value={totalContributions} onChange={setTotalContributions} help="Across every TFSA account combined, excluding deposits in the selected year." />
+          <InputField label={`Withdrawals before ${roomYear}`} value={priorWithdrawals} onChange={setPriorWithdrawals} help="Withdrawals from prior calendar years are generally restored." />
+          <InputField label={`${roomYear} contributions already made`} value={currentYearContributions} onChange={setCurrentYearContributions} help="Include only deposits made or planned in the selected year; do not repeat earlier deposits." />
         </div>
         <div className="rounded-2xl bg-white p-5 shadow-sm dark:bg-gray-900">
           <p className="text-sm font-bold text-slate-500 dark:text-slate-400">Estimated available room</p>
@@ -103,7 +104,7 @@ function FlagshipRoomCalculator() {
           <dl className="mt-5 space-y-3 text-sm">
             <div className="flex justify-between gap-4"><dt>Eligible from</dt><dd className="font-bold">{result.eligibleYear}</dd></div>
             <div className="flex justify-between gap-4"><dt>Accrued room</dt><dd className="font-bold">{formatCurrency(result.accruedRoom)}</dd></div>
-            <div className="flex justify-between gap-4"><dt>Used room estimate</dt><dd className="font-bold">{formatCurrency(result.usedRoom)}</dd></div>
+            <div className="flex justify-between gap-4"><dt>Net used room estimate</dt><dd className="font-bold">{formatCurrency(result.usedRoom)}</dd></div>
             <div className="flex justify-between gap-4"><dt>Possible excess</dt><dd className="font-bold text-amber-700 dark:text-amber-300">{formatCurrency(result.excess)}</dd></div>
           </dl>
           {result.excess > 0 ? (
@@ -130,7 +131,7 @@ export default function TFSAContributionRoomCalculatorPage() {
   return (
     <main className="bg-white dark:bg-gray-950">
       <SEO
-        title="TFSA Contribution Room Calculator (2026 CRA Limits + Carryforward)"
+        title="TFSA Contribution Room Calculator (2026 & 2027 CRA Limits)"
         description={metaDescription}
         canonical={canonical}
         type="article"
@@ -140,7 +141,7 @@ export default function TFSAContributionRoomCalculatorPage() {
         description={metaDescription}
         url={canonical}
         datePublished="2026-05-20"
-        dateModified="2026-05-20"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={faqs} />
       <BreadcrumbJsonLd
@@ -155,14 +156,14 @@ export default function TFSAContributionRoomCalculatorPage() {
         <div className="mx-auto max-w-5xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">TFSA room Canada</p>
           <h1 className="mt-4 max-w-4xl text-4xl font-bold leading-tight text-primary dark:text-accent md:text-6xl">
-            TFSA Contribution Room Calculator: Check Your 2026 Limit + Carryforward
+            TFSA Contribution Room Calculator: Check Your 2026 & 2027 Limit + Carryforward
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-            Estimate your TFSA room using the 2026 annual limit, carryforward, withdrawals, and current-year contributions, then learn what could make the estimate differ from CRA My Account.
+            Estimate your TFSA room using the selected year's annual limit, carryforward, withdrawals, and current-year contributions, then learn what could make the estimate differ from CRA My Account.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Last updated May 20, 2026</span>
-            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Verified for 2026 TFSA rules</span>
+            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Last updated December 6, 2026</span>
+            <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">2026 and published 2027 limits</span>
             <span className="rounded-full bg-white px-3 py-1 dark:bg-slate-800">Educational estimate only</span>
           </div>
         </div>
@@ -186,7 +187,7 @@ export default function TFSAContributionRoomCalculatorPage() {
               TFSA room is not the same as your TFSA balance. If you contributed $20,000 and investments grew to $30,000, the growth does not use extra contribution room. If the same account fell to $12,000, the loss does not restore room either. Room is based on eligible annual limits, contributions, qualifying withdrawals that returned as room, and unused carryforward.
             </p>
             <p>
-              For 2026, the annual TFSA dollar limit is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit)}. A Canadian who has been eligible every year since 2009 and never contributed could have much more than one year of room because unused room carries forward. But that lifetime maximum only applies if the person was at least 18, resident in Canada, and eligible for every year in the calculation.
+              For 2026, the annual TFSA dollar limit is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit)}. The published 2027 limit is {formatCurrency(TFSA_ANNUAL_LIMITS[2027])}, effective January 1, 2027. A Canadian who has been eligible every year since 2009 and never contributed could have much more than one year of room because unused room carries forward. But that lifetime maximum only applies if the person was at least 18, resident in Canada, and eligible for every year in the calculation.
             </p>
           </Section>
 
@@ -285,7 +286,7 @@ export default function TFSAContributionRoomCalculatorPage() {
         <aside className="space-y-6">
           <ContributorReviewBox />
           <SourceVerificationBlock
-            lastUpdated="May 20, 2026"
+            lastUpdated="December 6, 2026"
             sources={tfsaOfficialSources}
             checked={["2026 TFSA annual limit", "Carryforward and withdrawal timing", "Overcontribution caveats", "CRA My Account lag warning"]}
             limitations={["This calculator cannot see your CRA account, current-year brokerage transactions, non-residency periods, or TFSA transfer history.", "Verify official contribution room before making a real contribution."]}

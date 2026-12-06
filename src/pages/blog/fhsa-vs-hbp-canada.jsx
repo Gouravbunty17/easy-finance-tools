@@ -14,7 +14,7 @@ const hbpSources = [
   {
     label: "CRA: Repay your Home Buyers' Plan withdrawal",
     body: "Official repayment-period and annual repayment guidance for HBP participants.",
-    href: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-your-home-buyers-plan.html",
+    href: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-funds-withdrawn-rrsp-s-under-home-buyers-plan.html",
   },
 ];
 
@@ -36,10 +36,10 @@ const article = {
   category: "FHSA",
   icon: "FHSA",
   gradient: "from-emerald-500 to-teal-700",
-  displayDate: "Last updated July 5, 2026",
-  lastUpdated: "July 5, 2026",
+  displayDate: "Last updated December 6, 2026",
+  lastUpdated: "December 6, 2026",
   datePublished: "2026-07-05",
-  dateModified: "2026-07-05",
+  dateModified: "2026-12-06",
   readTime: "11 min read",
   decisionToolTopic: "fhsa",
   officialSources: hbpSources,
@@ -50,6 +50,7 @@ const article = {
     `FHSA has an annual limit of ${cad(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} and a lifetime limit of ${cad(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)} under current rules.`,
     `The HBP can allow up to ${cad(RRSP_RULES.homeBuyersPlanWithdrawalLimit)} from an RRSP for a qualifying home purchase, subject to CRA rules.`,
     "FHSA qualifying withdrawals generally do not need to be repaid; HBP withdrawals usually do.",
+    `For first HBP withdrawals from ${RRSP_RULES.homeBuyersPlanGraceStartYear} through ${RRSP_RULES.homeBuyersPlanGraceEndYear}, repayments generally begin in the fifth following calendar year. A first withdrawal in 2027 normally starts repayment in 2032.`,
     "Using both can make sense, but only if the purchase timeline, cash flow, and repayment plan are realistic.",
   ],
   intro: [
@@ -70,7 +71,8 @@ const article = {
           ["Main purpose", "First-home savings", "Temporary RRSP access for home purchase"],
           ["Contribution deduction", "Generally yes", "RRSP contribution may be deductible"],
           ["Qualifying withdrawal", "Generally tax-free", "Generally not taxed if HBP rules are met"],
-          ["Repayment", "No normal repayment schedule", `${RRSP_RULES.homeBuyersPlanRepaymentYears}-year repayment path generally applies`],
+          ["Repayment", "No normal repayment schedule", `${RRSP_RULES.homeBuyersPlanRepaymentYears}-year repayment period generally applies`],
+          ["Repayment start", "Not applicable", "Fifth year after first withdrawal for 2022–2028 withdrawals; normally second year outside relief period"],
           ["Current limit reference", `${cad(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)} lifetime FHSA limit`, `${cad(RRSP_RULES.homeBuyersPlanWithdrawalLimit)} HBP withdrawal ceiling`],
         ],
       },
