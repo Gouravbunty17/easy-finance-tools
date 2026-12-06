@@ -4,7 +4,8 @@
 import {estimateRegisteredContribution} from './registeredContributionEstimate.mjs';
 import {getRrspDollarLimit} from './taxYearReference.mjs';
 const safe=n=>Number.isFinite(Number(n))?Math.max(0,Number(n)):0;
-const caps={2026:33810,2027:35390,2028:36390};
+// CRA published 2028 dollar limit; hold it constant for later projection years.
+const caps={2026:getRrspDollarLimit(2026),2027:getRrspDollarLimit(2027),2028:36390};
 export function projectRrspContributions({year=2026,province,income,earnedIncome,pensionAdjustment=0,room,annualContribution,balance=0,annualReturn=0,years=1,reinvestRefund=false}){
  const taxable=safe(income),earned=safe(earnedIncome),adjustment=safe(pensionAdjustment);
  const target=safe(annualContribution),starting=safe(balance);
