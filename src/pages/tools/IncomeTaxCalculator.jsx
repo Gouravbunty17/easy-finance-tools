@@ -15,6 +15,7 @@ import SurfaceTrackedLink from "../../components/SurfaceTrackedLink";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { taxOfficialSources } from "../../config/officialSources";
 import TaxYearReference from "../../components/TaxYearReference";
+import { estimateAnnualIncomeTax } from "../../lib/annualIncomeTax.mjs";
 
 const PROVINCES = [
   { code: "AB", name: "Alberta" },
@@ -32,68 +33,6 @@ const PROVINCES = [
   { code: "YT", name: "Yukon" },
 ];
 
-const FEDERAL = {
-  brackets: [
-    { min: 0, max: 58523, rate: 0.14 },
-    { min: 58523, max: 117045, rate: 0.205 },
-    { min: 117045, max: 181440, rate: 0.26 },
-    { min: 181440, max: 258482, rate: 0.29 },
-    { min: 258482, max: Infinity, rate: 0.33 },
-  ],
-  basicPersonal: 16452,
-};
-
-const PROVINCIAL = {
-  AB: { brackets: [{ min: 0, max: 61200, rate: 0.08 }, { min: 61200, max: 154259, rate: 0.1 }, { min: 154259, max: 185111, rate: 0.12 }, { min: 185111, max: 246813, rate: 0.13 }, { min: 246813, max: 370220, rate: 0.14 }, { min: 370220, max: Infinity, rate: 0.15 }], basicPersonal: 22769 },
-  BC: { brackets: [{ min: 0, max: 50363, rate: 0.056 }, { min: 50363, max: 100728, rate: 0.077 }, { min: 100728, max: 115648, rate: 0.105 }, { min: 115648, max: 140430, rate: 0.1229 }, { min: 140430, max: 190405, rate: 0.147 }, { min: 190405, max: 265545, rate: 0.168 }, { min: 265545, max: Infinity, rate: 0.205 }], basicPersonal: 13216 },
-  MB: { brackets: [{ min: 0, max: 47564, rate: 0.108 }, { min: 47564, max: 101200, rate: 0.1275 }, { min: 101200, max: Infinity, rate: 0.174 }], basicPersonal: 15780 },
-  NB: { brackets: [{ min: 0, max: 52333, rate: 0.094 }, { min: 52333, max: 104666, rate: 0.14 }, { min: 104666, max: 193861, rate: 0.16 }, { min: 193861, max: Infinity, rate: 0.195 }], basicPersonal: 13664 },
-  NL: { brackets: [{ min: 0, max: 44678, rate: 0.087 }, { min: 44678, max: 89354, rate: 0.145 }, { min: 89354, max: 159528, rate: 0.158 }, { min: 159528, max: 223340, rate: 0.178 }, { min: 223340, max: 285319, rate: 0.198 }, { min: 285319, max: 570638, rate: 0.208 }, { min: 570638, max: 1141275, rate: 0.213 }, { min: 1141275, max: Infinity, rate: 0.218 }], basicPersonal: 13094 },
-  NS: { brackets: [{ min: 0, max: 30995, rate: 0.0879 }, { min: 30995, max: 61991, rate: 0.1495 }, { min: 61991, max: 97417, rate: 0.1667 }, { min: 97417, max: 157124, rate: 0.175 }, { min: 157124, max: Infinity, rate: 0.21 }], basicPersonal: 11932 },
-  NT: { brackets: [{ min: 0, max: 53003, rate: 0.059 }, { min: 53003, max: 106009, rate: 0.086 }, { min: 106009, max: 172346, rate: 0.122 }, { min: 172346, max: Infinity, rate: 0.1405 }], basicPersonal: 18198 },
-  NU: { brackets: [{ min: 0, max: 55801, rate: 0.04 }, { min: 55801, max: 111602, rate: 0.07 }, { min: 111602, max: 181439, rate: 0.09 }, { min: 181439, max: Infinity, rate: 0.115 }], basicPersonal: 19659 },
-  ON: { brackets: [{ min: 0, max: 53891, rate: 0.0505 }, { min: 53891, max: 107785, rate: 0.0915 }, { min: 107785, max: 150000, rate: 0.1116 }, { min: 150000, max: 220000, rate: 0.1216 }, { min: 220000, max: Infinity, rate: 0.1316 }], basicPersonal: 12989 },
-  PE: { brackets: [{ min: 0, max: 33928, rate: 0.095 }, { min: 33928, max: 65820, rate: 0.1347 }, { min: 65820, max: 106890, rate: 0.166 }, { min: 106890, max: 142520, rate: 0.1762 }, { min: 142520, max: 200000, rate: 0.19 }, { min: 200000, max: Infinity, rate: 0.2 }], basicPersonal: 15000 },
-  QC: { brackets: [{ min: 0, max: 53255, rate: 0.14 }, { min: 53255, max: 106495, rate: 0.19 }, { min: 106495, max: 129590, rate: 0.24 }, { min: 129590, max: Infinity, rate: 0.2575 }], basicPersonal: 17183 },
-  SK: { brackets: [{ min: 0, max: 54532, rate: 0.105 }, { min: 54532, max: 155805, rate: 0.125 }, { min: 155805, max: Infinity, rate: 0.145 }], basicPersonal: 20381 },
-  YT: { brackets: [{ min: 0, max: 58523, rate: 0.064 }, { min: 58523, max: 117045, rate: 0.09 }, { min: 117045, max: 181440, rate: 0.109 }, { min: 181440, max: 500000, rate: 0.128 }, { min: 500000, max: Infinity, rate: 0.15 }], basicPersonal: 16452 },
-};
-
-function getFederalBasicPersonalAmount(netIncome) {
-  const income = Math.max(0, Number(netIncome) || 0);
-  if (income <= 181440) return 16452;
-  if (income >= 258482) return 14829;
-  return 16452 - ((income - 181440) * 1623) / 77042;
-}
-
-function calcTax(income, brackets, basicPersonal) {
-  let tax = 0;
-  for (const bracket of brackets) {
-    if (income <= bracket.min) break;
-    const taxable = Math.min(income, bracket.max) - bracket.min;
-    tax += taxable * bracket.rate;
-  }
-  const credit = basicPersonal * brackets[0].rate;
-  return Math.max(0, tax - credit);
-}
-
-function calcCPP(income) {
-  const exemption = 3500;
-  const ceiling = 74600;
-  const rate = 0.0595;
-  const ceiling2 = 85000;
-  const rate2 = 0.04;
-  const base = Math.max(0, Math.min(income, ceiling) - exemption) * rate;
-  const enhanced = Math.max(0, Math.min(income, ceiling2) - ceiling) * rate2;
-  return Math.min(base + enhanced, 4646.45);
-}
-
-function calcEI(income, province) {
-  const rate = province === "QC" ? 0.013 : 0.0163;
-  const max = 68900;
-  return Math.min(income, max) * rate;
-}
-
 function fmt(n) {
   return new Intl.NumberFormat("en-CA", { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(n);
 }
@@ -103,7 +42,7 @@ function pct(n) {
 }
 
 const FAQS = [
-  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses 2026 CRA tax brackets and standard CPP/EI assumptions. It does not model every credit, provincial surtax, or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
+  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It does not model every credit, provincial surtax, or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
   { q: "Does this calculator include CPP and EI deductions?", a: "Yes. It estimates CPP contributions and EI premiums based on the income entered, with a self-employed toggle that removes EI and doubles CPP exposure." },
   { q: "What is the difference between marginal and effective tax rate?", a: "Marginal rate is the tax rate on your next dollar of income. Effective rate is total deductions divided by total income. They are not the same, and a higher marginal bracket does not mean all income is taxed at that top rate." },
   { q: "Does this calculator work for self-employed income?", a: "It provides a directional estimate for self-employed users by removing EI and doubling CPP, but it does not model every business deduction or filing nuance." },
@@ -112,6 +51,7 @@ const FAQS = [
 
 export default function IncomeTaxCalculator() {
   const [referenceYear, setReferenceYear] = useState(2026);
+  const [taxYear, setTaxYear] = useState(2026);
   const [comparisonRrsp, setComparisonRrsp] = useState(10000);
   const [income, setIncome] = useState(85000);
   const [province, setProvince] = useState("ON");
@@ -130,58 +70,22 @@ export default function IncomeTaxCalculator() {
   const incomeValue = asNumber(income);
   const rrspValue = asNumber(rrsp);
 
-  const results = useMemo(() => {
-    const taxableIncome = Math.max(0, incomeValue - rrspValue);
-    const prov = PROVINCIAL[province];
-    const federalTax = calcTax(taxableIncome, FEDERAL.brackets, getFederalBasicPersonalAmount(taxableIncome));
-    const provTax = calcTax(taxableIncome, prov.brackets, prov.basicPersonal);
-    const cpp = selfEmployed ? Math.min(calcCPP(incomeValue) * 2, 9292.9) : calcCPP(incomeValue);
-    const ei = selfEmployed ? 0 : calcEI(incomeValue, province);
-    const totalDeductions = federalTax + provTax + cpp + ei;
-    const takeHome = incomeValue - totalDeductions;
-    const effectiveRate = incomeValue > 0 ? totalDeductions / incomeValue : 0;
-
-    let marginalFederal = 0.14;
-    for (const bracket of FEDERAL.brackets) {
-      if (taxableIncome > bracket.min) marginalFederal = bracket.rate;
-    }
-
-    let marginalProv = prov.brackets[0].rate;
-    for (const bracket of prov.brackets) {
-      if (taxableIncome > bracket.min) marginalProv = bracket.rate;
-    }
-
-    return {
-      federalTax,
-      provTax,
-      cpp,
-      ei,
-      totalDeductions,
-      takeHome,
-      effectiveRate,
-      marginalFederal,
-      marginalProv,
-      marginalCombined: marginalFederal + marginalProv,
-      taxableIncome,
-    };
-  }, [incomeValue, province, rrspValue, selfEmployed]);
-
+  const results = useMemo(() => estimateAnnualIncomeTax({income:incomeValue,rrsp:rrspValue,province,year:taxYear,selfEmployed}), [incomeValue, province, rrspValue, selfEmployed,taxYear]);
   const compareTax = (deduction) => {
-    const taxable = Math.max(0, incomeValue - Math.max(0, asNumber(deduction)));
-    const provincial = PROVINCIAL[province];
-    return calcTax(taxable, FEDERAL.brackets, getFederalBasicPersonalAmount(taxable)) + calcTax(taxable, provincial.brackets, provincial.basicPersonal);
+    const r=estimateAnnualIncomeTax({income:incomeValue,rrsp:asNumber(deduction),province,year:taxYear,selfEmployed});
+    return r.federalTax+r.provTax;
   };
   const provinceName = PROVINCES.find((p) => p.code === province)?.name || "Province";
 
   return (
     <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="Canadian Income Tax Calculator 2026 - All Provinces"
-        description="Free 2026 Canadian income tax calculator. Estimate federal and provincial income tax, CPP, EI, take-home pay, and marginal versus effective tax rate."
+        title="Canadian Income Tax Calculator 2026 & 2027 | Take-Home Pay"
+        description="Free 2026 and 2027 Canadian income tax estimator. Estimate federal and provincial income tax, CPP, EI, take-home pay, and marginal versus effective tax rate."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
       />
       <ToolPageSchema
-        name="Canadian Income Tax Calculator 2026"
+        name="Canadian Income Tax Calculator 2026 and 2027"
         description="Canadian income tax calculator for federal and provincial tax estimates, CPP, EI, take-home pay, and RRSP deduction impact."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
         category="FinanceApplication"
@@ -195,7 +99,7 @@ export default function IncomeTaxCalculator() {
         </p>
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800"><span className="font-bold text-primary dark:text-white">Calculation year: 2026</span><a className="font-semibold text-secondary hover:underline" href="#tax-year-reference-details">2026 / 2027 published limits ↓</a></div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800"><label className="font-bold text-primary dark:text-white">Calculation year <select aria-label="Calculation year" className="ml-2 rounded border p-2 dark:bg-slate-900" value={taxYear} onChange={e=>{trackStartOnce();setTaxYear(Number(e.target.value));}}><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label><a className="font-semibold text-secondary hover:underline" href="#tax-year-reference-details">2026 / 2027 published limits ↓</a></div>
       <a href="#income-tax-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white md:hidden"><span><span className="block text-xs font-semibold">Estimated annual take-home</span><strong className="eft-metric mt-1 block text-xl">{fmt(results.takeHome)}</strong></span><span className="shrink-0 font-bold text-secondary">See results ↓</span></a>
       <section className="grid items-start gap-6 md:grid-cols-2 lg:gap-8" aria-label="Canadian income tax inputs and live results">
         <div className="eft-surface space-y-5 p-5 sm:p-7">
@@ -213,7 +117,7 @@ export default function IncomeTaxCalculator() {
           <div>
             <label className="block text-sm font-medium mb-1">Province or Territory</label>
             <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => { trackStartOnce(); setProvince(e.target.value); }}>
-              {PROVINCES.map((item) => <option key={item.code} value={item.code}>{item.name}</option>)}
+              {PROVINCES.map((item) => <option key={item.code} value={item.code} disabled={taxYear===2027 && item.code==="QC"}>{item.name}</option>)}
             </select>
           </div>
 
@@ -232,7 +136,7 @@ export default function IncomeTaxCalculator() {
           </div>
 
           <div className="pt-2 border-t dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
-            <p>Using 2026 federal payroll guidance plus simplified provincial and payroll assumptions. Results are approximate.</p>
+            <p>Using {taxYear} bracket-based estimates. 2027 Quebec is not available. Ontario health premium, provincial surtaxes and reductions, territorial payroll taxes and other credits are not fully modeled. Quebec 2026 and self-employed results are especially approximate.</p>
           </div>
         </div>
 
@@ -307,8 +211,8 @@ export default function IncomeTaxCalculator() {
       </details>
       
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-gray-800">
-        <h2 className="text-xl font-bold text-primary dark:text-accent">Side-by-side RRSP deduction comparison · 2026 tax assumptions</h2>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Uses the same income and province. The 2027 selector above changes published reference limits only; these calculations stay on the verified 2026 model.</p>
+        <h2 className="text-xl font-bold text-primary dark:text-accent">Side-by-side RRSP deduction comparison · {taxYear} tax assumptions</h2>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Uses the same income, province and calculation year. The separate published-limits panel is for reference only.</p>
         <label htmlFor="comparison-rrsp" className="mt-4 block text-sm font-semibold">Scenario B: RRSP deduction (CAD)</label>
         <input id="comparison-rrsp" type="number" min="0" value={comparisonRrsp} onChange={e=>{trackStartOnce();setComparisonRrsp(parseNumericInput(e.target.value));}} className="mt-2 w-full rounded-lg border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -342,7 +246,7 @@ export default function IncomeTaxCalculator() {
         <div className="mt-6 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5">
           <p className="font-bold text-blue-800 dark:text-blue-300 mb-1">RRSP deduction opportunity</p>
           <p className="text-sm text-blue-700 dark:text-blue-400">
-            At this income level, a $10,000 RRSP contribution could save roughly <strong>{fmt(Math.round(10000 * results.marginalCombined))}</strong> in tax.
+            At this income level, a $10,000 RRSP deduction could save roughly <strong>{fmt(Math.max(0,compareTax(0)-compareTax(10000)))}</strong> in tax.
             <SurfaceTrackedLink to="/tools/rrsp-calculator" eventName="tool_result_cta_click" ctaLabel="rrsp_opportunity_banner" trackingParams={{ tool_name: "income_tax_calculator", section: "opportunity_banner", destination_type: "tool" }} className="underline font-semibold ml-1">Open the RRSP calculator</SurfaceTrackedLink>
           </p>
         </div>
@@ -380,9 +284,9 @@ export default function IncomeTaxCalculator() {
 
       <MethodologyPanel
         title="How this tax calculator works"
-        summary="This calculator estimates income tax using 2026 federal and provincial bracket assumptions, then adds CPP and EI payroll deductions to show approximate take-home pay. It is designed for directional planning, not tax filing."
+        summary="This calculator estimates income tax using selected-year federal and provincial bracket assumptions, then adds CPP and EI payroll deductions to show approximate take-home pay. It is designed for directional planning, not tax filing."
         assumptions={[
-          "The federal 2026 bracket assumptions reflect CRA payroll guidance published for January 1, 2026, including a 14% lowest federal rate. Provincial handling here remains simplified.",
+          "2026 and 2027 federal and provincial brackets follow published CRA data; 2027 excludes Quebec. Provincial handling remains simplified. Standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included outside Quebec.",
           "CPP and EI are modeled using standard payroll assumptions and maximums rather than employer-specific payroll systems.",
           "This page does not include every tax credit, deduction, benefit, or employment nuance that may appear on a real return or pay stub.",
           "RRSP contributions are treated as reducing taxable income before income tax is calculated.",
