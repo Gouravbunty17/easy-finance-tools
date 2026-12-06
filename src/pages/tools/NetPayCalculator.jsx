@@ -122,7 +122,7 @@ export default function NetPayCalculator() {
         { href: "/tools/salary-to-hourly-calculator", title: "Salary to hourly calculator", body: "Convert gross salary first if you are comparing offers or freelance rates." },
         { href: "/tools/rrsp-calculator", title: "RRSP calculator", body: "Compare whether RRSP contributions should be part of the next paycheque plan." },
       ]}
-      footerNote="Educational estimate only. Employer-specific payroll rules, provincial surtaxes and reductions, Ontario health premium, territorial payroll taxes, additional credits and benefits can change a real pay stub. Quebec results are especially approximate because QPP/QPIP and Quebec-specific federal tax treatment are not fully modelled."
+      footerNote="Educational estimate only. Includes Ontario health premium and surtax and basic Ontario/BC reductions. Other provincial reductions, employer-specific payroll rules, territorial payroll taxes, additional credits and benefits can change a real pay stub. Quebec results are especially approximate because QPP/QPIP and Quebec-specific federal tax treatment are not fully modelled."
     >
       <OfficialSourceNote
         title="Source check for payroll estimates"
@@ -254,7 +254,7 @@ export default function NetPayCalculator() {
         title="Methodology: how this net pay calculator works"
         summary="The calculator annualizes salary or hourly income, subtracts modeled payroll RRSP contributions from taxable income, estimates federal and provincial income tax, then applies CPP, CPP2, EI, and other per-pay deductions."
         assumptions={[
-          "Federal and provincial tax brackets are selected-year planning tables. 2027 excludes Quebec. Outside Quebec, standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included.",
+          "Federal and provincial tax brackets are selected-year planning tables. 2027 excludes Quebec. Outside Quebec, standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included. Ontario surtax and health premium, basic Ontario/BC tax reductions and Yukon employment credit are included.",
           "CPP, CPP2, and EI use annual caps and are then divided by the selected pay frequency.",
           "Tax credits, benefit deductions, taxable benefits, bonuses, and employer-specific payroll rules are not fully modeled.",
           "RRSP contributions are treated as payroll deductions entered per pay period.",
