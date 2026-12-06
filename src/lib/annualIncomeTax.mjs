@@ -21,7 +21,7 @@ const PROVINCIAL_2026 = {
   NU: { brackets: [{ min: 0, max: 55801, rate: 0.04 }, { min: 55801, max: 111602, rate: 0.07 }, { min: 111602, max: 181439, rate: 0.09 }, { min: 181439, max: Infinity, rate: 0.115 }], basicPersonal: 19659 },
   ON: { brackets: [{ min: 0, max: 53891, rate: 0.0505 }, { min: 53891, max: 107785, rate: 0.0915 }, { min: 107785, max: 150000, rate: 0.1116 }, { min: 150000, max: 220000, rate: 0.1216 }, { min: 220000, max: Infinity, rate: 0.1316 }], basicPersonal: 12989 },
   PE: { brackets: [{ min: 0, max: 33928, rate: 0.095 }, { min: 33928, max: 65820, rate: 0.1347 }, { min: 65820, max: 106890, rate: 0.166 }, { min: 106890, max: 142520, rate: 0.1762 }, { min: 142520, max: 200000, rate: 0.19 }, { min: 200000, max: Infinity, rate: 0.2 }], basicPersonal: 15000 },
-  QC: { brackets: [{ min: 0, max: 53255, rate: 0.14 }, { min: 53255, max: 106495, rate: 0.19 }, { min: 106495, max: 129590, rate: 0.24 }, { min: 129590, max: Infinity, rate: 0.2575 }], basicPersonal: 17183 },
+  QC: { brackets: [{ min: 0, max: 54345, rate: 0.14 }, { min: 54345, max: 108680, rate: 0.19 }, { min: 108680, max: 132245, rate: 0.24 }, { min: 132245, max: Infinity, rate: 0.2575 }], basicPersonal: 18952 },
   SK: { brackets: [{ min: 0, max: 54532, rate: 0.105 }, { min: 54532, max: 155805, rate: 0.125 }, { min: 155805, max: Infinity, rate: 0.145 }], basicPersonal: 20381 },
   YT: { brackets: [{ min: 0, max: 58523, rate: 0.064 }, { min: 58523, max: 117045, rate: 0.09 }, { min: 117045, max: 181440, rate: 0.109 }, { min: 181440, max: 500000, rate: 0.128 }, { min: 500000, max: Infinity, rate: 0.15 }], basicPersonal: 16452 },
 };
@@ -106,7 +106,7 @@ export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEm
   const standardEmployee=!selfEmployed&&province!=='QC';
   const taxableIncome=Math.max(0,gross-deduction-(standardEmployee?c.enhanced:0));
   const baseCredits=standardEmployee?c.base+ei:0;
-  const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+(standardEmployee?Math.min(gross,f.employmentAmount):0));
+  const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+(standardEmployee?Math.min(gross,f.employmentAmount):0))*(province==='QC'?.835:1);
   let bpa=province==='YT'?federalBasicPersonalAmount(taxableIncome,year):p.basicPersonal;
   if(province==='MB') bpa*=Math.max(0,Math.min(1,(400000-taxableIncome)/200000));
   const basicProvTax=bracketTax(taxableIncome,p.brackets,bpa+baseCredits+(standardEmployee&&province==='YT'?Math.min(gross,f.employmentAmount):0));
