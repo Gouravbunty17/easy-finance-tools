@@ -3,6 +3,8 @@ import CanadianEducationArticle from "./CanadianEducationArticle";
 import { dividendTaxOfficialSources, rrspOfficialSources, tfsaOfficialSources } from "../../config/officialSources";
 
 const sources = [
+  {label:"CRA: T5 dividend gross-up and credits",body:"Official eligible and non-eligible dividend reporting rates.",href:"https://www.canada.ca/en/revenue-agency/services/forms-publications/publications/t4015/t5-guide-return-investment-income.html"},
+  {label:"CRA: Mutual fund tax treatment",body:"Distribution reporting, reinvestment and adjusted cost base.",href:"https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/personal-income/line-12700-capital-gains/completing-schedule-3/tax-treatment-mutual-funds.html"},
   ...dividendTaxOfficialSources,
   tfsaOfficialSources[0],
   rrspOfficialSources[0],
@@ -23,10 +25,10 @@ const article = {
   category: "Dividends",
   icon: "Tax",
   gradient: "from-amber-600 to-emerald-700",
-  displayDate: "Last updated July 6, 2026",
-  lastUpdated: "July 6, 2026",
+  displayDate: "Last updated December 6, 2026",
+  lastUpdated: "December 6, 2026",
   datePublished: "2026-07-06",
-  dateModified: "2026-07-06",
+  dateModified: "2026-12-06",
   readTime: "11 min read",
   decisionToolTopic: "dividends",
   officialSources: sources,
@@ -35,7 +37,8 @@ const article = {
     "Covered call ETF tax treatment depends on the account and the character of distributions. In taxable accounts, distributions may include dividends, capital gains, interest, foreign income, or return of capital, each with different reporting implications. In TFSA and RRSP accounts, the wrapper changes tax timing, but investment risk remains.",
   keyPoints: [
     "Do not assume a monthly distribution is all eligible Canadian dividends.",
-    "Return of capital can reduce adjusted cost base in taxable accounts.",
+    "Return of capital generally reduces adjusted cost base in taxable accounts; a negative cost base triggers a capital gain.",
+    "A TFSA does not eliminate foreign withholding; an RRSP generally defers Canadian income tax until withdrawal.",
     "TFSA and RRSP wrappers change tax reporting but do not make strategy risk disappear.",
     "Verify tax character using ETF documents, tax slips, and official CRA guidance.",
   ],
@@ -66,6 +69,8 @@ const article = {
         "A fund's distribution yield is not the same as after-tax return. A taxable investor may owe different amounts depending on the distribution type. Even before tax, total return includes both cash distributions and price movement.",
         "Return of capital deserves special attention. ROC can be tax-deferred in the current year, but it can reduce adjusted cost base. That may increase a future capital gain or create other tracking issues. ROC is not automatically bad, but it should not be mistaken for free income.",
         "For tax planning, use actual tax slips, ETF year-end tax breakdowns, and your own records. Avoid relying only on marketing yield or monthly payout rate.",
+        "Eligible Canadian dividends generally have a 38% gross-up and a federal dividend tax credit of 15.0198% of the taxable amount. Non-eligible dividends generally have a 15% gross-up and a 9.0301% federal credit. Provincial credits differ. Foreign dividends and interest generally enter taxable income in full; the general capital-gains inclusion rate is one-half. Return of capital generally reduces adjusted cost base. If ACB becomes negative, a capital gain can arise.",
+        "Reinvesting a taxable distribution through DRIP does not remove the reporting obligation. Use the distribution tax character or a separately calculated blended rate in our dividend simulator; the simulator does not reconstruct your tax return or track future ACB.",
       ],
     },
     {
