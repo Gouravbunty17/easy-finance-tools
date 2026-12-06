@@ -4,7 +4,8 @@
 export const MAX_CPP_65 = 1507.65;
 export const YMPE_2026 = 74600;
 export const YAMPE_2026 = 85000;
-export const OAS_MONTHLY_65 = 762.5;
+import { OAS_Q4_2026 } from './benefitReference.mjs';
+export const OAS_MONTHLY_65 = OAS_Q4_2026.oas65;
 export const OAS_CLAWBACK_MIN = 95323;
 const round2 = n => Math.round(n * 100) / 100;
 export function estimateCPP(yearsContributed, avgIncome, startAge) {
