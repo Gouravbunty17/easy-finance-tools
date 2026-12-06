@@ -4,7 +4,8 @@ import {getTaxYearReference, getRrspDollarLimit, estimateEiPremium} from '../src
 test('Verified 2026/2027 CRA registered plans and CPP earnings limits', () => {
   assert.equal(getRrspDollarLimit(2026), 33810); assert.equal(getRrspDollarLimit(2027), 35390);
   assert.equal(getTaxYearReference(2027).ympe, 76700); assert.equal(getTaxYearReference(2027).yampe, 87400);
-  assert.equal(getTaxYearReference(2027).tfsaAnnualLimit, null);
+  assert.equal(getTaxYearReference(2027).tfsaAnnualLimit, 7500);
+  assert.equal(getTaxYearReference(2026).tfsaAnnualLimit, 7000);
   assert.equal(getTaxYearReference(2027).fullTaxModelAvailable, false);
 });
 test('ESDC 2027 EI rates and earnings maximum are applied', () => {
