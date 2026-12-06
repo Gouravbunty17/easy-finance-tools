@@ -10,7 +10,11 @@ test("Mortgage and FHSA pages preserve calculations and add one-time anonymous i
   assert.match(mortgage,/getMortgagePayment\(/);
   assert.match(fhsa,/calculateFhsaScenario\(/);
   assert.match(fhsa,/id="fhsa-quick-results"/);
-  assert.ok(fhsa.indexOf('label="Planned annual contribution"')<fhsa.indexOf('label="Annual income"'));
+  const contributionIndex=fhsa.indexOf('label="Planned annual contribution"');
+  const incomeIndex=fhsa.indexOf('label="Taxable income before new FHSA deduction"');
+  assert.ok(contributionIndex>=0,"Planned contribution input must exist");
+  assert.ok(incomeIndex>=0,"Taxable income input must exist");
+  assert.ok(contributionIndex<incomeIndex,"Contribution input must precede taxable income");
 });
 test("The analytics hook emits category-only milestones, never income, balances or mortgage inputs",()=>{
   const hook=src("src/hooks/useCalculatorEngagement.js");

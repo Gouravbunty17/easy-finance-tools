@@ -16,12 +16,12 @@ import {
   getFhsaIncomeExample,
 } from '../../lib/fhsaPlanning';
 
-const PAGE_LAST_UPDATED = 'April 26, 2026';
+const PAGE_LAST_UPDATED = 'December 6, 2026';
 
 const FAQS = [
   {
-    q: 'How much can I contribute to an FHSA in 2026?',
-    a: 'The annual FHSA contribution limit for 2026 is $8,000, with a lifetime contribution cap of $40,000. If you opened the account earlier and did not use the full annual limit, up to $8,000 of unused room can carry forward.',
+    q: 'How much can I contribute to an FHSA in 2026 or 2027?',
+    a: 'The standard annual FHSA participation limit for 2026 and 2027 is $8,000, with a lifetime contribution cap of $40,000. If you opened the account earlier and did not use the full annual limit, up to $8,000 of unused room can carry forward.',
   },
   {
     q: 'Do unused FHSA room amounts carry forward?',
@@ -51,6 +51,8 @@ const FAQS = [
 
 const EXAMPLE_INPUTS = {
   birthYear: 1994,
+  openingYear: 2026,
+  taxYear: 2026,
   province: 'ON',
   income: 90000,
   availableRoomNow: 8000,
@@ -122,7 +124,7 @@ const RELATED_DECISION_LINKS = [
 const FHSA_CALCULATOR_CHECKLIST = [
   {
     title: 'Contribution room',
-    body: 'How much 2026 room you can use now, plus whether carry-forward room is actually available.',
+    body: 'How much personal participation room you can use now, plus whether carry-forward room is actually available.',
   },
   {
     title: 'Estimated tax savings',
@@ -144,23 +146,23 @@ export default function FHSACalculatorCanada2026() {
   return (
     <div>
       <SEO
-        title="FHSA Contribution Limit & Tax Savings Guide (2026) | Canada"
-        description="Learn 2026 FHSA annual and lifetime limits, unused contribution-room carryforward, tax deductions and qualifying withdrawals. Try the free calculator."
+        title="FHSA Contribution Limits & Tax Savings Guide 2026–2027 | Canada"
+        description="Learn 2026 and 2027 FHSA participation limits, carryforward, closure deadlines, tax deductions and qualifying withdrawals. Try the free calculator."
         canonical="https://easyfinancetools.com/blog/fhsa-calculator-canada-2026"
       />
       <ArticleSchema
-        headline="FHSA Contribution Room and Tax Savings: 2026 Canadian Guide"
+        headline="FHSA Contribution Room and Tax Savings: 2026–2027 Canadian Guide"
         description="A Canadian FHSA room and tax deduction guide with current reference limits, examples and a separate interactive calculator."
         url="https://easyfinancetools.com/blog/fhsa-calculator-canada-2026"
         datePublished="2026-04-23"
-        dateModified="2026-04-26"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
 
       <BlogHero
         icon="FHSA"
         category="FHSA | First home"
-        title="FHSA Contribution Room and Tax Savings: 2026 Canadian Guide"
+        title="FHSA Contribution Room and Tax Savings: 2026–2027 Canadian Guide"
         date={PAGE_LAST_UPDATED}
         readTime="10 min read"
         gradient="from-emerald-500 to-teal-700"
@@ -177,9 +179,9 @@ export default function FHSACalculatorCanada2026() {
         </nav>
         <TLDRBox
           headline="What should an FHSA calculator tell you?"
-          answer={`A useful FHSA calculator should show your 2026 contribution room, the value of the deduction at your income level, the projected down-payment balance, and whether the FHSA still beats the TFSA or RRSP for the same dollar. In 2026, the annual FHSA contribution limit is ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, and in Ontario someone earning ${formatFhsaCurrency(EXAMPLE_INPUTS.income)} could see roughly ${formatFhsaCurrency(quickExample.estimatedTaxSavings)} of estimated tax savings from a full-year FHSA contribution.`}
+          answer={`A useful FHSA calculator should show your available contribution room, the value of the deduction at your income level, the projected down-payment balance, and whether the FHSA still beats the TFSA or RRSP for the same dollar. In 2026, the annual FHSA contribution limit is ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, and in Ontario someone earning ${formatFhsaCurrency(EXAMPLE_INPUTS.income)} could see roughly ${formatFhsaCurrency(quickExample.estimatedTaxSavings)} of estimated tax savings from a full-year FHSA contribution.`}
           points={[
-            `2026 annual FHSA limit: ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}`,
+            `Standard annual FHSA limit: ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}`,
             `Lifetime FHSA limit: ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)}`,
             'Unused room can carry forward, but only after the account is open',
             'A real purchase timeline matters almost as much as the tax deduction',
@@ -225,8 +227,8 @@ export default function FHSACalculatorCanada2026() {
             {' '}
             or go straight to the
             {' '}
-            <TrackedLink articleSlug="fhsa-calculator-canada-2026" ctaLabel="fhsa_tfsa_vs_rrsp_inline" to="/blog/tfsa-vs-rrsp-canada-2026" className="text-primary underline">
-              TFSA vs RRSP hub
+            <TrackedLink articleSlug="fhsa-calculator-canada-2026" ctaLabel="fhsa_tfsa_vs_rrsp_inline" to="/tools/tfsa-vs-rrsp-calculator" className="text-primary underline">
+              Equal-cost TFSA vs RRSP calculator
             </TrackedLink>
             {' '}
             before you assume the FHSA automatically wins.
@@ -261,13 +263,13 @@ export default function FHSACalculatorCanada2026() {
         </section>
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">2026 FHSA contribution rules</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">2026 and 2027 FHSA participation rules</p>
           <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">The contribution rules matter almost as much as the deduction</h2>
           <div className="mt-5 grid gap-4 md:grid-cols-3">
             {[
               {
                 title: 'Annual limit',
-                body: `${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} in 2026, before any carry-forward room is added.`,
+                body: `${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} in both 2026 and 2027, before any carry-forward room is added.`,
               },
               {
                 title: 'Lifetime cap',
@@ -285,7 +287,7 @@ export default function FHSACalculatorCanada2026() {
             ))}
           </div>
           <p className="mt-5 text-sm leading-7 text-slate-600 dark:text-slate-300">
-            The carry-forward rule is the part many people miss. If you have not opened the FHSA yet, unused room does not start stacking automatically. That is one reason the account can be worth opening earlier even if you are not ready to max it right away.
+            RRSP-to-FHSA transfers use participation and lifetime room but do not produce another deduction. The calculator assumes ordinary deductible cash contributions and no prior qualifying withdrawal. The maximum participation period generally ends on December 31 of the earliest of the year of the first FHSA’s 15th anniversary, the year you turn 71, or the year after your first qualifying withdrawal. See the <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/closing-your-fhsa.html" className="underline">CRA closure rules</a>. The carry-forward rule is the part many people miss. If you have not opened the FHSA yet, unused room does not start stacking automatically. That is one reason the account can be worth opening earlier even if you are not ready to max it right away.
           </p>
         </section>
 
@@ -294,7 +296,7 @@ export default function FHSACalculatorCanada2026() {
           <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">The deduction is useful, but only when it changes a real decision</h2>
           <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
             <p>
-              The FHSA deduction works like an RRSP deduction: the contribution can reduce taxable income for the year. The value of that deduction depends on your current marginal tax rate, which means the same
+              The FHSA deduction works like an RRSP deduction: the contribution can reduce taxable income for the year. The value of that deduction depends on the progressive income-tax difference before and after the contribution, which means the same
               {' '}
               {formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}
               {' '}
@@ -334,7 +336,7 @@ export default function FHSACalculatorCanada2026() {
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Income example</p>
                 <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">{formatFhsaCurrency(example.income)}</h3>
                 <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
-                  Approximate marginal rate:
+                  Nominal top bracket rate (2026):
                   {' '}
                   {(example.marginalRate * 100).toFixed(1)}%
                 </p>
@@ -448,9 +450,9 @@ export default function FHSACalculatorCanada2026() {
           updated={CONTENT_LAST_REVIEWED}
           reviewer="Gourav Kumar"
           assumptions={[
-            'The calculator and examples rely on a simplified marginal-tax-rate lookup by province and income.',
+            'The calculator and examples estimate the progressive income tax difference before and after new deductible cash contributions. Basic personal credits and selected provincial adjustments are modeled; taxable income is assumed equal to net income. Selected-year tax rules and income are held constant. No payroll, AMT, benefit effects or prior unused deductions are modeled.',
             'Current FHSA room is always a planning estimate until you verify it with CRA.',
-            `2026 FHSA limits on this page assume an annual contribution cap of ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} and a lifetime limit of ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)}.`,
+            `2026–2027 standard FHSA limits on this page assume an annual contribution cap of ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} and a lifetime limit of ${formatFhsaCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)}.`,
             'Growth projections use a fixed return assumption and do not model fees, volatility, or monthly price swings.',
           ]}
           sources={[

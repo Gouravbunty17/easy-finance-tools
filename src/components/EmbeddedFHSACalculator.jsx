@@ -61,6 +61,8 @@ export default function EmbeddedFHSACalculator({
   intro = 'Start with a realistic home-saving example, then change your income, province, and contribution amount to see how the deduction and growth outlook shift.',
 }) {
   const initialState = useMemo(() => buildFhsaInitialState(initialValues), [initialValues]);
+  const [taxYear,setTaxYear]=useState(initialState.taxYear);
+  const [openingYear,setOpeningYear]=useState(String(initialState.openingYear));
   const [birthYear, setBirthYear] = useState(String(initialState.birthYear));
   const [province, setProvince] = useState(initialState.province);
   const [income, setIncome] = useState(String(initialState.income));
@@ -72,6 +74,7 @@ export default function EmbeddedFHSACalculator({
   const [yearsToPurchase, setYearsToPurchase] = useState(String(initialState.yearsToPurchase));
 
   const result = useMemo(() => calculateFhsaScenario({
+    taxYear,openingYear,
     birthYear,
     province,
     income,
@@ -81,7 +84,7 @@ export default function EmbeddedFHSACalculator({
     annualContribution,
     expectedReturn,
     yearsToPurchase,
-  }), [annualContribution, availableRoomNow, birthYear, contributedToDate, currentBalance, expectedReturn, income, province, yearsToPurchase]);
+  }), [taxYear,openingYear,annualContribution, availableRoomNow, birthYear, contributedToDate, currentBalance, expectedReturn, income, province, yearsToPurchase]);
 
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
@@ -94,9 +97,9 @@ export default function EmbeddedFHSACalculator({
 
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             <MetricCard
-              label="Estimated tax savings"
+              label="Estimated total tax savings"
               value={formatFhsaCurrency(result.totalTaxSavings)}
-              hint={`Approximate value at a ${Math.round(result.marginalRate * 1000) / 10}% marginal rate.`}
+              hint={`Year one: ${formatFhsaCurrency(result.yearOneTaxSavings)}. Progressive tax estimates; not a guaranteed refund.`}
               tone="success"
             />
             <MetricCard
@@ -106,9 +109,9 @@ export default function EmbeddedFHSACalculator({
               tone="primary"
             />
             <MetricCard
-              label="Projected balance"
+              label="Projected balance at modeled horizon"
               value={formatFhsaCurrency(result.projectedBalance)}
-              hint={`Includes ${formatFhsaCurrency(result.projectedGrowth)} of projected growth.`}
+              hint={`Includes ${formatFhsaCurrency(result.projectedGrowth)} of projected growth over ${result.horizon} modeled calendar years.`}
               tone="warning"
             />
           </div>
@@ -116,7 +119,7 @@ export default function EmbeddedFHSACalculator({
           <div className="mt-6 grid gap-4 md:grid-cols-2">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900/60">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Plain-English interpretation</p>
-              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{result.interpretation}</p>
+              <p className="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">{result.interpretation}</p><p className="mt-2 text-xs">Assumes ordinary new deductible cash contributions, no prior qualifying withdrawal, and constant income and selected-year tax rules. Verify personal room and eligibility.</p>
             </div>
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900/60">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Current planning view</p>
@@ -133,6 +136,7 @@ export default function EmbeddedFHSACalculator({
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Input</p>
           <h3 className="mt-2 text-xl font-bold text-primary dark:text-accent">Test your own FHSA scenario</h3>
           <div className="mt-5 space-y-4">
+            <div><label htmlFor="embedded-fhsa-tax-year" className="block text-sm font-bold">Tax year</label><select id="embedded-fhsa-tax-year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="mt-1 w-full rounded-xl border-2 border-slate-200 p-3 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select><p className="mt-1 text-xs">Selected year's tax assumptions held constant throughout the projection. Quebec 2027 unavailable.</p></div>
             <div>
               <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">Province</label>
               <select
@@ -141,13 +145,13 @@ export default function EmbeddedFHSACalculator({
                 className="focus-ring w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 {CANADIAN_PROVINCES.map((item) => (
-                  <option key={item.value} value={item.value}>{item.label}</option>
+                  <option key={item.value} value={item.value} disabled={taxYear===2027&&item.value==="QC"}>{item.label}</option>
                 ))}
               </select>
             </div>
 
             <InputField
-              label="Annual income"
+              label="Taxable income before new FHSA deduction"
               value={income}
               onChange={(event) => setIncome(parseNumericInput(event.target.value))}
               min={0}
@@ -181,7 +185,7 @@ export default function EmbeddedFHSACalculator({
               suffix="CAD"
             />
             <InputField
-              label="Contributions already made"
+              label="Lifetime contributions and RRSP transfers already made"
               value={contributedToDate}
               onChange={(event) => setContributedToDate(parseNumericInput(event.target.value))}
               min={0}
@@ -207,19 +211,20 @@ export default function EmbeddedFHSACalculator({
               step={1}
               suffix="yrs"
             />
+            <InputField label="First FHSA opening year" value={openingYear} onChange={e=>setOpeningYear(parseNumericInput(e.target.value,{integer:true}))} min={2023} max={taxYear} step={1} helpText="Enter actual first account opening year. Assumes no prior qualifying withdrawal." />
             <InputField
               label="Birth year"
               value={birthYear}
               onChange={(event) => setBirthYear(parseNumericInput(event.target.value, { integer: true }))}
-              min={1950}
-              max={2008}
+              min={1900}
+              max={taxYear-18}
               step={1}
             />
           </div>
 
-          {!result.likelyAgeEligible ? (
+          {!result.likelyAgeEligible || !result.validOpening || result.limitedHorizon ? (
             <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">
-              This scenario may fall outside the usual FHSA age rules. Treat the output as exploratory until eligibility is confirmed.
+              {result.interpretation} Modeled closure year: {result.closingYear}. Modeled calendar years: {result.horizon}. Verify actual eligibility and any earlier closure after a qualifying withdrawal.
             </div>
           ) : null}
         </aside>

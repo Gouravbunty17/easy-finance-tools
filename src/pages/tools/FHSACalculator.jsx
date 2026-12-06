@@ -120,6 +120,8 @@ function ScenarioInput({ label, value, onChange, type = 'number', step, min, max
 }
 
 export default function FHSACalculator() {
+  const [taxYear,setTaxYear]=useState(2026);
+  const [openingYear,setOpeningYear]=useState(String(2023));
   const [birthYear, setBirthYear] = useState(String(DEFAULT_ASSUMPTIONS.fhsa.birthYear));
   const [province, setProvince] = useState(DEFAULT_ASSUMPTIONS.fhsa.province);
   const [income, setIncome] = useState(String(DEFAULT_ASSUMPTIONS.fhsa.income));
@@ -129,9 +131,10 @@ export default function FHSACalculator() {
   const [annualContribution, setAnnualContribution] = useState(String(DEFAULT_ASSUMPTIONS.fhsa.annualContribution));
   const [expectedReturn, setExpectedReturn] = useState(String(DEFAULT_ASSUMPTIONS.fhsa.expectedReturn));
   const [yearsToPurchase, setYearsToPurchase] = useState(String(DEFAULT_ASSUMPTIONS.fhsa.yearsToPurchase));
-  useCalculatorEngagement('fhsa_calculator', [birthYear, province, income, availableRoomNow, contributedToDate, currentBalance, annualContribution, expectedReturn, yearsToPurchase]);
+  useCalculatorEngagement('fhsa_calculator', [taxYear,openingYear,birthYear, province, income, availableRoomNow, contributedToDate, currentBalance, annualContribution, expectedReturn, yearsToPurchase]);
 
   const result = useMemo(() => calculateFhsaScenario({
+    taxYear,openingYear,
     birthYear,
     province,
     income,
@@ -141,7 +144,7 @@ export default function FHSACalculator() {
     annualContribution,
     expectedReturn,
     yearsToPurchase,
-  }), [annualContribution, availableRoomNow, birthYear, contributedToDate, currentBalance, expectedReturn, income, province, yearsToPurchase]);
+  }), [taxYear,openingYear,annualContribution, availableRoomNow, birthYear, contributedToDate, currentBalance, expectedReturn, income, province, yearsToPurchase]);
 
   const chartData = {
     labels: result.chartLabels,
@@ -161,12 +164,12 @@ export default function FHSACalculator() {
   return (
     <main className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="FHSA Calculator Canada 2026: Tax Savings, Room & Down Payment"
-        description="Estimate FHSA room, tax savings, and down-payment growth in minutes with Canadian eligibility caveats and account-comparison next steps."
+        title="FHSA Calculator Canada 2026 & 2027 | Tax Savings & Room"
+        description="Calculate FHSA tax savings, available contribution room and projected first-home savings in Canada. Compare 2026 and 2027 progressive estimates with personal limits."
         canonical="https://easyfinancetools.com/tools/fhsa-calculator"
       />
       <ToolPageSchema
-        name="FHSA Calculator Canada 2026"
+        name="FHSA Calculator Canada 2026 & 2027"
         description="Canadian FHSA planning tool for tax savings, contribution room, projected growth, and down-payment decisions."
         canonical="https://easyfinancetools.com/tools/fhsa-calculator"
         category="FinanceApplication"
@@ -175,7 +178,7 @@ export default function FHSACalculator() {
 
       <header className="mb-6 max-w-4xl">
         <span className="eft-eyebrow">FIRST HOME SAVINGS ACCOUNT · CANADA</span>
-        <h1 className="eft-display mt-3 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">FHSA contribution and tax savings calculator</h1>
+        <h1 className="eft-display mt-3 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">FHSA Calculator Canada</h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-300">Estimate your FHSA deduction value and down-payment savings using your own income, room and timeline. Check eligibility with CRA before contributing.</p>
       </header>
       <a href="#fhsa-quick-results" className="focus-ring mb-4 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
@@ -199,8 +202,9 @@ export default function FHSACalculator() {
               max={16000}
               step={500}
               suffix="CAD"
-              helpText={`The 2026 annual limit is ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} before carryforward.`}
+              helpText={`The standard annual limit is ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} before carryforward.`}
             />
+            <div><label htmlFor="fhsa-tax-year" className="block text-sm font-bold">Tax year</label><select id="fhsa-tax-year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="mt-1 w-full rounded-xl border-2 border-slate-200 p-3 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select><p className="mt-1 text-xs">Selected year's tax assumptions held constant throughout the projection. Quebec 2027 unavailable.</p></div>
             <div>
               <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">Province</label>
               <select
@@ -209,25 +213,26 @@ export default function FHSACalculator() {
                 className="focus-ring w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 {CANADIAN_PROVINCES.map((item) => (
-                  <option key={item.value} value={item.value}>{item.label}</option>
+                  <option key={item.value} value={item.value} disabled={taxYear===2027&&item.value==="QC"}>{item.label}</option>
                 ))}
               </select>
             </div>
 
             <ScenarioInput
-              label="Annual income"
+              label="Taxable income before new FHSA deduction"
               value={income}
               onChange={(event) => setIncome(parseNumericInput(event.target.value))}
               min={0}
               step={1000}
               suffix="CAD"
             />
+            <ScenarioInput label="First FHSA opening year" value={openingYear} onChange={e=>setOpeningYear(parseNumericInput(e.target.value,{integer:true}))} min={2023} max={taxYear} step={1} helpText="Enter actual first account opening year. Assumes no prior qualifying withdrawal." />
             <ScenarioInput
               label="Birth year"
               value={birthYear}
               onChange={(event) => setBirthYear(parseNumericInput(event.target.value, { integer: true }))}
-              min={1950}
-              max={2008}
+              min={1900}
+              max={taxYear-18}
               step={1}
             />
             <ScenarioInput
@@ -241,7 +246,7 @@ export default function FHSACalculator() {
               helpText="Check CRA before making a real contribution."
             />
             <ScenarioInput
-              label="Contributions already made"
+              label="Lifetime contributions and RRSP transfers already made"
               value={contributedToDate}
               onChange={(event) => setContributedToDate(parseNumericInput(event.target.value))}
               min={0}
@@ -287,20 +292,20 @@ export default function FHSACalculator() {
             </ul>
           </div>
 
-          {!result.likelyAgeEligible ? (
+          {!result.likelyAgeEligible || !result.validOpening || result.limitedHorizon ? (
             <div className="mt-4 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-900 dark:border-rose-800 dark:bg-rose-950/30 dark:text-rose-200">
-              Based on the birth year entered, this scenario may fall outside the usual FHSA age rules. Treat the output as exploratory until eligibility is confirmed.
+              {result.interpretation} Modeled closure year: {result.closingYear}. Modeled calendar years: {result.horizon}. Verify actual eligibility and any earlier closure after a qualifying withdrawal.
             </div>
           ) : null}
         </aside>
         <div id="fhsa-quick-results" className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-live="polite" aria-label="Estimated FHSA results">
-          <span className="eft-eyebrow">LIVE PLANNING ESTIMATE · 2026</span>
+          <span className="eft-eyebrow">LIVE PLANNING ESTIMATE · {taxYear}</span>
           <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Tax savings, room and home-fund growth</h2>
           <div className="mt-4 grid gap-3">
             <ResultMetric
-              label="Estimated tax savings"
+              label="Estimated total tax savings"
               value={formatCurrency(result.totalTaxSavings)}
-              hint={`Approximate tax deduction value at a ${Math.round(result.marginalRate * 1000) / 10}% marginal rate.`}
+              hint={`Year one: ${formatCurrency(result.yearOneTaxSavings)}. Progressive tax estimates; not a guaranteed refund.`}
               tone="success"
             />
             <ResultMetric
@@ -310,13 +315,13 @@ export default function FHSACalculator() {
               tone="primary"
             />
             <ResultMetric
-              label="Projected balance at purchase"
+              label="Projected balance at modeled horizon"
               value={formatCurrency(result.projectedBalance)}
-              hint={`Includes ${formatCurrency(result.projectedGrowth)} of projected growth over ${yearsToPurchase} years.`}
+              hint={`Includes ${formatCurrency(result.projectedGrowth)} of projected growth over ${result.horizon} modeled calendar years.`}
               tone="warning"
             />
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">These figures are estimates, not verified participation room or a guaranteed refund. Confirm your account opening date, unused room and first-time buyer status.</p>
+          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">Tax savings exclude transfers, earlier unused deductions and benefit effects. Enter remaining room after existing contributions and transfers. The projection ends no later than the modeled closure year; no prior qualifying withdrawal is assumed. Confirm eligibility and withdrawal timing.</p>
           <a href="#fhsa-in-depth" className="focus-ring mt-4 inline-flex min-h-11 items-center text-sm font-bold text-secondary hover:underline">Explore room rules and projections ↓</a>
         </div>
       </section>
@@ -326,7 +331,7 @@ export default function FHSACalculator() {
           <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">Understand the limits and tradeoffs</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
           <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">The FHSA annual reference is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, subject to your available participation room and lifetime limit. A qualifying home withdrawal has separate rules.</p>
-          <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the 2026 FHSA room and tax guide →</TrackedLink>
+          <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the FHSA room and tax guide →</TrackedLink>
         </div>
           <div className="mt-6">
             <EducationalDisclaimer />
@@ -542,7 +547,7 @@ export default function FHSACalculator() {
           <section className="mt-8 grid gap-4 md:grid-cols-3">
             {[
               {
-                title: '2026 FHSA checklist',
+                title: 'FHSA contribution checklist',
                 items: [
                   'Confirm first-time home buyer status before relying on the deduction.',
                   'Check current FHSA room with CRA before making a real contribution.',
@@ -602,7 +607,7 @@ export default function FHSACalculator() {
                 <table className="w-full text-sm">
                   <thead>
                     <tr className="border-b border-slate-200 text-left dark:border-slate-700">
-                      <th className="py-2 pr-4 font-semibold">Year</th>
+                      <th className="py-2 pr-4 font-semibold">Year</th><th className="py-2 pr-4 font-semibold">Tax savings</th>
                       <th className="py-2 pr-4 font-semibold">Room</th>
                       <th className="py-2 pr-4 font-semibold">Used</th>
                       <th className="py-2 pr-4 font-semibold">Carryforward</th>
@@ -612,7 +617,7 @@ export default function FHSACalculator() {
                   <tbody className="text-slate-600 dark:text-slate-300">
                     {result.yearlyBreakdown.map((row) => (
                       <tr key={row.year} className="border-b border-slate-100 dark:border-slate-800">
-                        <td className="py-2 pr-4 font-medium">Year {row.year}</td>
+                        <td className="py-2 pr-4 font-medium">{row.calendarYear}</td><td className="py-2 pr-4">{formatCurrency(row.taxSaving)}</td>
                         <td className="py-2 pr-4">{formatCurrency(row.roomThisYear)}</td>
                         <td className="py-2 pr-4">{formatCurrency(row.contributionUsed)}</td>
                         <td className="py-2 pr-4">{formatCurrency(row.carryforwardNextYear)}</td>
@@ -648,7 +653,7 @@ export default function FHSACalculator() {
         assumptions={[
           'Current FHSA room is entered as a planning estimate and should be verified with CRA before acting.',
           `Future yearly contributions are limited by the ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)} annual FHSA cap, limited carryforward handling, and the ${formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaLifetimeLimit)} lifetime contribution limit.`,
-          'Tax savings are estimated using a simplified marginal-rate lookup by province and income.',
+          'Tax savings use the progressive income tax difference before and after eligible new cash contributions, with basic personal credits and selected provincial adjustments. Taxable income is assumed equal to net income. Selected-year rates and income are held constant; payroll, AMT, benefit changes and prior unused deductions are excluded.',
           'Projected growth uses a fixed return assumption and does not model product fees, market volatility, or contribution timing differences.',
         ]}
         sources={[
