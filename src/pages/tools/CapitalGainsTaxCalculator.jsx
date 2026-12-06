@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
 import FAQ from "../../components/FAQ";
@@ -14,44 +14,16 @@ import { Bar } from "react-chartjs-2";
 import { Chart as ChartJS, BarElement, CategoryScale, LinearScale, Tooltip, Legend } from "chart.js";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { dividendTaxOfficialSources, taxOfficialSources } from "../../config/officialSources";
-import { estimateCapitalGainsTax } from "../../lib/canadianTaxMath.mjs";
+import { estimateProgressiveCapitalGains, netSaleProceeds } from "../../lib/progressiveCapitalGains.mjs";
 
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip, Legend);
 
 const FAQS = [
-  { q: "What is the inclusion rate?", a: "The inclusion rate for capital gains is 50% in 2026, including gains above $250,000. The proposed higher rate was cancelled in March 2025." },
+  { q: "What is the inclusion rate?", a: "The general inclusion rate is 50%, including gains above $250,000; the 2027 preview assumes the current law remains unchanged. The proposed higher rate was cancelled in March 2025." },
   { q: "What if I have a capital loss?", a: "A capital loss does not create capital gains tax in the year of the loss. It may be usable against capital gains subject to the applicable tax rules." },
   { q: "Does a TFSA avoid capital gains tax?", a: "Qualified gains inside a TFSA are generally tax-free, which is why the calculator shows $0 tax when the TFSA toggle is enabled." },
   { q: "Does this handle every capital gains rule?", a: "No. It simplifies many details, especially around business shares, rental property, crypto recordkeeping, and loss carry rules." },
 ];
-
-const TAX_BRACKETS = {
-  AB: [[0, 57375, 25], [57375, 114750, 30.5], [114750, 177922, 36], [177922, 253414, 44], [253414, Infinity, 48]],
-  BC: [[0, 45654, 20.06], [45654, 91310, 28.7], [91310, 104835, 31.0], [104835, 127299, 38.7], [127299, 172602, 43.7], [172602, 240716, 46.2], [240716, Infinity, 53.5]],
-  ON: [[0, 51446, 20.05], [51446, 102894, 29.65], [102894, 150000, 33.89], [150000, 220000, 43.41], [220000, Infinity, 53.53]],
-  QC: [[0, 51780, 27.53], [51780, 103545, 37.12], [103545, 126000, 45.71], [126000, Infinity, 53.31]],
-  MB: [[0, 36842, 25.8], [36842, 79625, 37.9], [79625, Infinity, 50.4]],
-  SK: [[0, 49720, 25], [49720, 142058, 33], [142058, Infinity, 47]],
-  NS: [[0, 29590, 23.79], [29590, 59180, 37.17], [59180, 93000, 43.5], [93000, 150000, 50.0], [150000, Infinity, 54.0]],
-  NB: [[0, 47715, 27.16], [47715, 95431, 37.52], [95431, 176756, 46.84], [176756, Infinity, 53.3]],
-  NL: [[0, 43198, 23.7], [43198, 86395, 33.95], [86395, 154244, 44.5], [154244, Infinity, 51.3]],
-  PE: [[0, 32656, 24.8], [32656, 64313, 37.3], [64313, 105000, 42.0], [105000, Infinity, 47.37]],
-  NT: [[0, 50597, 20.9], [50597, 101198, 30.6], [101198, 164525, 39], [164525, Infinity, 47]],
-  NU: [[0, 53268, 19], [53268, 106537, 28], [106537, 173205, 35], [173205, Infinity, 45]],
-  YT: [[0, 55867, 21.4], [55867, 111733, 29.5], [111733, 154906, 36.9], [154906, 500000, 42.0], [500000, Infinity, 48]],
-};
-
-function getMarginalRate(province, income) {
-  const brackets = TAX_BRACKETS[province] || TAX_BRACKETS.ON;
-  for (const [low, high, rate] of brackets) {
-    if (income >= low && income < high) return rate / 100;
-  }
-  return 0.43;
-}
-
-function calcTax(gain, income, province) {
-  return estimateCapitalGainsTax(gain, getMarginalRate(province, income));
-}
 
 const ASSET_TYPES = [
   { value: "stocks", label: "Stocks / ETFs / Mutual Funds" },
@@ -70,6 +42,7 @@ const PROVINCES = [
 
 
 export default function CapitalGainsTaxCalculator() {
+  const [taxYear,setTaxYear] = useState(2026);
   const [assetType, setAssetType] = useState("stocks");
   const [purchasePrice, setPurchasePrice] = useState(50000);
   const [salePrice, setSalePrice] = useState(100000);
@@ -81,10 +54,11 @@ export default function CapitalGainsTaxCalculator() {
   const purchasePriceValue = asNumber(purchasePrice);
   const salePriceValue = asNumber(salePrice);
   const expensesValue = asNumber(expenses);
-  const incomeValue = asNumber(income);
+  const incomeValue = Math.max(0,asNumber(income));
+  useEffect(()=>setResult(null),[taxYear,assetType,purchasePrice,salePrice,expenses,province,income,inTFSA]);
 
   const calculate = () => {
-    const gain = salePriceValue - purchasePriceValue - expensesValue;
+    const gain = Math.max(0,salePriceValue) - Math.max(0,purchasePriceValue) - Math.max(0,expensesValue);
     const loss = gain < 0;
 
     if (inTFSA) {
@@ -96,9 +70,8 @@ export default function CapitalGainsTaxCalculator() {
     // QSBC/LCGE eligibility cannot be inferred from asset category alone.
     const exemptionApplied = 0;
     const taxableCapitalGain = Math.max(0, gain - exemptionApplied);
-    const marginalRate = getMarginalRate(province, incomeValue);
-    const { taxableGain, taxOwed, inclusionRate } = calcTax(taxableCapitalGain, incomeValue, province);
-    const afterTaxProceeds = salePriceValue - taxOwed;
+    const {taxableGain,taxOwed,inclusionRate,federalTax,provincialTax,averageTaxableGainRate} = estimateProgressiveCapitalGains({gain:taxableCapitalGain,otherTaxableIncome:incomeValue,province,year:taxYear});
+    const afterTaxProceeds = netSaleProceeds(salePriceValue,expensesValue,taxOwed);
     const effectiveRate = gain > 0 ? (taxOwed / gain) * 100 : 0;
     const tfsaSaving = taxOwed;
 
@@ -110,8 +83,9 @@ export default function CapitalGainsTaxCalculator() {
       taxableGain,
       taxOwed,
       inclusionRate,
-      marginalRate: Math.round(marginalRate * 100),
-      afterTaxProceeds: Math.round(afterTaxProceeds),
+      averageTaxableGainRate: (averageTaxableGainRate * 100).toFixed(1),
+      federalTax, provincialTax, taxYear,
+      afterTaxProceeds,
       effectiveRate: effectiveRate.toFixed(1),
       tfsaSaving,
       isQSBC,
@@ -122,18 +96,18 @@ export default function CapitalGainsTaxCalculator() {
     });
   };
 
-  const gain = salePriceValue - purchasePriceValue - expensesValue;
+  const gain = Math.max(0,salePriceValue) - Math.max(0,purchasePriceValue) - Math.max(0,expensesValue);
   const gainPct = purchasePriceValue > 0 ? ((gain / purchasePriceValue) * 100).toFixed(1) : 0;
 
   return (
     <section className="eft-calculator-page eft-workspace mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="Capital Gains Tax Calculator Canada 2026 | Stocks, Crypto & Property"
+        title="Capital Gains Tax Calculator Canada 2026 & 2027"
         description="Estimate Canadian capital gains tax for stocks, ETFs, crypto, rental property, or business shares. Compare taxable gains, tax owed, and after-tax proceeds."
         canonical="https://easyfinancetools.com/tools/capital-gains-tax"
       />
       <ToolPageSchema
-        name="Canadian Capital Gains Tax Calculator 2026"
+        name="Canadian Capital Gains Tax Calculator 2026 and 2027"
         description="Capital gains tax calculator for Canadian planning across stocks, crypto, rental property, and other capital assets."
         canonical="https://easyfinancetools.com/tools/capital-gains-tax"
         category="FinanceApplication"
@@ -148,7 +122,7 @@ export default function CapitalGainsTaxCalculator() {
 
       <div className="mb-8 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20">
         <p className="text-sm text-amber-800 dark:text-amber-300">
-          <strong>Important:</strong> This calculator uses the 50% capital-gains inclusion rate in effect in 2026. The proposed higher rate was cancelled. Tax estimates remain approximate: verify your real tax bracket and asset-specific rules.
+          <strong>Important:</strong> Uses the general 50% inclusion rate and progressive personal income-tax brackets for the selected year. 2027 is a preview under current law; Quebec 2027 is unavailable. Only basic personal credits and selected provincial adjustments are modeled.
         </p>
       </div>
 
@@ -162,7 +136,7 @@ export default function CapitalGainsTaxCalculator() {
       <div className="mb-8 grid gap-4 md:grid-cols-3">
         {[
           { label: "Current gain or loss", value: `${gain >= 0 ? "+" : "-"}${fmtCurrency(Math.abs(gain))}`, sub: `${gainPct}% vs purchase price` },
-          { label: "Province", value: PROVINCES.find(([code]) => code === province)?.[1] || province, sub: "used for marginal-rate estimate" },
+          { label: "Province", value: PROVINCES.find(([code]) => code === province)?.[1] || province, sub: `${taxYear} progressive tax estimate` },
           { label: "TFSA toggle", value: inTFSA ? "Enabled" : "Off", sub: inTFSA ? "tax modeled as $0" : "taxable scenario" },
         ].map((card) => (
           <div key={card.label} className="surface-card p-5">
@@ -201,14 +175,16 @@ export default function CapitalGainsTaxCalculator() {
               <input type="number" value={expenses} onChange={(e) => setExpenses(parseNumericInput(e.target.value))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
             </div>
             <div>
-              <label className="mb-1 block text-sm font-semibold">Annual Income ($)</label>
+              <label className="mb-1 block text-sm font-semibold">Other taxable income before this gain ($)</label>
               <input type="number" value={income} onChange={(e) => setIncome(parseNumericInput(e.target.value))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
             </div>
             <div>
+              <label className="mb-1 block text-sm font-semibold">Tax year <select aria-label="Calculation year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="ml-2 rounded border p-2 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label>
+              <p className="mb-3 text-xs text-gray-500">Enter taxable income after deductions, excluding this gain. Net income is assumed equal to taxable income for income-tested credits.</p>
               <label className="mb-1 block text-sm font-semibold">Province</label>
               <select value={province} onChange={(e) => setProvince(e.target.value)} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800">
                 {PROVINCES.map(([value, label]) => (
-                  <option key={value} value={value}>{label}</option>
+                  <option key={value} value={value} disabled={taxYear===2027 && value==="QC"}>{label}</option>
                 ))}
               </select>
             </div>
@@ -239,7 +215,7 @@ export default function CapitalGainsTaxCalculator() {
           {result?.tfsa ? (
             <div className="rounded-2xl bg-gradient-to-r from-green-600 to-green-800 p-8 text-center text-white">
               <h2 className="text-2xl font-bold">$0 in Capital Gains Tax</h2>
-              <p className="mt-3 text-green-100">This scenario is modeled as a TFSA holding, so the gain of <strong>{fmtCurrency(Math.abs(result.gain))}</strong> is shown as tax-free.</p>
+              <p className="mt-3 text-green-100">This scenario is modeled as a qualifying TFSA holding, so the gain or loss of <strong>{fmtCurrency(Math.abs(result.gain))}</strong> does not create capital gains tax or a deductible capital loss.</p>
             </div>
           ) : result?.loss ? (
             <div className="rounded-2xl bg-gradient-to-r from-blue-600 to-blue-800 p-8 text-center text-white">
@@ -259,7 +235,9 @@ export default function CapitalGainsTaxCalculator() {
                   { label: "Capital gain", value: fmtCurrency(result.gain) },
                   { label: "Taxable portion", value: fmtCurrency(result.taxableGain) },
                   { label: "After-tax proceeds", value: fmtCurrency(result.afterTaxProceeds) },
-                  { label: "Marginal tax rate", value: `${result.marginalRate}%` },
+                  { label: "Average tax on taxable gain", value: `${result.averageTaxableGainRate}%` },
+                  { label: "Additional federal tax", value: fmtCurrency(result.federalTax) },
+                  { label: "Additional provincial tax", value: fmtCurrency(result.provincialTax) },
                 ].map((item) => (
                   <div key={item.label} className="surface-card p-4">
                     <div className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">{item.label}</div>
@@ -294,7 +272,7 @@ export default function CapitalGainsTaxCalculator() {
               <div className="surface-card p-5">
                 <h2 className="mb-3 text-lg font-bold text-primary dark:text-accent">Planning Notes</h2>
                 <ul className="space-y-2 text-sm text-gray-700 dark:text-gray-300">
-                  <li>If this asset were held in a <strong>TFSA</strong>, the modeled tax saved would be about <strong>{fmtCurrency(result.tfsaSaving)}</strong>.</li>
+                  <li>If this asset were a qualified investment actually held in a <strong>TFSA</strong>, the modeled tax saved would be about <strong>{fmtCurrency(result.tfsaSaving)}</strong>.</li>
                   {result.isQSBC && <li>The lifetime capital gains exemption is not automatically applied. Qualified business-share eligibility requires individual verification.</li>}
                   <li>Crypto, rental property, and business-share sales can involve additional reporting or separate tax issues not shown here.</li>
                 </ul>
@@ -330,7 +308,7 @@ export default function CapitalGainsTaxCalculator() {
             ["Purchase price / ACB", "The cost base used to estimate the gain. Real ACB can include adjustments, commissions, and reinvested distributions."],
             ["Sale price", "The gross sale proceeds before expenses and tax."],
             ["Selling expenses", "Commissions or eligible selling costs that reduce the modeled gain."],
-            ["Province and income", "Used to estimate the marginal tax rate applied to the taxable capital gain."],
+            ["Province and income", "Used to estimate the difference between income tax before and after including the taxable gain."],
           ].map(([title, body]) => (
             <div key={title} className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
               <h3 className="font-bold text-primary dark:text-accent">{title}</h3>
@@ -381,9 +359,9 @@ export default function CapitalGainsTaxCalculator() {
 
       <MethodologyPanel
         title="Methodology: how this capital gains calculator works"
-        summary="This page estimates the gain after transaction costs, includes 50% in taxable income under current rules, and applies an approximate marginal rate. It does not compute a full progressive tax return."
+        summary="This page estimates the gain after transaction costs, includes 50% in taxable income under current rules, and estimates the incremental progressive income tax before and after including the gain. It does not compute a full tax return."
         assumptions={[
-          "The income entered is used only to estimate a marginal tax rate for planning.",
+          "Other taxable income is assumed equal to net income. Only basic personal credits, Ontario surtax and health premium, basic Ontario/BC reductions and Quebec federal abatement are modeled. No CPP or EI is charged on gains.",
           "All gains use a 50% inclusion rate under current rules; the proposed higher rate was cancelled.",
           "QSBC, rental property, crypto, and loss-use rules are simplified materially.",
           "This calculator does not replace tax filing software or professional advice.",
@@ -399,11 +377,11 @@ export default function CapitalGainsTaxCalculator() {
         scenario="Assume an Ontario resident earning $80,000 bought an ETF for $50,000, sold it for $100,000, and paid $500 in selling costs. The calculator treats the $49,500 gain as a taxable-account estimate, not a tax return."
         inputs={[
           "Province: Ontario",
-          "Employment income entered: $80,000",
+          "Other taxable income before gain: $80,000",
           "Adjusted cost base: $50,000",
           "Sale price: $100,000 and selling costs: $500",
         ]}
-        result="The taxable portion is 50% of the gain; tax uses an approximate marginal rate rather than a full progressive calculation."
+        result="The taxable portion is 50% of the gain; tax is the difference between the modeled income tax before and after adding the taxable gain."
         interpretation="The result is useful for deciding whether the sale is material enough to review before year-end, especially if other gains, losses, or income changes are also in play."
         limitation="This does not model every adjusted-cost-base issue, superficial loss rule, crypto recordkeeping issue, principal-residence rule, or business-share exemption detail."
       />
