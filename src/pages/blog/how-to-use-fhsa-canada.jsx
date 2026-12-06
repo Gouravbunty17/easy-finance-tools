@@ -44,14 +44,14 @@ export default function HowToUseFHSA() {
         description="Learn how the FHSA works in Canada, who qualifies, the 2026 contribution limits, and how to combine it with the RRSP Home Buyers' Plan."
         url="https://easyfinancetools.com/blog/how-to-use-fhsa-canada"
         datePublished="2026-03-28"
-        dateModified="2026-04-07"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
       <BlogHero
         icon="🏠"
         category="FHSA · Savings"
         title="How to Use the FHSA in Canada (2026 Guide)"
-        date="March 28, 2026"
+        date="Updated December 6, 2026"
         readTime="8 min read"
         gradient="from-emerald-500 to-teal-700"
       />
@@ -159,6 +159,7 @@ export default function HowToUseFHSA() {
         </p>
 
         <h2>FHSA + RRSP Home Buyers' Plan: Stack Them Both</h2>
+        <p>CRA's temporary repayment relief now covers first HBP withdrawals from 2022 through 2028. The 15-year repayment period generally starts in the fifth following calendar year: a first withdrawal in 2027 normally starts repayments in 2032. A qualifying FHSA withdrawal does not require repayment. <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html">Check CRA HBP eligibility and repayment rules</a>.</p>
         <p>
           Here's the most powerful combination for first-time buyers: you can use <strong>both</strong> the FHSA and the RRSP Home Buyers' Plan (HBP) for the same home purchase.
         </p>
