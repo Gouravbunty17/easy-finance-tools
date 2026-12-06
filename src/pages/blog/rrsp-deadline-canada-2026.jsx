@@ -3,23 +3,23 @@ import CanadianEducationArticle from "./CanadianEducationArticle";
 
 const article = {
   slug: "rrsp-deadline-canada-2026",
-  title: "RRSP Deadline Canada 2026: Contribution Rules & Tax Refund Examples",
-  seoTitle: "RRSP Deadline Canada 2026 | Rules & Tax Refund Examples",
-  metaDescription: "Learn the RRSP deadline for Canada in 2026, contribution rules, deduction timing, tax refund examples, common mistakes, and planning steps.",
+  title: "RRSP Deadline 2027: March 1 for the 2026 Tax Year",
+  seoTitle: "RRSP Deadline Canada 2027: March 1, 2026 Tax Year",
+  metaDescription: "March 1, 2027 is the RRSP contribution deadline for the 2026 tax year. Learn contribution rules, deduction timing, tax refund examples, common mistakes, and planning steps.",
   canonical: "https://easyfinancetools.com/blog/rrsp-deadline-canada-2026",
   category: "RRSP | Tax",
   icon: "RRSP",
   gradient: "from-green-500 to-emerald-700",
-  displayDate: "Last updated April 29, 2026",
-  lastUpdated: "April 29, 2026",
+  displayDate: "Last updated December 6, 2026",
+  lastUpdated: "December 6, 2026",
   datePublished: "2026-04-29",
-  dateModified: "2026-04-29",
+  dateModified: "2026-12-06",
   readTime: "10 min read",
-  shortAnswerHeadline: "What is the RRSP deadline for 2026?",
-  shortAnswer: "March 2, 2026 is the deadline to contribute to an RRSP for amounts you want to deduct on your 2025 Canadian income tax return. Contributions made after that date can still matter, but they generally apply to a later tax year.",
+  shortAnswerHeadline: "When is the RRSP contribution deadline for the 2026 tax year?",
+  shortAnswer: "March 1, 2027 is the deadline for new RRSP contributions you wish to deduct against 2026 income, subject to available deduction room. The previous deadline, March 2, 2026, applied to the 2025 tax year.",
   keyPoints: [
     "The March 2, 2026 deadline applies to 2025 RRSP deductions. For the 2026 tax year, the contribution deadline is March 1, 2027.",
-    "The 2026 RRSP dollar maximum is $33,810, but your personal room depends on earned income and unused room.",
+    "The national RRSP dollar ceilings are $33,810 for 2026 and $35,390 for 2027, but your personal room depends on earned income and unused room.",
     "RRSP deductions are more valuable when your marginal tax rate is higher.",
     "Your CRA Notice of Assessment is the safest place to confirm personal RRSP room.",
   ],
@@ -29,15 +29,16 @@ const article = {
   ],
   sections: [
     {
-      heading: "The March 2, 2026 RRSP deadline",
+      heading: "The March 1, 2027 deadline for 2026 income",
       paragraphs: [
-        "March 2, 2026 is the deadline for contributing to your RRSP for amounts you want to deduct on your 2025 income tax and benefit return. The first-60-days rule is why contributions made in January or February can still affect the prior tax year.",
+        "March 1, 2027 is the deadline for new contributions to deduct against 2026 income, subject to available room. Report first-60-days contributions even if you defer the deduction.",
+        "March 2, 2026 was the deadline for contributing to your RRSP for amounts you want to deduct on your 2025 income tax and benefit return. The first-60-days rule is why contributions made in January or February can still affect the prior tax year.",
         "A contribution made on March 3, 2026 can still be a valid RRSP contribution if you have room, but it is generally too late to deduct it on the 2025 return. Timing matters most when you are trying to reduce tax for a specific year or increase a refund before filing.",
       ],
       table: {
         headers: ["Contribution timing", "Possible deduction year", "Planning note"],
         rows: [
-          ["March 3, 2025 to December 31, 2025", "2025", "Normal 2025 contribution period"],
+          ["March 3, 2025 to December 31, 2025", "2025 or later", "Normal 2025 contribution period"],
           ["January 1, 2026 to March 2, 2026", "2025 or later", "First-60-days window"],
           ["After March 2, 2026 through March 1, 2027", "2026 or later", "Too late for 2025; March 1, 2027 is the 2026 tax-year contribution deadline"],
         ],
@@ -128,7 +129,7 @@ const article = {
   },
   disclaimer: "This article is educational only and is not tax, legal, investment, or financial advice. RRSP room, deduction value, pension adjustments, spousal RRSP rules, and withdrawal tax treatment can change your result.",
   faqs: [
-    { q: "What is the RRSP deadline in Canada for 2026?", a: "March 2, 2026 is the RRSP contribution deadline for amounts you want to deduct on your 2025 Canadian income tax return." },
+    { q: "What is the RRSP deadline for the 2026 tax year?", a: "March 1, 2027 is the contribution deadline for new RRSP contributions you want to deduct against 2026 income, subject to available room. March 2, 2026 applied to the 2025 tax year." },
     { q: "Can I contribute after the RRSP deadline?", a: "Yes, if you have room, but contributions after March 2, 2026 are generally not deductible on the 2025 return." },
     { q: "How do I know my RRSP contribution room?", a: "Use your CRA Notice of Assessment or CRA My Account. Salary alone is not enough because pension adjustments and unused room affect the limit." },
     { q: "Is an RRSP refund guaranteed?", a: "No. A contribution creates a deduction, and the tax reduction depends on your taxable income, province, credits, deductions, and marginal tax rate." },
