@@ -39,21 +39,22 @@ import {
   CANADIAN_PROVINCES,
   CONTENT_LAST_REVIEWED,
   DEFAULT_ASSUMPTIONS,
-  FINANCIAL_YEAR,
   RRIF_MINIMUM_RATES,
   RRSP_RULES,
-  getEstimatedMarginalTaxRate,
 } from '../../config/financial';
 import { rrspOfficialSources } from '../../config/officialSources';
 import { getRrspDollarLimit } from '../../lib/taxYearReference.mjs';
+import { getIncomeTaxRules, nominalMarginalRate } from '../../lib/annualIncomeTax.mjs';
+import { projectRrspContributions } from '../../lib/rrspProjection.mjs';
+function getNominalRate(province,income,year){const {federal,provincial}=getIncomeTaxRules(year,province);return nominalMarginalRate(Math.max(0,income),federal.brackets)*(province==='QC'?.835:1)+nominalMarginalRate(Math.max(0,income),provincial.brackets);}
 import { asNumber, parseNumericInput } from '../../lib/numericInputs';
 
 ChartJS.register(CategoryScale, Filler, Legend, LineElement, LinearScale, PointElement, Tooltip);
 
 const RRSP_FAQS = [
   {
-    q: 'What is the RRSP contribution limit for 2026?',
-    a: 'The base RRSP annual limit for 2026 is 18% of 2025 earned income up to $33,810. Your actual available room can be higher if you have unused carryforward from prior years, so check your CRA Notice of Assessment.',
+    q: 'What are the RRSP contribution limits for 2026 and 2027?',
+    a: 'The 2026 national RRSP ceiling is $33,810; 2027 is $35,390. New room generally starts at 18% of prior-year earned income, subject to the ceiling and applicable pension adjustments. Your actual available room can be higher if you have unused carryforward from prior years, so check your CRA Notice of Assessment.',
   },
   {
     q: 'When is the RRSP contribution deadline for the 2026 tax year?',
@@ -133,6 +134,8 @@ export default function RRSPCalculator() {
   const [contributionYear, setContributionYear] = useState(2026);
   const [province, setProvince] = useState(DEFAULT_ASSUMPTIONS.rrsp.province);
   const [taxableIncome, setTaxableIncome] = useState(String(DEFAULT_ASSUMPTIONS.rrsp.taxableIncome));
+  const [earnedIncome,setEarnedIncome]=useState(String(DEFAULT_ASSUMPTIONS.rrsp.taxableIncome));
+  const [pensionAdjustment,setPensionAdjustment]=useState('0');
   const [availableRoomNow, setAvailableRoomNow] = useState(String(DEFAULT_ASSUMPTIONS.rrsp.availableRoomNow));
   const [annualContribution, setAnnualContribution] = useState(String(DEFAULT_ASSUMPTIONS.rrsp.annualContribution));
   const [currentBalance, setCurrentBalance] = useState(String(DEFAULT_ASSUMPTIONS.rrsp.currentBalance));
@@ -152,67 +155,27 @@ export default function RRSPCalculator() {
     const safeYearsToRetirement = asNumber(yearsToRetirement, 1);
     const safeRetirementIncome = asNumber(retirementIncome);
     const safeSpouseIncome = asNumber(spouseIncome);
-    const currentRate = getEstimatedMarginalTaxRate(province, safeTaxableIncome);
-    const retirementRate = getEstimatedMarginalTaxRate(province, safeRetirementIncome);
-    const baseAnnualLimit = Math.round(Math.min(safeTaxableIncome * 0.18, getRrspDollarLimit(contributionYear)));
-    const roomThisYear = Math.max(0, safeAvailableRoomNow);
-    const yearlyContributionTarget = Math.max(0, safeAnnualContribution);
-    const yearlyContributionUsedYearOne = Math.min(yearlyContributionTarget, roomThisYear);
-    const yearlyRate = safeExpectedReturn / 100;
-    const taxRefundYearOne = yearlyContributionUsedYearOne * currentRate;
-
-    let balance = Math.max(0, safeCurrentBalance);
-    let roomAvailable = roomThisYear;
-    let totalContributions = 0;
-    let totalRefunds = 0;
-    const chartLabels = [];
-    const chartValues = [];
-    const yearlyBreakdown = [];
-
-    for (let year = 1; year <= Math.max(1, safeYearsToRetirement); year += 1) {
-      const roomForYear = year === 1 ? roomAvailable : roomAvailable;
-      const plannedContribution = Math.min(yearlyContributionTarget, roomForYear);
-      const refund = plannedContribution * currentRate;
-      const totalInvestedThisYear = plannedContribution + (reinvestRefund ? refund : 0);
-      const monthlyContribution = totalInvestedThisYear / 12;
-
-      for (let month = 0; month < 12; month += 1) {
-        balance = balance * (1 + yearlyRate / 12) + monthlyContribution;
-      }
-
-      totalContributions += plannedContribution;
-      totalRefunds += refund;
-      const roomAfterContribution = Math.max(0, roomForYear - plannedContribution);
-      const nextYearRoom = roomAfterContribution + baseAnnualLimit;
-
-      yearlyBreakdown.push({
-        year,
-        roomForYear,
-        contributionUsed: plannedContribution,
-        refund,
-        nextYearRoom,
-        balance,
-      });
-      chartLabels.push(`Year ${year}`);
-      chartValues.push(Math.round(balance));
-
-      roomAvailable = nextYearRoom;
-    }
-
-    const projectedBalance = Math.round(balance);
-    const projectedGrowth = Math.round(
-      Math.max(
-        0,
-        balance - safeCurrentBalance - totalContributions - (reinvestRefund ? totalRefunds : 0)
-      )
-    );
+    const currentRate = getNominalRate(province,safeTaxableIncome,contributionYear);
+    const retirementRate = getNominalRate(province,safeRetirementIncome,contributionYear);
+    const roomThisYear=Math.max(0,safeAvailableRoomNow);
+    const yearlyContributionTarget=Math.max(0,safeAnnualContribution);
+    const projection=projectRrspContributions({year:contributionYear,province,income:safeTaxableIncome,earnedIncome:asNumber(earnedIncome),pensionAdjustment:asNumber(pensionAdjustment),room:roomThisYear,annualContribution:yearlyContributionTarget,balance:safeCurrentBalance,annualReturn:safeExpectedReturn,years:safeYearsToRetirement,reinvestRefund});
+    const baseAnnualLimit=projection.baseAnnualLimit;
+    const yearlyBreakdown=projection.rows;
+    const yearlyContributionUsedYearOne=yearlyBreakdown[0].plannedContribution;
+    const taxRefundYearOne=yearlyBreakdown[0].refund;
+    const {totalContributions,totalRefunds,totalReinvested}=projection;
+    const projectedBalance=Math.round(projection.projectedBalance);
+    const projectedGrowth=Math.round(projection.projectedGrowth);
+    const chartLabels=yearlyBreakdown.map(row=>`Year ${row.year}`);
+    const chartValues=yearlyBreakdown.map(row=>Math.round(row.balance));
     const afterTaxRetirementValue = Math.round(projectedBalance * (1 - retirementRate));
     const taxRateGap = currentRate - retirementRate;
     const firstRrifMinimum = Math.round(projectedBalance * ((RRIF_MINIMUM_RATES[71] || 5.28) / 100));
     const splitRetirementRate = useSpousalComparison
       ? (
-          getEstimatedMarginalTaxRate(province, safeRetirementIncome / 2) +
-          getEstimatedMarginalTaxRate(province, safeSpouseIncome + safeRetirementIncome / 2)
+          getNominalRate(province, safeRetirementIncome / 2,contributionYear) +
+          getNominalRate(province, safeSpouseIncome + safeRetirementIncome / 2,contributionYear)
         ) / 2
       : retirementRate;
     const simplifiedSpousalBenefit = useSpousalComparison
@@ -239,6 +202,7 @@ export default function RRSPCalculator() {
       taxRefundYearOne: Math.round(taxRefundYearOne),
       totalContributions: Math.round(totalContributions),
       totalRefunds: Math.round(totalRefunds),
+      totalReinvested: Math.round(totalReinvested),
       projectedBalance,
       projectedGrowth,
       afterTaxRetirementValue,
@@ -249,12 +213,12 @@ export default function RRSPCalculator() {
       taxRateGap,
       simplifiedSpousalBenefit,
       interpretation,
-      nextYearRoomEstimate: Math.round(yearlyBreakdown[0]?.nextYearRoom || baseAnnualLimit),
+      nextYearRoomEstimate: Math.round(yearlyBreakdown[0]?.nextYearRoom ?? baseAnnualLimit),
       chartLabels,
       chartValues,
       yearlyBreakdown,
     };
-  }, [annualContribution, availableRoomNow, contributionYear, currentBalance, expectedReturn, province, reinvestRefund, retirementIncome, spouseIncome, taxableIncome, useSpousalComparison, yearsToRetirement]);
+  }, [annualContribution, availableRoomNow, earnedIncome,pensionAdjustment, contributionYear, currentBalance, expectedReturn, province, reinvestRefund, retirementIncome, spouseIncome, taxableIncome, useSpousalComparison, yearsToRetirement]);
 
   const chartData = {
     labels: result.chartLabels,
@@ -274,12 +238,12 @@ export default function RRSPCalculator() {
   return (
     <main className="eft-calculator-page eft-workspace mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="RRSP Calculator Canada 2026: Refund, Deduction Room & Retirement"
-        description="Estimate RRSP refund value, deduction-room impact, and retirement tradeoffs in minutes with Canadian caveats and source-linked next steps."
+        title="RRSP Contribution Calculator Canada 2026 & 2027 | Tax Savings"
+        description="Calculate your estimated RRSP tax savings, personal contribution room and retirement balance in Canada. Compare 2026 and 2027 progressive tax estimates and refund reinvestment."
         canonical="https://easyfinancetools.com/tools/rrsp-calculator"
       />
       <ToolPageSchema
-        name="RRSP Calculator Canada 2026"
+        name="RRSP Contribution Calculator Canada 2026 & 2027"
         description="Canadian RRSP planning tool for contribution room, refund value, retirement projections, and RRIF context."
         canonical="https://easyfinancetools.com/tools/rrsp-calculator"
         category="FinanceApplication"
@@ -290,7 +254,7 @@ export default function RRSPCalculator() {
           <div className="mb-5 inline-flex rounded-full bg-slate-100 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:bg-slate-800">
             RRSP planning for Canadian investors
           </div>
-          <h1 className="eft-display text-3xl font-extrabold text-primary dark:text-white sm:text-4xl md:text-5xl">RRSP refund calculator</h1>
+          <h1 className="eft-display text-3xl font-extrabold text-primary dark:text-white sm:text-4xl md:text-5xl">RRSP Contribution Calculator Canada</h1>
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Estimate deduction benefits, then compare your retirement outlook. Real RRSP room comes from your CRA Notice of Assessment.
           </p>
@@ -317,14 +281,14 @@ export default function RRSPCalculator() {
               min={0}
               step={500}
               suffix="CAD"
-              helpText={`Base annual limit estimate at this income: ${formatCurrency(result.baseAnnualLimit)}.`}
+              helpText={`Estimated new room before pension adjustments at the assumed earned income: ${formatCurrency(result.baseAnnualLimit)}.`}
             />
 
           <div className="mt-1 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2 dark:border-slate-700 dark:bg-slate-800">
-            <label htmlFor="rrsp-year" className="text-sm font-bold text-primary dark:text-white">RRSP limit reference year</label>
-            <select id="rrsp-year" value={contributionYear} onChange={e=>setContributionYear(Number(e.target.value))} className="min-h-11 rounded-lg border border-slate-300 px-3 dark:border-slate-600 dark:bg-slate-900"><option value={2026}>2026 · $33,810</option><option value={2027}>2027 · $35,390</option></select>
+            <label htmlFor="rrsp-year" className="text-sm font-bold text-primary dark:text-white">Tax and contribution year</label>
+            <select id="rrsp-year" value={contributionYear} onChange={e=>setContributionYear(Number(e.target.value))} className="min-h-11 rounded-lg border border-slate-300 px-3 dark:border-slate-600 dark:bg-slate-900"><option value={2026}>2026 · $33,810</option><option value={2027} disabled={province==="QC"}>2027 · {formatCurrency(getRrspDollarLimit(2027))} (preview)</option></select>
           </div>
-          <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">Refund estimates use 2026 tax assumptions. The 2027 selection updates only published RRSP ceiling references, not personal room or 2027 brackets.</p>
+          <p className="mt-2 text-xs leading-5 text-slate-600 dark:text-slate-300">The selected year changes modeled income tax brackets and the published RRSP ceiling. Quebec is available for 2026 only. Confirm personal room separately.</p>
             <div>
               <label className="mb-1 block text-sm font-semibold text-slate-700 dark:text-slate-200">Province</label>
               <select
@@ -333,12 +297,12 @@ export default function RRSPCalculator() {
                 className="focus-ring w-full rounded-xl border-2 border-slate-200 px-4 py-3 font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
               >
                 {CANADIAN_PROVINCES.map((item) => (
-                  <option key={item.value} value={item.value}>{item.label}</option>
+                  <option key={item.value} value={item.value} disabled={contributionYear===2027&&item.value==="QC"}>{item.label}</option>
                 ))}
               </select>
             </div>
             <ScenarioInput
-              label="Current taxable income"
+              label="Taxable income before RRSP deduction"
               value={taxableIncome}
               onChange={(event) => setTaxableIncome(parseNumericInput(event.target.value))}
               min={0}
@@ -352,11 +316,13 @@ export default function RRSPCalculator() {
               min={0}
               step={500}
               suffix="CAD"
-              helpText="Best taken from your latest Notice of Assessment."
+              helpText="Enter actual remaining contribution room, net of unused contributions; check your latest CRA Notice of Assessment and current-year records."
             />
             <details className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
               <summary className="cursor-pointer text-sm font-bold text-primary dark:text-white">Retirement projections and spousal options</summary>
               <div className="mt-4 space-y-5">
+            <ScenarioInput label="Annual earned income for room estimate" value={earnedIncome} onChange={e=>setEarnedIncome(parseNumericInput(e.target.value))} min={0} step={1000} suffix="CAD" helpText="Prior-year earned income determines new room for the selected year; the projection assumes the same earned income in later years." />
+            <ScenarioInput label="Annual pension adjustment" value={pensionAdjustment} onChange={e=>setPensionAdjustment(parseNumericInput(e.target.value))} min={0} step={100} suffix="CAD" helpText="Applied to projected future new room. Your entered current room already reflects applicable adjustments." />
             <ScenarioInput
               label="Current RRSP balance"
               value={currentBalance}
@@ -404,7 +370,7 @@ export default function RRSPCalculator() {
                 <span>
                   <span className="block font-semibold text-slate-800 dark:text-slate-100">Reinvest the RRSP refund</span>
                   <span className="mt-1 block text-sm text-slate-600 dark:text-slate-300">
-                    Turning the refund back into invested capital often matters more than small return tweaks.
+                    Reinvest the prior year’s estimated tax savings next year, only after the planned contribution and only within remaining room. Any excess savings stay outside this projection.
                   </span>
                 </span>
               </label>
@@ -446,19 +412,19 @@ export default function RRSPCalculator() {
             <p className="font-semibold text-blue-800 dark:text-blue-200">Current planning view</p>
             <ul className="mt-2 space-y-2 text-blue-700 dark:text-blue-300">
               <li>Base annual RRSP limit estimate: {formatCurrency(result.baseAnnualLimit)}</li>
-              <li>Current marginal rate: {Math.round(result.currentRate * 1000) / 10}%</li>
+              <li>Current nominal bracket rate: {Math.round(result.currentRate * 1000) / 10}%</li>
               <li>Retirement-rate assumption: {Math.round(result.retirementRate * 1000) / 10}%</li>
             </ul>
           </div>
         </aside>
         <div id="rrsp-quick-results" className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-label="Estimated RRSP results" aria-live="polite">
-          <p className="eft-eyebrow">LIVE SCENARIO · 2026 TAX MODEL</p>
+          <p className="eft-eyebrow">LIVE SCENARIO · {contributionYear} TAX MODEL</p>
           <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Estimated refund and retirement tradeoff</h2>
           <div className="mt-4 grid gap-3">
             <ResultMetric
               label="Estimated refund this year"
               value={formatCurrency(result.taxRefundYearOne)}
-              hint={`Based on a ${Math.round(result.currentRate * 1000) / 10}% marginal-rate estimate.`}
+              hint="Estimated progressive income tax before minus after the eligible deduction; not a guaranteed refund."
               tone="primary"
             />
             <ResultMetric
@@ -474,7 +440,7 @@ export default function RRSPCalculator() {
               tone="warning"
             />
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">This is a simplified deduction estimate, not a promised CRA refund. Your available room comes from your Notice of Assessment. Selecting 2027 changes the national RRSP ceiling, not these 2026 tax assumptions.</p>
+          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">This is a simplified income-tax estimate, not a promised CRA refund. Personal room must be confirmed from CRA and transaction records. Other credits, benefits and payroll contributions are not modeled. The selected tax-year assumptions are held constant in future projections.</p>
           <a href="#rrsp-projection-chart" className="focus-ring mt-4 inline-flex min-h-11 items-center text-sm font-bold text-secondary hover:underline">Jump to the retirement chart ↓</a>
         </div>
       </section>
@@ -545,7 +511,7 @@ export default function RRSPCalculator() {
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Assumes earned income and the base annual RRSP limit stay close to the current estimate.</p>
               </div>
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">First RRIF minimum at 71</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">Illustrative RRIF minimum at age 71</p>
                 <p className="mt-2 text-lg font-bold text-primary dark:text-accent">{formatCurrency(result.firstRrifMinimum)}</p>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">A simple preview of mandatory income once RRSP assets start converting to RRIF withdrawals.</p>
               </div>
@@ -639,7 +605,7 @@ export default function RRSPCalculator() {
                 <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Projected RRSP balance over time</h2>
               </div>
               <div className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 dark:bg-slate-900 dark:text-slate-300">
-                Deduction deadline: {RRSP_RULES.deductionDeadlineLabel}
+                2026 tax-year deadline: {RRSP_RULES.deductionDeadlineFor2026TaxYear}
               </div>
             </div>
 
@@ -671,7 +637,7 @@ export default function RRSPCalculator() {
           <CalculatorResultTrustPanel
             className="mt-8"
             assumptions={[
-              `The refund estimate uses a ${Math.round(result.currentRate * 1000) / 10}% current marginal-rate estimate for ${province}.`,
+              `Tax savings use the difference in progressive income tax before and after deductions for ${province}, ${contributionYear}.`,
               `The retirement value uses a ${Math.round(result.retirementRate * 1000) / 10}% retirement-rate assumption.`,
               `Growth uses a ${expectedReturn}% annual return assumption over ${yearsToRetirement} years.`,
             ]}
@@ -692,7 +658,7 @@ export default function RRSPCalculator() {
             assumptions={[
               `Current taxable income is modeled as ${formatCurrency(asNumber(taxableIncome))}.`,
               `Retirement income is modeled as ${formatCurrency(asNumber(retirementIncome))}.`,
-              reinvestRefund ? 'The refund is modeled as reinvested capital.' : 'The refund is not modeled as reinvested, which weakens some RRSP optimization cases.',
+              reinvestRefund ? 'Prior-year estimated tax savings are reinvested only within next-year room; any unused savings are excluded.' : 'The refund is not modeled as reinvested, which weakens some RRSP optimization cases.',
             ]}
             canadianTaxCaveat="Actual RRSP room comes from CRA records and your Notice of Assessment. Ordinary RRSP withdrawals are taxable and usually do not restore contribution room."
             sources={[rrspOfficialSources[0], rrspOfficialSources[1]]}
@@ -728,8 +694,8 @@ export default function RRSPCalculator() {
               {
                 title: 'How the RRSP works',
                 items: [
-                  `Base annual RRSP room estimate: 18% of earned income, up to ${formatCurrency(RRSP_RULES.maxContribution2026)} for ${FINANCIAL_YEAR}.`,
-                  'Contributions reduce taxable income and can create a refund at your current marginal rate.',
+                  `New room generally starts with 18% of prior-year earned income up to the annual ceiling (${formatCurrency(getRrspDollarLimit(contributionYear))} for ${contributionYear}), adjusted for pension and other CRA rules.`,
+                  'Eligible deductions reduce taxable income; savings depend on the progressive brackets and credits crossed by the deduction.',
                   'Withdrawals are taxable later, so the account works best when the deduction today is more valuable than the tax later.',
                   'RRSP assets usually convert to a RRIF by the end of the year you turn 71.',
                 ],
@@ -779,7 +745,7 @@ export default function RRSPCalculator() {
                     <tr className="border-b border-slate-200 text-left dark:border-slate-700">
                       <th className="py-2 pr-4 font-semibold">Year</th>
                       <th className="py-2 pr-4 font-semibold">Room</th>
-                      <th className="py-2 pr-4 font-semibold">Used</th>
+                      <th className="py-2 pr-4 font-semibold">Total deposited</th><th className="py-2 pr-4 font-semibold">Of which reinvested</th>
                       <th className="py-2 pr-4 font-semibold">Refund</th>
                       <th className="py-2 font-semibold">Balance</th>
                     </tr>
@@ -789,7 +755,7 @@ export default function RRSPCalculator() {
                       <tr key={row.year} className="border-b border-slate-100 dark:border-slate-800">
                         <td className="py-2 pr-4 font-medium">Year {row.year}</td>
                         <td className="py-2 pr-4">{formatCurrency(row.roomForYear)}</td>
-                        <td className="py-2 pr-4">{formatCurrency(row.contributionUsed)}</td>
+                        <td className="py-2 pr-4">{formatCurrency(row.contributionUsed)}</td><td className="py-2 pr-4">{formatCurrency(row.reinvested)}</td>
                         <td className="py-2 pr-4">{formatCurrency(row.refund)}</td>
                         <td className="py-2">{formatCurrency(row.balance)}</td>
                       </tr>
@@ -802,7 +768,7 @@ export default function RRSPCalculator() {
                 <div className="mt-5 rounded-2xl border border-purple-200 bg-purple-50 p-4 text-sm dark:border-purple-800 dark:bg-purple-900/20">
                   <p className="font-semibold text-purple-800 dark:text-purple-300">Spousal RRSP context</p>
                   <p className="mt-2 text-purple-700 dark:text-purple-300">
-                    Simplified income-splitting benefit estimate: {formatCurrency(result.simplifiedSpousalBenefit)} of lifetime tax drag avoided if retirement income is split more evenly.
+                    Illustrative rate comparison only, not a determination of pension-splitting eligibility: {formatCurrency(result.simplifiedSpousalBenefit)} difference using hypothetical rates on the projected balance. Actual withdrawals, eligibility and attribution rules can differ.
                   </p>
                 </div>
               ) : null}
@@ -841,9 +807,9 @@ export default function RRSPCalculator() {
         updated={CONTENT_LAST_REVIEWED}
         reviewer="Gourav Kumar"
         assumptions={[
-          `Base annual RRSP room is estimated as 18% of current income up to ${formatCurrency(RRSP_RULES.maxContribution2026)} for ${FINANCIAL_YEAR}. Actual carryforward room must be confirmed with CRA.`,
+          `New RRSP room uses 18% of assumed prior-year earned income, capped at the published annual limit, less the entered pension adjustment for future years. The 2028 ceiling is held constant thereafter as an assumption; actual personal room must be confirmed with CRA.`,
           'This tool uses your entered available RRSP room as the current-year constraint and assumes the base annual room estimate remains similar in future years.',
-          'Tax refund and withdrawal-rate estimates use simplified marginal-rate lookups by province and income.',
+          'Deduction savings use progressive federal and provincial income tax and basic credits. Retirement withdrawal value is a hypothetical flat nominal bracket-rate illustration, not a forecast of actual lifetime tax.',
           'Growth uses a fixed annual return assumption and does not model changing salaries, market volatility, pension income, or exact RRIF taxation rules.',
         ]}
         sources={[
