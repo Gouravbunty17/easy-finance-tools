@@ -5,7 +5,13 @@ import {LOCALE_PAIRS,getLanguageAlternates,getLanguageSwitchPath,isFrenchRoute} 
 const source=path=>readFileSync(new URL("../"+path,import.meta.url),"utf8");
 
 test("only existing translated routes have reciprocal hreflang and exact language switches",()=>{
- assert.equal(LOCALE_PAIRS.length,3);
+ assert.deepEqual(LOCALE_PAIRS,[
+  ["/","/fr"],
+  ["/tools","/fr/outils"],
+  ["/tools/mortgage-calculator","/fr/outils/calculateur-hypothecaire"],
+  ["/tools/income-tax-calculator","/fr/outils/calculateur-impot-revenu"],
+  ["/blog/tfsa-contribution-room-calculator","/fr/outils/calculateur-droits-celi"],
+ ]);
  for(const [en,fr] of LOCALE_PAIRS){
   assert.deepEqual(getLanguageAlternates(en),getLanguageAlternates(fr));
   assert.equal(getLanguageSwitchPath(en),fr);
@@ -20,7 +26,7 @@ test("only existing translated routes have reciprocal hreflang and exact languag
 test("French routes are included in React routing and prerender route inventory",()=>{
  const app=source("src/App.jsx");
  const routes=source("scripts/site-routes.mjs");
- for(const p of ["/fr","/fr/outils","/fr/outils/calculateur-hypothecaire"]){
+ for(const [,p] of LOCALE_PAIRS){
   assert.ok(app.includes("['"+p+"',"));
   assert.ok(routes.includes('route: "'+p+'"'));
  }
