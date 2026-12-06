@@ -7,39 +7,22 @@ import NumberInput from "../../components/NumberInput";
 import OfficialSourceNote from "../../components/OfficialSourceNote";
 import { taxOfficialSources } from "../../config/officialSources";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
-
-const CPP_RATE = 0.0595;
-const CPP_MAX_PENSIONABLE = 74600;
-const CPP_EXEMPTION = 3500;
-const CPP_MAX = (CPP_MAX_PENSIONABLE - CPP_EXEMPTION) * CPP_RATE;
-const CPP2_RATE = 0.04;
-const CPP2_CEILING = 85000;
-const CPP2_MAX = (CPP2_CEILING - CPP_MAX_PENSIONABLE) * CPP2_RATE;
-const EI_RATE = 0.0163;
-const EI_MAX_INSURABLE = 68900;
-
-const FEDERAL_BRACKETS = [
-  { min: 0, max: 58523, rate: 0.14 },
-  { min: 58523, max: 117045, rate: 0.205 },
-  { min: 117045, max: 181440, rate: 0.26 },
-  { min: 181440, max: 258482, rate: 0.29 },
-  { min: 258482, max: Infinity, rate: 0.33 },
-];
+import { estimateAnnualIncomeTax } from "../../lib/annualIncomeTax.mjs";
 
 const PROV = {
-  AB: { label: "Alberta", r: [{ t: 61200, r: 0.08 }, { t: 154259, r: 0.1 }, { t: 185111, r: 0.12 }, { t: 246813, r: 0.13 }, { t: 370220, r: 0.14 }, { t: Infinity, r: 0.15 }], bp: 22769 },
-  BC: { label: "British Columbia", r: [{ t: 50363, r: 0.056 }, { t: 100728, r: 0.077 }, { t: 115648, r: 0.105 }, { t: 140430, r: 0.1229 }, { t: 190405, r: 0.147 }, { t: 265545, r: 0.168 }, { t: Infinity, r: 0.205 }], bp: 13216 },
-  MB: { label: "Manitoba", r: [{ t: 47564, r: 0.108 }, { t: 101200, r: 0.1275 }, { t: Infinity, r: 0.174 }], bp: 15780 },
-  NB: { label: "New Brunswick", r: [{ t: 52333, r: 0.094 }, { t: 104666, r: 0.14 }, { t: 193861, r: 0.16 }, { t: Infinity, r: 0.195 }], bp: 13664 },
-  NL: { label: "Newfoundland and Labrador", r: [{ t: 44678, r: 0.087 }, { t: 89354, r: 0.145 }, { t: 159528, r: 0.158 }, { t: 223340, r: 0.178 }, { t: 285319, r: 0.198 }, { t: 570638, r: 0.208 }, { t: 1141275, r: 0.213 }, { t: Infinity, r: 0.218 }], bp: 13094 },
-  NS: { label: "Nova Scotia", r: [{ t: 30995, r: 0.0879 }, { t: 61991, r: 0.1495 }, { t: 97417, r: 0.1667 }, { t: 157124, r: 0.175 }, { t: Infinity, r: 0.21 }], bp: 11932 },
-  NT: { label: "Northwest Territories", r: [{ t: 53003, r: 0.059 }, { t: 106009, r: 0.086 }, { t: 172346, r: 0.122 }, { t: Infinity, r: 0.1405 }], bp: 18198 },
-  NU: { label: "Nunavut", r: [{ t: 55801, r: 0.04 }, { t: 111602, r: 0.07 }, { t: 181439, r: 0.09 }, { t: Infinity, r: 0.115 }], bp: 19659 },
-  ON: { label: "Ontario", r: [{ t: 53891, r: 0.0505 }, { t: 107785, r: 0.0915 }, { t: 150000, r: 0.1116 }, { t: 220000, r: 0.1216 }, { t: Infinity, r: 0.1316 }], bp: 12989 },
-  PE: { label: "Prince Edward Island", r: [{ t: 33928, r: 0.095 }, { t: 65820, r: 0.1347 }, { t: 106890, r: 0.166 }, { t: 142520, r: 0.1762 }, { t: 200000, r: 0.19 }, { t: Infinity, r: 0.2 }], bp: 15000 },
-  QC: { label: "Quebec", r: [{ t: 53255, r: 0.14 }, { t: 106495, r: 0.19 }, { t: 129590, r: 0.24 }, { t: Infinity, r: 0.2575 }], bp: 17183 },
-  SK: { label: "Saskatchewan", r: [{ t: 54532, r: 0.105 }, { t: 155805, r: 0.125 }, { t: Infinity, r: 0.145 }], bp: 20381 },
-  YT: { label: "Yukon", r: [{ t: 58523, r: 0.064 }, { t: 117045, r: 0.09 }, { t: 181440, r: 0.109 }, { t: 500000, r: 0.128 }, { t: Infinity, r: 0.15 }], bp: 16452 },
+  AB: { label: "Alberta" },
+  BC: { label: "British Columbia" },
+  MB: { label: "Manitoba" },
+  NB: { label: "New Brunswick" },
+  NL: { label: "Newfoundland and Labrador" },
+  NS: { label: "Nova Scotia" },
+  NT: { label: "Northwest Territories" },
+  NU: { label: "Nunavut" },
+  ON: { label: "Ontario" },
+  PE: { label: "Prince Edward Island" },
+  QC: { label: "Quebec" },
+  SK: { label: "Saskatchewan" },
+  YT: { label: "Yukon" },
 };
 
 const PAY_FREQS = [
@@ -68,35 +51,8 @@ const FAQS = [
   },
 ];
 
-function calcBracketTax(income, brackets, basicPersonal) {
-  let tax = 0;
-  let prev = 0;
-  for (const bracket of brackets) {
-    const top = bracket.t ?? Infinity;
-    if (income <= prev) break;
-    tax += (Math.min(income, top) - prev) * bracket.r;
-    prev = top;
-  }
-  return Math.max(0, tax - basicPersonal * brackets[0].r);
-}
-
-function getFederalBasicPersonalAmount(netIncome) {
-  const income = Math.max(0, Number(netIncome) || 0);
-  if (income <= 181440) return 16452;
-  if (income >= 258482) return 14829;
-  return 16452 - ((income - 181440) * 1623) / 77042;
-}
-
-function calcFedTax(income) {
-  let tax = 0;
-  for (const bracket of FEDERAL_BRACKETS) {
-    if (income <= bracket.min) break;
-    tax += (Math.min(income, bracket.max) - bracket.min) * bracket.rate;
-  }
-  return Math.max(0, tax - getFederalBasicPersonalAmount(income) * FEDERAL_BRACKETS[0].rate);
-}
-
 export default function NetPayCalculator() {
+  const [taxYear,setTaxYear] = useState(2026);
   const [mode, setMode] = useState("salary");
   const [salary, setSalary] = useState(75000);
   const [hourlyRate, setHourlyRate] = useState(30);
@@ -109,15 +65,9 @@ export default function NetPayCalculator() {
   const results = useMemo(() => {
     const annualGross = mode === "salary" ? asNumber(salary) : asNumber(hourlyRate) * asNumber(hoursPerWeek, 40) * 52;
     const annualRRSP = asNumber(rrspContrib) * asNumber(payFreq, 26);
-    const taxableIncome = Math.max(0, annualGross - annualRRSP);
-    const provincial = PROV[province] || PROV.ON;
-
-    const fedTax = calcFedTax(taxableIncome);
-    const provTax = calcBracketTax(taxableIncome, provincial.r, provincial.bp);
-    const cpp = Math.min(Math.max(0, annualGross - CPP_EXEMPTION) * CPP_RATE, CPP_MAX);
-    const cpp2 = Math.min(Math.max(0, annualGross - CPP_MAX_PENSIONABLE) * CPP2_RATE, CPP2_MAX);
-    const eiRate = province === "QC" ? 0.013 : EI_RATE;
-    const ei = Math.min(annualGross * eiRate, EI_MAX_INSURABLE * eiRate);
+    const provincial = PROV[province];
+    const tax=estimateAnnualIncomeTax({income:annualGross,rrsp:annualRRSP,province,year:taxYear});
+    const {federalTax:fedTax,provTax,cppBaseAndFirst:cpp,cpp2,ei}=tax;
     const otherAnnual = asNumber(otherDeductions) * asNumber(payFreq, 26);
     const totalAnnualDeductions = fedTax + provTax + cpp + cpp2 + ei + annualRRSP + otherAnnual;
     const annualNet = annualGross - totalAnnualDeductions;
@@ -138,11 +88,11 @@ export default function NetPayCalculator() {
       other: asNumber(otherDeductions),
       effectiveRate: annualGross > 0 ? ((fedTax + provTax) / annualGross) * 100 : 0,
     };
-  }, [mode, salary, hourlyRate, hoursPerWeek, province, payFreq, rrspContrib, otherDeductions]);
+  }, [taxYear, mode, salary, hourlyRate, hoursPerWeek, province, payFreq, rrspContrib, otherDeductions]);
 
   return (
     <CalculatorLayout
-      title="Net Pay Calculator Canada 2026 | Paycheque & Payroll Estimate"
+      title="Net Pay Calculator Canada 2026 & 2027 | Paycheque Estimate"
       description="Estimate Canadian net pay by province from salary or hourly income, including federal tax, provincial tax, CPP, EI, RRSP deductions, and per-pay results."
       canonical="https://easyfinancetools.com/tools/net-pay-calculator"
       badge="Paycheque planning"
@@ -162,7 +112,7 @@ export default function NetPayCalculator() {
           <ResultCard
             label="Payroll deductions"
             value={fmtCAD(results.cpp + results.cpp2 + results.ei + results.rrsp + results.other, { maximumFractionDigits: 2, minimumFractionDigits: 2 })}
-            hint={`${results.provincial.label} assumptions with 2026 federal brackets and standard CPP/EI caps.`}
+            hint={`${results.provincial.label} assumptions with ${taxYear} federal brackets and standard CPP/EI caps.`}
             tone="success"
           />
         </>
@@ -172,7 +122,7 @@ export default function NetPayCalculator() {
         { href: "/tools/salary-to-hourly-calculator", title: "Salary to hourly calculator", body: "Convert gross salary first if you are comparing offers or freelance rates." },
         { href: "/tools/rrsp-calculator", title: "RRSP calculator", body: "Compare whether RRSP contributions should be part of the next paycheque plan." },
       ]}
-      footerNote="Educational estimate only. Employer-specific payroll rules, surtaxes, credits, and benefits can change a real pay stub. Quebec results are especially approximate because QPP/QPIP and Quebec-specific federal tax treatment are not fully modelled."
+      footerNote="Educational estimate only. Employer-specific payroll rules, provincial surtaxes and reductions, Ontario health premium, territorial payroll taxes, additional credits and benefits can change a real pay stub. Quebec results are especially approximate because QPP/QPIP and Quebec-specific federal tax treatment are not fully modelled."
     >
       <OfficialSourceNote
         title="Source check for payroll estimates"
@@ -202,6 +152,7 @@ export default function NetPayCalculator() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
+          <label className="block"><span className="mb-2 block text-sm font-semibold">Calculation year</span><select aria-label="Calculation year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="w-full rounded-2xl border p-3 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label>
           {mode === "salary" ? (
             <NumberInput id="pay-salary" label="Annual salary" prefix="$" value={salary} onChange={(value) => setSalary(parseNumericInput(value))} placeholder="75000" />
           ) : (
@@ -215,7 +166,7 @@ export default function NetPayCalculator() {
             <span className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-100">Province</span>
             <select value={province} onChange={(event) => setProvince(event.target.value)} className="focus-ring w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {Object.entries(PROV).map(([code, config]) => (
-                <option key={code} value={code}>{config.label}</option>
+                <option key={code} value={code} disabled={taxYear===2027 && code==="QC"}>{config.label}</option>
               ))}
             </select>
           </label>
@@ -303,7 +254,7 @@ export default function NetPayCalculator() {
         title="Methodology: how this net pay calculator works"
         summary="The calculator annualizes salary or hourly income, subtracts modeled payroll RRSP contributions from taxable income, estimates federal and provincial income tax, then applies CPP, CPP2, EI, and other per-pay deductions."
         assumptions={[
-          "Federal and provincial tax brackets are simplified planning tables for 2026-style estimates.",
+          "Federal and provincial tax brackets are selected-year planning tables. 2027 excludes Quebec. Outside Quebec, standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included.",
           "CPP, CPP2, and EI use annual caps and are then divided by the selected pay frequency.",
           "Tax credits, benefit deductions, taxable benefits, bonuses, and employer-specific payroll rules are not fully modeled.",
           "RRSP contributions are treated as payroll deductions entered per pay period.",
