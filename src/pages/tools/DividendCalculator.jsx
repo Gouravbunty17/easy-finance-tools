@@ -280,7 +280,7 @@ export function useDividendCalculatorModel(initialValues = {}) {
     const capitalRequired = DIVIDEND_INCOME_GOALS.map((goal) => ({
       goal,
       monthlyIncome: goal,
-      capital: effectiveYield > 0 ? (goal * 12) / effectiveYield : 0,
+      capital: effectiveYield > 0 ? (goal * 12) / effectiveYield : null,
     }));
 
     let interpretation = 'This income plan works best if the ETF actually matches the job of the account and the yield assumption is realistic.';
@@ -747,7 +747,7 @@ export default function DividendCalculator() {
               {results.capitalRequired.map((goal) => (
                 <div key={goal.goal} className="rounded-2xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900/60">
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">{formatDividendCurrency(goal.monthlyIncome)} per month</p>
-                  <p className="mt-2 text-2xl font-bold text-primary dark:text-accent">{formatDividendCurrency(goal.capital)}</p>
+                  <p className="mt-2 text-2xl font-bold text-primary dark:text-accent">{goal.capital===null?'Not attainable at this yield':formatDividendCurrency(goal.capital)}</p>
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
                     Based on the current yield assumption and the modeled distribution tax drag (before any RRSP withdrawal tax).
                   </p>
