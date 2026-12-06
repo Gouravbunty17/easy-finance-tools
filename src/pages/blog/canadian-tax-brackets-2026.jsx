@@ -8,7 +8,12 @@ import TLDRBox from "../../components/TLDRBox";
 import FAQSchema from "../../components/FAQSchema";
 import ArticleSchema from "../../components/ArticleSchema";
 
+import { getIncomeTaxRules } from "../../lib/annualIncomeTax.mjs";
+const federal2027 = getIncomeTaxRules(2027, "ON").federal;
+const money = n => `${n.toLocaleString("en-CA")}`;
+
 const FAQS = [
+  { q: "What are the 2027 federal tax brackets?", a: "The CRA January 2027 payroll guide lists 14% up to $60,044; 20.5% up to $120,088; 26% up to $186,157; 29% up to $265,203; and 33% above that. The maximum federal basic personal amount is $16,879 and the minimum is $15,214. Some announced measures in the guide may be subject to enactment." },
   {
     q: "When does the 2026 tax year end?",
     a: "The 2026 tax year runs from January 1 to December 31, 2026. Your 2026 return is filed in spring 2027, with a standard deadline of April 30, 2027 for most individuals. Self-employed individuals have until June 15, 2027 to file, but any balance owing is still due April 30.",
@@ -62,25 +67,25 @@ export default function CanadianTaxBrackets2026() {
   return (
     <div>
       <SEO
-        title="Canadian Tax Brackets 2026: Federal & Provincial Rates"
-        description="2026 Canadian federal and provincial income tax brackets explained. Marginal vs effective rates, worked examples, and a free tax calculator."
+        title="Canadian Tax Brackets 2026 & 2027: Federal & Provincial Rates"
+        description="2026 Canadian income tax brackets and published 2027 federal thresholds. Marginal vs effective rates, worked examples, and a free tax calculator."
         canonical="https://easyfinancetools.com/blog/canadian-tax-brackets-2026"
       />
 
       <ArticleSchema
-        headline="Canadian Tax Brackets 2026: Federal & Provincial Rates"
-        description="2026 Canadian federal and provincial income tax brackets explained. Marginal vs effective rates, worked examples, and a free tax calculator."
+        headline="Canadian Tax Brackets 2026 & 2027: Federal & Provincial Rates"
+        description="2026 Canadian income tax brackets and published 2027 federal thresholds. Marginal vs effective rates, worked examples, and a free tax calculator."
         url="https://easyfinancetools.com/blog/canadian-tax-brackets-2026"
         datePublished="2026-03-29"
-        dateModified="2026-11-03"
+        dateModified="2026-12-06"
       />
       <FAQSchema faqs={FAQS} />
 
       <BlogHero
         icon="Tax"
         category="Tax | Income"
-        title="Canadian Tax Brackets 2026: Federal & Provincial Rates Explained"
-        date="March 29, 2026"
+        title="Canadian Tax Brackets 2026 & 2027: Federal & Provincial Rates Explained"
+        date="Updated December 6, 2026"
         readTime="10 min read"
         gradient="from-orange-500 to-red-600"
       />
@@ -88,7 +93,7 @@ export default function CanadianTaxBrackets2026() {
       <section className="mx-auto max-w-3xl px-4 py-12">
         <TLDRBox
           headline="What are the Canadian tax brackets for 2026?"
-          answer="Canada uses a progressive income tax system — each bracket rate applies only to income within that range. Federal rates run from 14% on the first $58,523 up to 33% on income over $258,482. Provincial tax is added on top. Your effective (average) rate is always lower than your marginal (top bracket) rate."
+          answer="Canada uses a progressive income tax system — each bracket rate applies only to income within that range. Federal rates run from 14% on the first $58,523 up to 33% on income over $258,482. Provincial tax is added on top. Your average income tax rate is usually lower than the top bracket rate; credits, premiums and benefit phaseouts can change effective marginal rates."
           points={[
             "2026 federal bottom bracket: 14% on income up to $58,523",
             "2026 federal top bracket: 33% on income over $258,482",
@@ -110,6 +115,16 @@ export default function CanadianTaxBrackets2026() {
             For example, if you earn $100,000 in 2026, you do not pay 20.5% on the full amount. You pay 14% on the first $58,523, and then 20.5% only on the remaining $41,477 above that threshold. This is a fundamental point many Canadians misunderstand when thinking about pay raises or bonuses.
           </p>
 
+          <h2>2027 federal income tax brackets — published preview</h2>
+          <p>For planning income earned in 2027, the CRA January 2027 payroll guide publishes the following federal thresholds. Some announced measures in the guide remain subject to enactment. These are not the brackets for the 2026 tax return.</p>
+          <div className="not-prose overflow-x-auto my-6">
+            <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+              <thead><tr><th className="p-3 text-left">2027 taxable income band</th><th className="p-3 text-left">Federal rate</th></tr></thead>
+              <tbody>{federal2027.brackets.map(b=><tr key={b.min} className="border-t border-gray-200 dark:border-gray-700"><td className="p-3">{Number.isFinite(b.max)?money(b.min)+" – "+money(b.max):"Above "+money(b.min)}</td><td className="p-3">{(b.rate*100).toFixed(1)}%</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p>Federal basic personal amount: up to {money(federal2027.maxBpa)}, declining to {money(federal2027.minBpa)} for higher net incomes. Provincial rates differ. Choose 2027 preview in the <Link to="/tools/income-tax-calculator">income tax calculator</Link> for a simplified estimate outside Quebec.</p>
+          <p>Source: <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html">CRA T4127, January 2027 edition</a>.</p>
           <h2>2026 federal income tax brackets</h2>
           <p>
             These brackets apply to your federal return filed in spring 2027 for income earned during the 2026 tax year. Bracket thresholds are indexed annually to inflation.
@@ -260,7 +275,7 @@ export default function CanadianTaxBrackets2026() {
           <ul>
             <li>Check your Notice of Assessment from CRA — it shows your available RRSP room carried forward.</li>
             <li>CRA dollar ceilings: $33,810 for 2026, $35,390 for 2027, and the newly announced $36,390 for 2028. Your individual deduction room can differ.</li>
-            <li>RRSP contributions made before March 2, 2026 count for the 2025 tax year. Contributions from January 1 to March 2 can be applied to either 2025 or 2026.</li>
+            <li>The deadline for new RRSP contributions to deduct against 2026 income is March 1, 2027, subject to available deduction room. March 2, 2026 was the deadline for 2025. Report first-60-days contributions even if you defer the deduction.</li>
             <li>If you expect a materially higher income in 2026, consider saving RRSP room for a contribution next year when the deduction is worth more.</li>
             <li>Use the TFSA for savings and investments when your RRSP room is limited, when your income is lower, or when you value flexibility over the immediate deduction.</li>
             <li>Capital losses can offset capital gains, reducing your inclusion amount for the year.</li>
