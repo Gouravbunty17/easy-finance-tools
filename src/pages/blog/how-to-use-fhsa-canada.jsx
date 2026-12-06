@@ -164,7 +164,7 @@ export default function HowToUseFHSA() {
           Here's the most powerful combination for first-time buyers: you can use <strong>both</strong> the FHSA and the RRSP Home Buyers' Plan (HBP) for the same home purchase.
         </p>
         <ul>
-          <li>FHSA: up to $40,000 withdrawn tax-free (no repayment required)</li>
+          <li>FHSA: qualifying withdrawals can include contributions and investment growth, tax-free with no repayment required; $40,000 is the lifetime contribution limit</li>
           <li>RRSP HBP: up to $60,000 withdrawn tax-free under current HBP rules (must repay over 15 years)</li>
           <li><strong>Combined: up to $100,000 per person, $200,000 per couple under current FHSA and HBP limits</strong></li>
         </ul>
@@ -186,7 +186,7 @@ export default function HowToUseFHSA() {
             </thead>
             <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
               {[
-                ["FHSA", "✅ Yes", "✅ Yes", "❌ No", "$40,000"],
+                ["FHSA", "✅ Yes", "✅ Yes", "❌ No", "$40,000 lifetime contributions; qualifying withdrawal may include growth"],
                 ["RRSP (HBP)", "✅ Yes", "✅ Yes", "✅ Yes (15 yrs)", "$60,000"],
                 ["TFSA", "❌ No", "✅ Yes", "❌ No", "Your balance"],
               ].map(([acc, td, tfw, rep, max]) => (
