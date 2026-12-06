@@ -42,7 +42,7 @@ function pct(n) {
 }
 
 const FAQS = [
-  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It does not model every credit, provincial surtax, or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
+  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It includes Ontario surtax and health premium, Ontario and BC basic tax reductions, but not every other credit or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
   { q: "Does this calculator include CPP and EI deductions?", a: "Yes. It estimates CPP contributions and EI premiums based on the income entered, with a self-employed toggle that removes EI and doubles CPP exposure." },
   { q: "What is the difference between marginal and effective tax rate?", a: "Marginal rate is the tax rate on your next dollar of income. Effective rate is total deductions divided by total income. They are not the same, and a higher marginal bracket does not mean all income is taxed at that top rate." },
   { q: "Does this calculator work for self-employed income?", a: "It provides a directional estimate for self-employed users by removing EI and doubling CPP, but it does not model every business deduction or filing nuance." },
@@ -136,7 +136,7 @@ export default function IncomeTaxCalculator() {
           </div>
 
           <div className="pt-2 border-t dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
-            <p>Using {taxYear} bracket-based estimates. 2027 Quebec is not available. Ontario health premium, provincial surtaxes and reductions, territorial payroll taxes and other credits are not fully modeled. Quebec 2026 and self-employed results are especially approximate.</p>
+            <p>Using {taxYear} bracket-based estimates. 2027 Quebec is not available. Ontario surtax and health premium and basic Ontario/BC tax reductions are included. Dependant-based and other provincial reductions, territorial payroll taxes and other credits are not fully modeled. Quebec 2026 and self-employed results are especially approximate.</p>
           </div>
         </div>
 
@@ -171,7 +171,7 @@ export default function IncomeTaxCalculator() {
             <div className="grid grid-cols-2 gap-4">
               {[
                 { label: "Effective Rate", value: pct(results.effectiveRate), sub: "total deductions divided by gross income" },
-                { label: "Marginal Rate", value: pct(results.marginalCombined), sub: "combined rate on the next dollar" },
+                { label: "Combined bracket rate", value: pct(results.marginalCombined), sub: "nominal rate; excludes surtax and credit phaseouts" },
                 { label: "Federal Marginal", value: pct(results.marginalFederal), sub: "federal bracket rate" },
                 { label: "Provincial Marginal", value: pct(results.marginalProv), sub: "provincial bracket rate" },
               ].map((item) => (
@@ -219,7 +219,7 @@ export default function IncomeTaxCalculator() {
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900"><p className="text-sm text-slate-500">Scenario A · no RRSP deduction</p><p className="mt-2 text-2xl font-bold">{fmt(compareTax(0))} tax</p></div>
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900"><p className="text-sm text-slate-500">Scenario B · {fmt(asNumber(comparisonRrsp))} deduction</p><p className="mt-2 text-2xl font-bold">{fmt(compareTax(comparisonRrsp))} tax</p></div>
         </div>
-        <p className="mt-3 text-sm">Estimated income-tax difference: <strong>{fmt(Math.max(0, compareTax(0)-compareTax(comparisonRrsp)))}</strong>. Verify individual contribution room. RRSP contributions use cash now and withdrawals are taxable later. Employer payroll, surtaxes, and credits are simplified.</p>
+        <p className="mt-3 text-sm">Estimated income-tax difference: <strong>{fmt(Math.max(0, compareTax(0)-compareTax(comparisonRrsp)))}</strong>. Verify individual contribution room. RRSP contributions use cash now and withdrawals are taxable later. Ontario surtax and basic Ontario/BC reductions are included; other credits and employer payroll remain simplified.</p>
       </section>
       <div className="mt-8 bg-white dark:bg-gray-800 rounded-2xl shadow p-6">
         <h3 className="font-bold text-lg text-primary dark:text-accent mb-4">Where your income goes</h3>
@@ -286,7 +286,7 @@ export default function IncomeTaxCalculator() {
         title="How this tax calculator works"
         summary="This calculator estimates income tax using selected-year federal and provincial bracket assumptions, then adds CPP and EI payroll deductions to show approximate take-home pay. It is designed for directional planning, not tax filing."
         assumptions={[
-          "2026 and 2027 federal and provincial brackets follow published CRA data; 2027 excludes Quebec. Provincial handling remains simplified. Standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included outside Quebec.",
+          "2026 and 2027 federal and provincial brackets follow published CRA data; 2027 excludes Quebec. Provincial handling remains simplified. Standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included outside Quebec. Ontario health premium and surtax, basic Ontario/BC reductions and Yukon employment credit are included.",
           "CPP and EI are modeled using standard payroll assumptions and maximums rather than employer-specific payroll systems.",
           "This page does not include every tax credit, deduction, benefit, or employment nuance that may appear on a real return or pay stub.",
           "RRSP contributions are treated as reducing taxable income before income tax is calculated.",
