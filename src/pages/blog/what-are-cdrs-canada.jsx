@@ -176,7 +176,7 @@ const article = {
         "Canadian-dollar trading on Canadian exchanges.",
         "Fractional exposure to foreign-listed shares.",
         "A notional currency hedge designed to reduce currency movement.",
-        "No traditional ongoing management fee, while still carrying hedge-related costs.",
+        "Some series have no conventional management fee, but still carry hedge-related costs.",
         "Liquidity support linked to the underlying shares.",
       ],
     },
@@ -275,7 +275,7 @@ const article = {
   mistakes: [
     {
       title: "Calling CDRs costless",
-      body: "They may not have a traditional management fee, but hedge-related revenue and trading spreads still matter.",
+      body: "Even without a conventional management fee, hedge-related costs and trading spreads still matter.",
     },
     {
       title: "Ignoring the ratio",
@@ -378,8 +378,8 @@ const article = {
       a: "Yes. The ratio changes over time and can be adjusted for the notional currency hedge and corporate actions.",
     },
     {
-      q: "Do CDRs have costs?",
-      a: "No. They may not have a traditional ongoing management fee, but hedge-related revenue, spreads, brokerage costs, and tax complexity can still matter.",
+      q: "Does a CDR's Canadian-dollar price eliminate currency risk?",
+      a: "No. The notional hedge is designed to reduce exchange-rate exposure, but tracking differences can remain. The underlying company's business may also be exposed to currencies.",
     },
     {
       q: "Are CDRs better than ETFs?",
