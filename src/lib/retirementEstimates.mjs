@@ -26,6 +26,24 @@ export function estimateOAS(yearsInCanada, startAge) {
   const months = Math.max(0, Math.min(60, (startAge - 65) * 12));
   return { baseOAS, adjusted: round2(baseOAS * (1 + months * 0.006)) };
 }
+// Whole-year, pre-claim illustration; continuous Canadian residence assumed from now.
+// OAS Act s.7.1(3): additional residence and voluntary deferral are alternatives,
+// NOT cumulative. If first qualified after 65, deferral begins at that age.
+export function projectRetirementHistory({currentAge,cppStartAge,oasStartAge,contributionYears,residenceYears,averageIncome}){
+ const fields=[currentAge,cppStartAge,oasStartAge,contributionYears,residenceYears,averageIncome];
+ if(fields.some(v=>v===''||v==null||!Number.isFinite(Number(v))))return {valid:false};
+ const [age,cppAge,oasAge,contrib,residence,income]=fields.map(Number);
+ if(![age,cppAge,oasAge,contrib,residence].every(Number.isInteger)||age<18||age>65||cppAge<Math.max(60,age)||cppAge>70||oasAge<Math.max(65,age)||oasAge>70||contrib<0||contrib>Math.min(39,age-18)||residence<0||residence>age-18||income<0)return {valid:false};
+ const totalYears=Math.min(39,contrib+cppAge-age);
+ const yearsAtStart=Math.min(40,residence+oasAge-age);
+ const yearsAt65=Math.min(40,residence+65-age);
+ const eligibilityAge=65+Math.max(0,10-yearsAt65);
+ const yearsAtEligibility=Math.min(40,Math.max(10,yearsAt65));
+ const base=yearsAtStart>=10?OAS_MONTHLY_65*yearsAtStart/40:0;
+ const deferred=eligibilityAge<=oasAge?OAS_MONTHLY_65*yearsAtEligibility/40*(1+(oasAge-eligibilityAge)*12*.006):0;
+ const adjusted=round2(Math.max(base,deferred));
+ return {valid:true,totalYears,totalYearsCA:yearsAtStart,yearsAt65,eligibilityAge,cpp:estimateCPP(totalYears,income,cppAge),oas:{baseOAS:round2(base),adjusted,at75:round2(adjusted*1.1),residencyAmount:round2(base),deferralAmount:round2(deferred),eligible:yearsAtStart>=10}};
+}
 export function oasClawback(netWorldIncome, oasMonthly) {
   const annualOAS = Math.max(0, oasMonthly) * 12;
   const recovery = Math.min(annualOAS, Math.max(0, netWorldIncome - OAS_CLAWBACK_MIN) * 0.15);

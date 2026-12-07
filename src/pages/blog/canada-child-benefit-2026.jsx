@@ -8,6 +8,9 @@ import RelatedContent from "../../components/RelatedContent";
 import ContributorReviewBox from "../../components/ContributorReviewBox";
 import SourceVerificationBlock from "../../components/SourceVerificationBlock";
 import { taxOfficialSources } from "../../config/officialSources";
+import {CCB_2026_27,estimateStableCcb} from "../../lib/benefitReference.mjs";
+const cad=n=>n.toLocaleString("en-CA",{style:"currency",currency:"CAD"});
+const example=estimateStableCcb({under6:1,age6to17:0,afni:45000});
 
 const PAGE_CANONICAL = "https://easyfinancetools.com/blog/canada-child-benefit-2026";
 const FAQS = [
@@ -25,7 +28,7 @@ const FAQS = [
   },
   {
     q: "What if I share custody?",
-    a: "For shared custody, generally at least 40% of the time with each parent, the CCB may be split between both parents.",
+    a: "For shared custody, generally at least 40% of the time with each parent, each eligible parent receives half of their own full-custody entitlement based on their own AFNI.",
   },
 ];
 
@@ -42,7 +45,7 @@ export default function CanadaChildBenefit2026() {
         description="A Canadian guide to 2026 Canada Child Benefit amounts, payment dates, eligibility, income phaseouts, and CRA application options."
         url={PAGE_CANONICAL}
         datePublished="2026-04-02"
-        dateModified="2026-12-06"
+        dateModified="2026-12-08"
       />
       <FAQSchema faqs={FAQS} />
 
@@ -50,7 +53,7 @@ export default function CanadaChildBenefit2026() {
         icon="👶"
         category="Tax · Benefits"
         title="Canada Child Benefit (CCB) 2026 — Amounts, Dates & How to Apply"
-        date="April 2, 2026"
+        date="Updated December 8, 2026"
         readTime="8 min read"
         gradient="from-orange-500 to-red-600"
       />
@@ -65,7 +68,7 @@ export default function CanadaChildBenefit2026() {
           <div className="not-prose my-6 grid gap-4">
             <ContributorReviewBox />
             <SourceVerificationBlock
-              lastUpdated="December 6, 2026"
+              lastUpdated="December 8, 2026"
               sources={[
                 { label: "CRA: Canada child benefit", href: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/canada-child-benefit-overview.html" },
                 { label: "CRA: Benefit payment dates", href: "https://www.canada.ca/en/revenue-agency/services/child-family-benefits/benefit-payment-dates.html" },
@@ -94,8 +97,8 @@ export default function CanadaChildBenefit2026() {
               </thead>
               <tbody className="divide-y divide-gray-100 dark:divide-gray-800">
                 {[
-                  ["Under 6 years old", "$8,157", "$679.75"],
-                  ["6 to 17 years old", "$6,883", "$573.58"],
+                  ["Under 6 years old", cad(CCB_2026_27.under6), cad(CCB_2026_27.under6/12)],
+                  ["6 to 17 years old", cad(CCB_2026_27.age6to17), cad(CCB_2026_27.age6to17/12)],
                 ].map(([age, annual, monthly]) => (
                   <tr key={age} className="bg-white dark:bg-gray-900">
                     <td className="px-4 py-3 font-semibold">{age}</td>
@@ -145,6 +148,7 @@ export default function CanadaChildBenefit2026() {
             </table>
           </div>
 
+          <p>Worked CRA reference example: one child under 6, 2025 AFNI of $45,000, eligible throughout July 2026–June 2027: <strong>{cad(example.annual)} per year (approximately {cad(example.monthlyEquivalent)} per month)</strong>. Excludes provincial benefits and disability benefits. Actual payments may differ slightly due to rounding. If the monthly amount is below $20, CRA generally issues one lump sum instead of monthly payments.</p>
           <h2>2026 CCB Payment Dates</h2>
           <p>
             The CRA pays the CCB on or around the <strong>20th of each month</strong>. Here are all 12 payment dates for 2026. January–June amounts use 2024 income; July–December amounts use 2025 income. For 2027 dates, see the official Government of Canada benefits calendar:
@@ -181,7 +185,7 @@ export default function CanadaChildBenefit2026() {
           <ul>
             <li>Live with a child under 18 who is in your care</li>
             <li>Be a <strong>Canadian resident</strong> for tax purposes</li>
-            <li>Be a <strong>Canadian citizen, permanent resident, protected person, or hold certain temporary resident status</strong></li>
+            <li>You or your spouse/common-law partner must meet the applicable citizenship or immigration-status requirements, including the specific temporary-resident conditions</li>
             <li>File your tax return each year (both spouses/common-law partners must file)</li>
           </ul>
 
@@ -196,7 +200,7 @@ export default function CanadaChildBenefit2026() {
           <div className="not-prose bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5 my-4">
             <p className="font-bold text-blue-800 dark:text-blue-300 mb-1">✅ Set Up Direct Deposit</p>
             <p className="text-sm text-blue-700 dark:text-blue-400">
-              Register for direct deposit through your CRA My Account or your online banking's "Direct Deposit" feature. You'll receive your CCB payment the morning of the payment date, with no waiting for a cheque.
+              Register for direct deposit through your CRA My Account or your online banking's "Direct Deposit" feature. Direct deposit avoids mail delays; the exact arrival time depends on your financial institution.
             </p>
           </div>
 
@@ -205,17 +209,17 @@ export default function CanadaChildBenefit2026() {
             Since the CCB is based on your <strong>previous year's</strong> adjusted family net income, reducing your net income can increase your benefit:
           </p>
           <ul>
-            <li><strong>Maximize RRSP contributions</strong> — RRSP contributions directly reduce your net income, which can increase your CCB significantly. A family at $80K with a $10K RRSP contribution reduces net income to $70K, potentially worth thousands more in CCB.</li>
-            <li><strong>FHSA contributions</strong> — also deduct from net income</li>
-            <li><strong>Childcare expense deductions</strong> — daycare, summer camps, and babysitting costs are deductible. Claim them on the lower-income spouse's return.</li>
-            <li><strong>Moving expenses</strong> — if you moved for work, deductible moving expenses reduce net income</li>
+            <li><strong>Maximize RRSP contributions</strong> — Eligible RRSP deductions reduce your net income, which can increase your CCB significantly. For a family with two eligible children, an eligible $10,000 deduction that reduces base-year AFNI from $80,000 to $70,000 increases CCB by $1,350 under the 2026–27 reduction schedule. A deduction claimed in 2026 does not alter the current 2025-base-year benefit.</li>
+            <li><strong>Eligible FHSA deductions</strong> — also reduce net income</li>
+            <li><strong>Childcare expense deductions</strong> — daycare, summer camps, and babysitting costs are deductible. Generally claimed by the lower-income spouse, subject to CRA exceptions.</li>
+            <li><strong>Moving expenses</strong> — if you meet the qualifying moving-expense rules, the permitted deduction can reduce net income</li>
             <li><strong>Union dues and professional fees</strong> — these reduce net income</li>
             <li><strong>File on time</strong> — late tax returns delay your CCB payments</li>
           </ul>
 
           <h2>CCB and the Disability Tax Credit</h2>
           <p>
-            If your child has a severe and prolonged disability and is approved for the Disability Tax Credit (DTC), you also receive the <strong>Child Disability Benefit (CDB)</strong>. For July 2026 through June 2027, the CDB adds up to <strong>$3,480/year</strong> ($290/month) on top of the regular CCB.
+            If your child has a severe and prolonged disability and is approved for the Disability Tax Credit (DTC), you also receive the <strong>Child Disability Benefit (CDB)</strong>. For July 2026 through June 2027, the CDB adds up to <strong>$3,480/year</strong> ($290/month) on top of the regular CCB. The separate CDB reduction starts above $82,847 of AFNI: 3.2% of excess for one DTC-eligible child, or 5.7% for two or more.
           </p>
 
           <h2>Frequently Asked Questions</h2>
