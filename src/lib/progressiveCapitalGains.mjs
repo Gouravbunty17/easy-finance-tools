@@ -5,14 +5,16 @@
 import {getIncomeTaxRules, bracketTax, federalBasicPersonalAmount, ontarioAdjustments, bcTaxReduction} from './annualIncomeTax.mjs';
 const nonnegative = n => Math.max(0,Number(n)||0);
 const cents = n => Math.round((n+Number.EPSILON)*100)/100;
-export function estimateBasicPersonalIncomeTax(income,province,year=2026){
+// Optional calculated non-refundable dividend credits use the same personal-tax baseline.
+export function estimateBasicPersonalIncomeTax(income,province,year=2026,{federalCredit=0,provincialCredit=0}={}){
   const a=nonnegative(income);
   const {federal:f,provincial:p}=getIncomeTaxRules(year,province);
-  const federalTax=bracketTax(a,f.brackets,federalBasicPersonalAmount(a,year))*(province==='QC'?.835:1);
+  const federalTax=Math.max(0,bracketTax(a,f.brackets,federalBasicPersonalAmount(a,year))-nonnegative(federalCredit))*(province==='QC'?.835:1);
   let bpa=province==='YT'?federalBasicPersonalAmount(a,year):p.basicPersonal;
   if(province==='MB')bpa*=Math.max(0,Math.min(1,(400000-a)/200000));
   const base=bracketTax(a,p.brackets,bpa);
-  const provincialTax=province==='ON'?ontarioAdjustments(base,a,year).tax:province==='BC'?base-bcTaxReduction(base,a):base;
+  const afterCredit=Math.max(0,base-nonnegative(provincialCredit));
+  const provincialTax=province==='ON'?ontarioAdjustments(base,a,year,nonnegative(provincialCredit)).tax:province==='BC'?afterCredit-bcTaxReduction(afterCredit,a):afterCredit;
   return {federalTax,provincialTax,total:federalTax+provincialTax};
 }
 export function estimateProgressiveCapitalGains({gain,otherTaxableIncome,province,year=2026}){
