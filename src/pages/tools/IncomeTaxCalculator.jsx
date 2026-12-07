@@ -43,10 +43,10 @@ function pct(n) {
 
 const FAQS = [
   { q: "How much income tax will I pay in Canada in 2027?", a: "Select the 2027 preview, your province or territory, annual income and eligible RRSP deduction. The calculator estimates tax from published progressive brackets and selected credits and payroll contributions. Quebec 2027 is not available. Actual tax depends on your personal circumstances and final applicable rules." },
-  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It includes Ontario surtax and health premium, Ontario and BC basic tax reductions, but not every other credit or Quebec QPP/QPIP rule, so results are estimates, not a substitute for a full tax return." },
-  { q: "Does this calculator include CPP and EI deductions?", a: "Yes. It estimates CPP contributions and EI premiums based on the income entered, with a self-employed toggle that removes EI and doubles CPP exposure." },
+  { q: "How accurate is this Canadian income tax calculator?", a: "This calculator uses published 2026 and 2027 bracket data and standard CPP/EI assumptions (2027 excludes Quebec). It includes Ontario surtax and health premium, Ontario and BC basic tax reductions, and Quebec 2026 employee QPP/QPIP estimates, but not every other credit, so results are estimates, not a substitute for a full tax return." },
+  { q: "Does this calculator include CPP and EI deductions?", a: "Yes. It estimates CPP contributions and EI premiums based on the income entered, with a self-employed mode outside Quebec that includes both CPP portions, their applicable deduction and credit, and assumes no voluntary EI." },
   { q: "What is the difference between marginal and effective tax rate?", a: "The nominal marginal bracket rate is the combined federal and provincial bracket rate on additional taxable income. Actual incremental tax can differ because of surtaxes, credits and benefit phaseouts. The displayed average deduction rate includes modeled payroll contributions. A higher bracket does not mean all your income is taxed at that rate." },
-  { q: "Does this calculator work for self-employed income?", a: "It provides a directional estimate for self-employed users by removing EI and doubling CPP, but it does not model every business deduction or filing nuance." },
+  { q: "Does this calculator work for self-employed income?", a: "Outside Quebec, enter net business income after business expenses. Both CPP portions and their deduction/credit are modeled, with no voluntary EI. Mixed employment income, Quebec self-employment and other filing nuances are not modeled." },
   { q: "What about RRSP deductions?", a: "An eligible RRSP deduction can reduce income tax. The displayed income after tax and payroll contributions does not subtract the cash you contribute to the RRSP; a tax saving is not a guaranteed refund." },
 ];
 
@@ -96,7 +96,7 @@ export default function IncomeTaxCalculator() {
         <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income Tax Calculator Canada</h1>
         <ToolByline />
         <p className="mt-3 text-lg text-gray-600 dark:text-gray-300">
-          Use this free income tax estimator for 2026 or the 2027 preview. Enter your annual income and province to estimate federal and provincial tax, CPP, EI and take-home pay. Quebec estimates are limited to 2026 and do not fully model RRQ and RQAP.
+          Use this free income tax estimator for 2026 or the 2027 preview. Enter your annual income and province to estimate federal and provincial tax, CPP, EI and take-home pay. Quebec employee estimates for 2026 include QPP and QPIP. Quebec self-employment and 2027 Quebec are not available.
         </p>
       </div>
 
@@ -107,17 +107,17 @@ export default function IncomeTaxCalculator() {
           <h2 className="text-xl font-bold text-primary dark:text-accent">Your income details</h2>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Annual Employment Income</label>
+            <label className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
               <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => { trackStartOnce(); setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
             </div>
-            <p className="text-xs text-gray-500 mt-2">Use annual gross employment income before tax. If you are just testing, try your salary before bonuses.</p>
+            <p className="text-xs text-gray-500 mt-2">{selfEmployed ? 'Net business profit after business expenses, before personal tax and CPP. Do not enter gross sales or mixed employment income.' : 'Use annual gross employment income before tax.'}</p>
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1">Province or Territory</label>
-            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => { trackStartOnce(); setProvince(e.target.value); }}>
+            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => { trackStartOnce(); setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
               {PROVINCES.map((item) => <option key={item.code} value={item.code} disabled={taxYear===2027 && item.code==="QC"}>{item.name}</option>)}
             </select>
           </div>
@@ -132,12 +132,12 @@ export default function IncomeTaxCalculator() {
           </div>
 
           <div className="flex items-center gap-3">
-            <input type="checkbox" id="selfEmployed" checked={selfEmployed} onChange={(e) => { trackStartOnce(); setSelfEmployed(e.target.checked); }} className="w-5 h-5 accent-primary" />
-            <label htmlFor="selfEmployed" className="text-sm font-medium cursor-pointer">Self-employed estimate (no EI, double CPP)</label>
+            <input type="checkbox" id="selfEmployed" disabled={province==="QC"} checked={selfEmployed} onChange={(e) => { trackStartOnce(); setSelfEmployed(e.target.checked); }} className="w-5 h-5 accent-primary" />
+            <label htmlFor="selfEmployed" className="text-sm font-medium cursor-pointer">Self-employed estimate (outside Quebec, no voluntary EI)</label>
           </div>
 
           <div className="pt-2 border-t dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
-            <p>Using {taxYear} bracket-based estimates. 2027 Quebec is not available. Ontario surtax and health premium and basic Ontario/BC tax reductions are included. Dependant-based and other provincial reductions, territorial payroll taxes and other credits are not fully modeled. Quebec 2026 and self-employed results are especially approximate.</p>
+            <p>Using {taxYear} bracket-based estimates. 2027 Quebec is not available. Ontario surtax and health premium and basic Ontario/BC tax reductions are included. Dependant-based and other provincial reductions, territorial payroll taxes and other credits are not fully modeled. Quebec 2026 models employee QPP/QPIP and the worker deduction; self-employment is only available outside Quebec. Mixed income and age-based pension exemptions are excluded.</p>
           </div>
         </div>
 
@@ -153,11 +153,14 @@ export default function IncomeTaxCalculator() {
             {[
               { label: "Gross income", value: fmt(incomeValue), color: "text-gray-700 dark:text-gray-200" },
               { label: "RRSP deduction", value: rrspValue > 0 ? `-${fmt(rrspValue)}` : "-", color: "text-green-600 dark:text-green-400" },
-              { label: "Taxable income", value: fmt(results.taxableIncome), color: "text-gray-700 dark:text-gray-200", bold: true },
+              { label: "Pension contribution deduction", value: `-${fmt(results.pensionDeduction)}`, color: "text-green-600 dark:text-green-400" },
+              ...(province==="QC" ? [{ label: "Quebec worker deduction", value: `-${fmt(results.workerDeduction)}`, color: "text-green-600 dark:text-green-400" }] : []),
+              { label: "Federal taxable income", value: fmt(results.taxableIncome), color: "text-gray-700 dark:text-gray-200", bold: true },
               { label: "Federal income tax", value: `-${fmt(results.federalTax)}`, color: "text-red-600 dark:text-red-400" },
               { label: `${provinceName} tax`, value: `-${fmt(results.provTax)}`, color: "text-red-600 dark:text-red-400" },
-              { label: "CPP contributions", value: `-${fmt(results.cpp)}`, color: "text-orange-600 dark:text-orange-400" },
+              { label: `${results.pensionPlan} contributions`, value: `-${fmt(results.cpp)}`, color: "text-orange-600 dark:text-orange-400" },
               { label: "EI premiums", value: selfEmployed ? "-" : `-${fmt(results.ei)}`, color: "text-orange-600 dark:text-orange-400" },
+              ...(province==="QC" ? [{ label: "QPIP premiums", value: `-${fmt(results.qpip)}`, color: "text-orange-600 dark:text-orange-400" }] : []),
               { label: "Total deductions", value: `-${fmt(results.totalDeductions)}`, color: "text-gray-700 dark:text-gray-200", bold: true },
             ].map((row) => (
               <div key={row.label} className={`flex justify-between items-center text-sm ${row.bold ? "font-bold border-t dark:border-gray-700 pt-2" : ""}`}>
@@ -229,8 +232,9 @@ export default function IncomeTaxCalculator() {
             { label: "Take-home pay", amount: results.takeHome, color: "bg-green-500" },
             { label: "Federal tax", amount: results.federalTax, color: "bg-red-400" },
             { label: "Provincial tax", amount: results.provTax, color: "bg-red-300" },
-            { label: "CPP", amount: results.cpp, color: "bg-orange-400" },
+            { label: results.pensionPlan, amount: results.cpp, color: "bg-orange-400" },
             { label: "EI", amount: results.ei, color: "bg-orange-300" },
+             ...(province==="QC" ? [{ label: "QPIP", amount: results.qpip, color: "bg-amber-400" }] : []),
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-3">
               <div className="w-32 text-sm text-right text-gray-600 dark:text-gray-400 shrink-0">{item.label}</div>
@@ -293,7 +297,7 @@ export default function IncomeTaxCalculator() {
         title="How this tax calculator works"
         summary="This calculator estimates income tax using selected-year federal and provincial bracket assumptions, then adds CPP and EI payroll deductions to show approximate take-home pay. It is designed for directional planning, not tax filing."
         assumptions={[
-          "2026 and 2027 federal and provincial brackets follow published CRA data; 2027 excludes Quebec. Provincial handling remains simplified. Standard employee CPP/EI credits, enhanced CPP deductions and federal employment amount are included outside Quebec. Ontario health premium and surtax, basic Ontario/BC reductions and Yukon employment credit are included.",
+          "2026 and 2027 federal and provincial brackets follow published CRA data; 2027 excludes Quebec. Provincial handling remains simplified. Standard employee pension/EI credits, enhanced CPP/QPP deductions and federal employment amount are included. Quebec 2026 includes federal QPIP credit, Quebec worker deduction and federal abatement. For self-employment outside Quebec, both enhanced portions and the employer-equivalent base CPP are deductible; the employee-equivalent base qualifies for a credit. Ontario health premium and surtax, basic Ontario/BC reductions and Yukon employment credit are included.",
           "CPP and EI are modeled using standard payroll assumptions and maximums rather than employer-specific payroll systems.",
           "This page does not include every tax credit, deduction, benefit, or employment nuance that may appear on a real return or pay stub.",
           "RRSP contributions are treated as reducing taxable income before income tax is calculated.",
