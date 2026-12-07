@@ -57,7 +57,7 @@ export default function FrenchMortgageCalculator(){
    needsLargeDown:price>=1500000&&downRatio<0.2,depositTooHigh:deposit>price};
  },[homePrice,down,rate,years]);
  return <main className="mx-auto max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-12">
-  <SEO title="Calculateur hypothécaire Canada et Québec | Paiements 2026–2027" description="Calculateur hypothécaire gratuit en français au Canada : estimation du paiement mensuel, de l'assurance prêt, du capital emprunté et du taux de qualification." canonical="https://easyfinancetools.com/fr/outils/calculateur-hypothecaire"/>
+  <SEO title="Calculateur hypothécaire Canada et Québec | Paiements 2026–2027" description="Calculatrice hypothécaire gratuite au Québec et au Canada : versements mensuels ou aux deux semaines, mise de fonds, assurance SCHL et intérêts." canonical="https://easyfinancetools.com/fr/outils/calculateur-hypothecaire"/>
   <ToolPageSchema name="Calculateur hypothécaire en français" description="Calculateur canadien des versements hypothécaires, de la mise de fonds et de l'assurance prêt." canonical="https://easyfinancetools.com/fr/outils/calculateur-hypothecaire" breadcrumbs={[{name:"Accueil",item:"https://easyfinancetools.com/fr"},{name:"Calculateurs",item:"https://easyfinancetools.com/fr/outils"},{name:"Hypothèque",item:"https://easyfinancetools.com/fr/outils/calculateur-hypothecaire"}]}/>
   <header className="mb-6 max-w-4xl">
    <p className="eft-eyebrow">Hypothèque · Québec et Canada</p>
