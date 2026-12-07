@@ -127,6 +127,7 @@ const article = {
     { title: "Assuming all accounts behave the same", body: "TFSA, RRSP, FHSA, and taxable accounts answer different questions." },
   ],
   related: [
+    { type: "Tool", label: "Dividend Tax Calculator Canada", href: "/tools/dividend-tax-calculator", body: "Estimate progressive tax on the actual distribution mix, including eligible dividends, foreign income, capital gains and return of capital." },
     { type: "Tool", label: "Dividend Calculator", href: "/tools/dividend-calculator", body: "Stress-test income before relying on a distribution." },
     { type: "Tool", label: "Investment Fit Framework", href: "/tools/investment-fit-framework", body: "Review account location, tax caveats, and concentration risk." },
     { type: "Guide", label: "Covered call ETFs in a TFSA", href: "/blog/covered-call-etfs-in-a-tfsa-canada", body: "See how the tax-free account wrapper changes the decision." },
@@ -139,6 +140,7 @@ const article = {
     steps: [
       { title: "Identify distribution character", body: "Review ETF documents and tax breakdowns.", href: "/blog/covered-call-etfs-canada-explained" },
       { title: "Compare registered accounts", body: "Test TFSA, RRSP, and FHSA priority before funding.", href: "/tools/account-decision-tool" },
+      { title: "Estimate distribution taxes", body: "Enter actual T3/T5 classifications in the dedicated tax calculator.", href: "/tools/dividend-tax-calculator" },
       { title: "Stress-test the income", body: "Model lower yield and required capital.", href: "/tools/dividend-calculator" },
     ],
   },
