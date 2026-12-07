@@ -60,12 +60,15 @@ export function nominalMarginalRate(income, brackets) {
   return brackets.find(b=>income<b.max)?.rate??brackets.at(-1).rate;
 }
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
-export function annualCpp(earnings,year) {
+export function annualCpp(earnings,year,province) {
+  const qc=province==='QC';
+  if(qc&&year!==2026) throw new Error('Quebec payroll is supported only for 2026');
   const r=getTaxYearReference(year);
   const pensionable=Math.max(0,Math.min(Math.max(0,earnings),r.ympe)-3500);
-  const base=round(pensionable*(year===2027?.0475:.0495));
+  const baseRate=qc?.053:year===2027?.0475:.0495;
+  const base=round(pensionable*baseRate);
   const first=round(pensionable*.01);
-  const cpp=round(pensionable*(year===2027?.0575:.0595));
+  const cpp=round(pensionable*(qc?.063:year===2027?.0575:.0595));
   const cpp2=round(Math.max(0,Math.min(earnings,r.yampe)-r.ympe)*.04);
   return {cpp,cpp2,base,enhanced:round(first+cpp2),total:round(cpp+cpp2)};
 }
@@ -96,25 +99,37 @@ export function bcTaxReduction(basicTax,income) {
 // Employees outside Quebec: CPP base/EI credits, enhanced CPP deduction,
 // federal employment amount, ON/BC basic adjustments and Yukon employment credit.
 // Other provincial reductions, other credits and per-pay rounding are not included.
-// Legacy 2026 Quebec and self-employed scenarios remain directional.
+// Full-year single-source income, no age exemptions or interprovincial allocation.
+// Quebec employees (2026): QPP, QPIP and worker deduction. Quebec self-employment
+// is not supported until QPIP and health services fund treatment is verified.
+// CRA Schedule 8 lines 22200/31000 and Revenu Quebec 2026 payroll guidance.
 export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEmployed=false}) {
   const gross=Math.max(0,Number(income)||0);
   const deduction=Math.max(0,Number(rrsp)||0);
   const {federal:f,provincial:p}=getIncomeTaxRules(year,province);
-  const c=annualCpp(gross,year);
-  const ei=selfEmployed?0:estimateEiPremium(gross,year,province==='QC');
-  const standardEmployee=!selfEmployed&&province!=='QC';
-  const taxableIncome=Math.max(0,gross-deduction-(standardEmployee?c.enhanced:0));
-  const baseCredits=standardEmployee?c.base+ei:0;
-  const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+(standardEmployee?Math.min(gross,f.employmentAmount):0))*(province==='QC'?.835:1);
+  const qc=province==='QC';
+  if(qc&&selfEmployed) throw new Error('Quebec self-employment is not supported');
+  const c=annualCpp(gross,year,province);
+  const ei=selfEmployed?0:estimateEiPremium(gross,year,qc);
+  const qpip=qc?round(Math.min(gross,103000)*.0043):0;
+  const standardEmployee=!selfEmployed;
+  // Self-employed: deduct employer-equivalent base plus BOTH enhanced portions;
+  // employee-equivalent base is a non-refundable credit, not a second deduction.
+  const pensionDeduction=selfEmployed?round(c.base+2*c.enhanced):c.enhanced;
+  const taxableIncome=Math.max(0,gross-deduction-pensionDeduction);
+  const workerDeduction=qc?Math.min(1450,gross*.06):0;
+  const provincialTaxableIncome=Math.max(0,taxableIncome-workerDeduction);
+  const baseCredits=c.base+ei;
+  const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+qpip+(standardEmployee?Math.min(gross,f.employmentAmount):0))*(qc?.835:1);
   let bpa=province==='YT'?federalBasicPersonalAmount(taxableIncome,year):p.basicPersonal;
   if(province==='MB') bpa*=Math.max(0,Math.min(1,(400000-taxableIncome)/200000));
-  const basicProvTax=bracketTax(taxableIncome,p.brackets,bpa+baseCredits+(standardEmployee&&province==='YT'?Math.min(gross,f.employmentAmount):0));
+  // Quebec's basic personal amount already accounts for base pension/EI/QPIP credits.
+  const basicProvTax=bracketTax(provincialTaxableIncome,p.brackets,bpa+(qc?0:baseCredits)+(standardEmployee&&province==='YT'?Math.min(gross,f.employmentAmount):0));
   const ontario=province==='ON'?ontarioAdjustments(basicProvTax,taxableIncome,year):null;
   const bcReduction=province==='BC'?bcTaxReduction(basicProvTax,taxableIncome):0;
   const provTax=ontario?ontario.tax:basicProvTax-bcReduction;
   const cpp=selfEmployed?round(c.total*2):c.total;
-  const totalDeductions=federalTax+provTax+cpp+ei;
-  const marginalFederal=nominalMarginalRate(taxableIncome,f.brackets),marginalProv=nominalMarginalRate(taxableIncome,p.brackets);
-  return {taxableIncome,federalTax,provTax,ontarioHealthPremium:ontario?.healthPremium??0,ontarioSurtax:ontario?.surtax??0,provincialTaxReduction:ontario?.reduction??bcReduction,cpp,cppBaseAndFirst:c.cpp,cpp2:c.cpp2,ei,totalDeductions,takeHome:gross-totalDeductions,effectiveRate:gross>0?totalDeductions/gross:0,marginalFederal,marginalProv,marginalCombined:marginalFederal+marginalProv};
+  const totalDeductions=federalTax+provTax+cpp+ei+qpip;
+  const marginalFederal=nominalMarginalRate(taxableIncome,f.brackets),marginalProv=nominalMarginalRate(provincialTaxableIncome,p.brackets);
+  return {taxableIncome,provincialTaxableIncome,pensionDeduction,workerDeduction,pensionBaseCredit:c.base,qpip,pensionPlan:qc?'QPP':'CPP',federalTax,provTax,ontarioHealthPremium:ontario?.healthPremium??0,ontarioSurtax:ontario?.surtax??0,provincialTaxReduction:ontario?.reduction??bcReduction,cpp,cppBaseAndFirst:selfEmployed?round(c.cpp*2):c.cpp,cpp2:selfEmployed?round(c.cpp2*2):c.cpp2,ei,totalDeductions,takeHome:gross-totalDeductions,effectiveRate:gross>0?totalDeductions/gross:0,marginalFederal,marginalProv,marginalCombined:marginalFederal+marginalProv};
 }
