@@ -79,7 +79,7 @@ export default function IncomeTaxCalculator() {
   const provinceName = PROVINCES.find((p) => p.code === province)?.name || "Province";
 
   return (
-    <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+    <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <SEO
         title="Income Tax Calculator Canada 2026 & 2027 | Free Estimator"
         description="Estimate your Canadian income tax and take-home pay for 2026 or 2027. Compare federal and provincial tax, CPP, EI and RRSP deductions with a free calculator."
@@ -92,11 +92,11 @@ export default function IncomeTaxCalculator() {
         category="FinanceApplication"
       />
 
-      <div className="mb-8">
+      <div className="mb-5 sm:mb-8">
         <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income Tax Calculator Canada</h1>
         <ToolByline />
-        <p className="mt-3 text-lg text-gray-600 dark:text-gray-300">
-          Use this free income tax estimator for 2026 or the 2027 preview. Enter your annual income and province to estimate federal and provincial tax, CPP, EI and take-home pay. Quebec employee estimates for 2026 include QPP and QPIP. Quebec self-employment and 2027 Quebec are not available.
+        <p className="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300">
+          Estimate Canadian income tax, payroll contributions and take-home pay for 2026 or the 2027 preview.
         </p>
       </div>
 

@@ -3,31 +3,14 @@
 // https://www.taxtips.ca/dtc/eligible-dividends/eligible-dividend-tax-credit-rates.htm
 // https://www.taxtips.ca/dtc/non-eligible-dividend-tax-credit.htm
 import {DIVIDEND_RULES} from './dividendTaxEstimate.mjs';
-import {getIncomeTaxRules,bracketTax,federalBasicPersonalAmount,ontarioAdjustments,bcTaxReduction} from './annualIncomeTax.mjs';
+import {estimateBasicPersonalIncomeTax} from './progressiveCapitalGains.mjs';
 export const PROVINCIAL_DIVIDEND_CREDITS_2026=Object.freeze({
  AB:[.0812,.0218],BC:[.12,.0196],MB:[.08,.007835],NB:[.14,.0275],NL:[.063,.032],NS:[.0885,.015],NT:[.115,.06],NU:[.0551,.0261],ON:[.10,.029863],PE:[.105,.013],QC:[.117,.0342],SK:[.11,.02519],YT:[.1202,.0067]
 });
 const safe=n=>Number.isFinite(Number(n))?Math.min(10000000,Math.max(0,Number(n))):0;
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 function personalTax(income,province,federalCredit=0,provincialCredit=0){
- const {federal:f,provincial:p}=getIncomeTaxRules(2026,province);
- const federalBasic=bracketTax(income,f.brackets,federalBasicPersonalAmount(income,2026));
- const federalTax=Math.max(0,federalBasic-federalCredit)*(province==='QC'?.835:1);
- let bpa=province==='YT'?federalBasicPersonalAmount(income,2026):p.basicPersonal;
- if(province==='MB')bpa*=Math.max(0,Math.min(1,(400000-income)/200000));
- const base=bracketTax(income,p.brackets,bpa);
- let provincialTax;
- if(province==='ON'){
-  // Ontario DTC follows surtax, precedes Ontario tax reduction and health premium.
-  const {surtax,healthPremium}=ontarioAdjustments(base,income,2026);
-  const afterCredit=Math.max(0,base+surtax-provincialCredit);
-  const reduction=Math.max(0,Math.min(afterCredit,600-afterCredit));
-  provincialTax=afterCredit-reduction+healthPremium;
- }else{
-  const afterCredit=Math.max(0,base-provincialCredit);
-  provincialTax=province==='BC'?afterCredit-bcTaxReduction(afterCredit,income):afterCredit;
- }
- return {federalTax,provincialTax};
+ return estimateBasicPersonalIncomeTax(income,province,2026,{federalCredit,provincialCredit});
 }
 export function estimateDividendTax({province='ON',otherTaxableIncome=0,eligible=0,noneligible=0,foreign=0,capitalGains=0,returnOfCapital=0,adjustedCostBase=0,taxableForeignWithholding=0,tfsaForeignWithholding=0,rrspForeignWithholding=0}={}){
  const rates=PROVINCIAL_DIVIDEND_CREDITS_2026[province];

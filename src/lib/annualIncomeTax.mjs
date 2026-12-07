@@ -83,11 +83,12 @@ export function ontarioHealthPremium(income) {
   if(a<=200000) return Math.min(750,600+.25*(a-72000));
   return Math.min(900,750+.25*(a-200000));
 }
-export function ontarioAdjustments(basicTax,income,year) {
+export function ontarioAdjustments(basicTax,income,year,dividendCredit=0) {
   getTaxYearReference(year);
   const [first,second,reductionAmount]=year===2027?[5940,7603,306]:[5818,7446,300];
   const surtax=.2*Math.max(0,basicTax-first)+.36*Math.max(0,basicTax-second);
-  const before=basicTax+surtax;
+  // Ontario dividend credit is applied AFTER surtax and BEFORE the tax reduction.
+  const before=Math.max(0,basicTax+surtax-Math.max(0,dividendCredit));
   const reduction=Math.max(0,Math.min(before,2*reductionAmount-before));
   const healthPremium=ontarioHealthPremium(income);
   return {surtax,reduction,healthPremium,tax:before-reduction+healthPremium};
