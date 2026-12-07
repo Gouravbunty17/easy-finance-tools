@@ -47,6 +47,7 @@ import {
   getPaymentFrequencyDetails,
 } from '../../config/financial';
 import { mortgageOfficialSources } from '../../config/officialSources';
+import { frenchMortgageInsurance as purchaseInsurance } from '../../lib/frenchCalculatorChecks.mjs';
 import { asNumber, parseNumericInput } from '../../lib/numericInputs';
 
 ChartJS.register(CategoryScale, Filler, Legend, LineElement, LinearScale, PointElement, Tooltip);
@@ -214,10 +215,11 @@ export default function MortgageCalculator() {
   const [rate, setRate] = useState(String(DEFAULT_ASSUMPTIONS.mortgage.rate));
   const [alternativeRate, setAlternativeRate] = useState("6.1");
   const [amortization, setAmortization] = useState(DEFAULT_ASSUMPTIONS.mortgage.amortization);
+  const [qualifiesFor30Years, setQualifiesFor30Years] = useState(false);
   const [frequency, setFrequency] = useState(DEFAULT_ASSUMPTIONS.mortgage.frequency);
   const [province, setProvince] = useState(DEFAULT_ASSUMPTIONS.mortgage.province);
   const [extraMonthlyPayment, setExtraMonthlyPayment] = useState(String(DEFAULT_ASSUMPTIONS.mortgage.extraMonthlyPayment));
-  useCalculatorEngagement('mortgage_calculator', [homePrice, downPayment, rate, amortization, frequency, province, extraMonthlyPayment, alternativeRate]);
+  useCalculatorEngagement('mortgage_calculator', [homePrice, downPayment, rate, amortization, frequency, province, extraMonthlyPayment, alternativeRate, qualifiesFor30Years]);
 
   const result = useMemo(() => {
     const safeHomePrice = Math.max(0, asNumber(homePrice));
@@ -228,7 +230,11 @@ export default function MortgageCalculator() {
     const principal = Math.max(0, safeHomePrice - safeDownPayment);
     const downPaymentPct = safeHomePrice > 0 ? safeDownPayment / safeHomePrice : 0;
     const minimumDownPayment = getMortgageMinimumDownPayment(safeHomePrice);
-    const cmhcPremium = downPaymentPct < 0.2 && safeHomePrice < 1500000 ? getCmhcPremium(principal, safeHomePrice || 1) : 0;
+    const insurance = purchaseInsurance({ price: safeHomePrice, deposit: safeDownPayment, years: safeAmortization, qualifiesFor30Years, basePremium: getCmhcPremium(principal, safeHomePrice || 1) });
+    const cmhcPremium = insurance.premium;
+    const invalidInputs = [homePrice, downPayment, rate, extraMonthlyPayment].some(v => String(v).trim() === '' || !Number.isFinite(Number(v)) || Number(v) < 0) || safeRate > 30 || safeHomePrice > 50000000;
+    const invalid = insurance.invalid || invalidInputs;
+    const invalidReason = invalidInputs || safeHomePrice <= 0 || safeDownPayment > safeHomePrice ? 'Enter a valid positive home price, down payment no greater than the price, nonnegative prepayment and a rate between 0% and 30%.' : insurance.underMinimum ? `Down payment must be at least ${formatCurrency(minimumDownPayment)} for this purchase.` : insurance.unsupportedAmortization ? 'An insured 30-year mortgage requires a qualifying first-time buyer or newly built home. Confirm eligibility or select 25 years or less.' : '';
     const insuredMortgage = principal + cmhcPremium;
     const months = safeAmortization * 12;
     const baseMonthlyPayment = getMortgagePayment(insuredMortgage, safeRate, months);
@@ -257,6 +263,7 @@ export default function MortgageCalculator() {
     }
 
     return {
+      invalid, invalidReason, insured: insurance.insured,
       downPaymentPct,
       minimumDownPayment,
       cmhcPremium,
@@ -278,7 +285,7 @@ export default function MortgageCalculator() {
       payoffYears: activeSchedule.payoffMonth / 12,
       finalMonthlyBuffer: Math.max(0, stressPayment - baseMonthlyPayment),
     };
-  }, [amortization, downPayment, extraMonthlyPayment, frequency, homePrice, province, rate]);
+  }, [amortization, downPayment, extraMonthlyPayment, frequency, homePrice, province, rate, qualifiesFor30Years]);
 
   // Same insured balance and amortization; rate alone changes in this side-by-side comparison.
   const alternativeMonthly = getMortgagePayment(result.insuredMortgage, Math.max(0, asNumber(alternativeRate)), Math.max(5, asNumber(amortization, 25)) * 12);
@@ -333,7 +340,7 @@ export default function MortgageCalculator() {
 
       </header>
       <a href="#mortgage-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
-        <span><span className="block text-xs font-semibold">{result.frequencyDetails.label} estimate</span><strong className="eft-metric mt-1 block text-xl">{formatCurrency(result.frequencyDetails.scheduledPayment,0)}</strong></span>
+        <span><span className="block text-xs font-semibold">{result.frequencyDetails.label} estimate</span><strong className="eft-metric mt-1 block text-xl">{result.invalid ? 'Check inputs' : formatCurrency(result.frequencyDetails.scheduledPayment,0)}</strong></span>
         <span className="shrink-0 font-bold text-secondary">See results ↓</span>
       </a>
       <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.84fr)]" aria-label="Mortgage calculator inputs and results">
@@ -361,6 +368,7 @@ export default function MortgageCalculator() {
               onChange={(event) => setAmortization(Number(event.target.value))}
               options={[5, 10, 15, 20, 25, 30].map((item) => ({ value: item, label: `${item} years` }))}
             />
+            {result.insured && amortization === 30 ? <label className="flex items-start gap-3 text-sm"><input id="mortgage-30-year-eligibility" type="checkbox" checked={qualifiesFor30Years} onChange={e=>setQualifiesFor30Years(e.target.checked)} className="mt-1"/>I confirm a qualifying first-time buyer or newly built home for insured 30-year amortization. A 0.20 percentage-point insurance surcharge applies; lender eligibility must be verified.</label> : null}
             <SelectField
               label="Province"
               value={province}
@@ -400,7 +408,7 @@ export default function MortgageCalculator() {
         <div id="mortgage-quick-results" className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-label="Estimated mortgage results" aria-live="polite">
           <p className="eft-eyebrow">LIVE PAYMENT ESTIMATE · CAD</p>
           <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Payment, borrowing cost, and rate pressure</h2>
-          <div className="mt-4 grid gap-3">
+          {result.invalid ? <p role="alert" className="mt-4 rounded-xl border border-amber-300 p-4 text-sm font-semibold">{result.invalidReason}</p> : <><div className="mt-4 grid gap-3">
             <MetricCard
               label={result.frequencyDetails.label}
               value={formatCurrency(result.frequencyDetails.scheduledPayment, 0)}
@@ -425,11 +433,11 @@ export default function MortgageCalculator() {
               tone="success"
             />
           </div>
-          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">Planning estimate only. Closing costs, qualifying-rate treatment and mortgage insurance depend on lender, province, product and borrower eligibility.</p>
-          <a href="#mortgage-rate-comparison" className="focus-ring mt-4 inline-flex min-h-11 items-center text-sm font-bold text-secondary hover:underline">Compare mortgage rates ↓</a>
+          <p className="mt-4 text-xs leading-6 text-slate-600 dark:text-slate-300">Planning estimate only. Closing costs exclude sales tax on mortgage insurance premiums. Qualifying-rate treatment and insurance depend on lender, province, product and borrower eligibility.</p>
+          <a href="#mortgage-rate-comparison" className="focus-ring mt-4 inline-flex min-h-11 items-center text-sm font-bold text-secondary hover:underline">Compare mortgage rates ↓</a></>}
         </div>
       </section>
-      <section id="mortgage-in-depth" className="mt-10 scroll-mt-24" aria-label="Mortgage methodology and detailed analysis">
+      {!result.invalid && <section id="mortgage-in-depth" className="mt-10 scroll-mt-24" aria-label="Mortgage methodology and detailed analysis">
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR PAYMENT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Down payments, mortgage insurance and rate comparisons</h2>
@@ -707,7 +715,7 @@ export default function MortgageCalculator() {
               </table>
             </div>
           </div>
-      </section>
+      </section>}
 
       <CalculatorCaseStudy
         title="Ontario buyer testing a $650,000 purchase before talking to a lender"
@@ -729,14 +737,14 @@ export default function MortgageCalculator() {
         summary="This page uses Canadian semi-annual mortgage-rate math, a simplified insured-mortgage premium estimate, province-level land transfer tax rules, and a payment-path simulation to show how the mortgage behaves over time."
         assumptions={[
           'Fixed-rate mortgage math is converted to an effective monthly rate using a semi-annual compounding convention.',
-          'Mortgage insurance is estimated using a simplified premium schedule and is only applied when the down payment is below 20% and the purchase is within insurable limits.',
-          'Closing costs include provincial land transfer tax, a default legal/title estimate, and a basic home-inspection estimate. Municipal transfer taxes and rebates are not modeled here.',
+          'Mortgage insurance is estimated using a simplified premium schedule and is only applied when the down payment is below 20% and the purchase is within insurable limits. Eligible insured amortizations over 25 years add 0.20 percentage points to the premium rate.',
+          'Closing costs include provincial land transfer tax, a default legal/title estimate, and a basic home-inspection estimate. Municipal transfer taxes, insurance-premium sales taxes and rebates are not modeled here.',
           'The stress-test comparison uses the greater of the contract rate plus 2% or the 5.25% minimum qualifying rate.',
         ]}
         sources={[
           { label: 'CMHC: Mortgage loan insurance for consumers', href: 'https://www.cmhc-schl.gc.ca/consumers/home-buying/mortgage-loan-insurance-for-consumers/what-is-cmhc-mortgage-loan-insurance' },
           { label: 'OSFI Guideline B-20: Residential mortgage underwriting practices and procedures', href: 'https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/residential-mortgage-underwriting-practices-procedures-guideline-b-20' },
-          { label: 'Government of Canada: Making mortgages more affordable', href: 'https://www.canada.ca/en/department-finance/news/2024/09/making-mortgages-more-affordable.html' },
+          { label: 'Government of Canada: Making mortgages more affordable', href: 'https://www.canada.ca/en/department-finance/news/2024/09/delivering-the-boldest-mortgage-reforms-in-decades.html' },
         ]}
         note="Educational planning estimate only. Always confirm lender-specific rates, underwriting, and closing-cost details before making an offer."
       />
@@ -777,7 +785,7 @@ export default function MortgageCalculator() {
         toolName="mortgage_payment_decision_tool"
         title="Use the payment estimate to choose the right next move"
         intro="The best next step usually depends on whether the bottleneck is the payment itself, the down payment, or the stress-test approval margin."
-        meaning={result.interpretation}
+        meaning={result.invalid ? result.invalidReason : result.interpretation}
         steps={[
           'If the closing-cost number is the blocker, revisit FHSA, TFSA, or cash-management planning before stretching for the home price.',
           'If the stress-test payment is the blocker, run the affordability tool before you keep rate-shopping.',
