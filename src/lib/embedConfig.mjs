@@ -17,5 +17,5 @@ export function embedMarkup(options){
  const {tool,lang,attribution}=getEmbedOptions(embedPath(options).split("?")[1]);
  const title=EMBED_TOOLS[tool][lang];
  const src=EMBED_ORIGIN+embedPath({tool,lang,attribution});
- return '<iframe src="'+src.replaceAll("&","&amp;")+'" title="'+title+'" width="100%" height="860" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" style="border:0;max-width:100%;"></iframe>';
+ return '<iframe src="'+src.replaceAll("&","&amp;")+'" title="'+title+'" width="100%" height="860" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" style="border:0;max-width:100%;"></iframe>';
 }
