@@ -3,6 +3,10 @@ import CanadianEducationArticle from "./CanadianEducationArticle";
 import { dividendTaxOfficialSources, tfsaOfficialSources } from "../../config/officialSources";
 
 const cdrSources = [
+  { label: "CIBC CDR FAQ", body: "Issuer guidance on dividend withholding, ratios and hedge tracking differences.", href: "https://cdr.cibc.com/en/faq" },
+  { label: "CIBC CDR brochure (page 3)", body: "Disclosed hedge spreads and Canadian registered-account eligibility.", href: "https://cdr.cibc.com/v1/file/?file-name=Canadian+Depositary+Receipts+Brochure.pdf&uuid=50ba4188-d192-406e-acc3-440bde66294d" },
+  { label: "BMO CDR education", body: "Issuer-specific CDR mechanics, hedging costs and bid-ask spreads.", href: "https://www.bmo.com/en-ca/main/personal/investments/learning-centre/cdr/" },
+
   {
     label: "CIBC CDR directory",
     body: "Issuer directory for current Canadian Depositary Receipt listings, ratios, exchanges, and product details.",
@@ -24,18 +28,18 @@ const cdrSources = [
 
 const article = {
   slug: "cdrs-in-a-tfsa-canada",
-  title: "CDRs in a TFSA: Canadian Account-Fit Guide",
-  seoTitle: "CDRs in a TFSA Canada: Account Fit, Risks, and Tax Caveats",
+  title: "Can You Hold CDRs in a TFSA? Fees, Taxes and Risks",
+  seoTitle: "CDRs in a TFSA Canada: Eligibility, Fees & Withholding Tax",
   metaDescription:
-    "A Canadian guide to holding Canadian Depositary Receipts in a TFSA, including CAD trading, CDR ratios, withholding-tax caveats, concentration risk, and account-fit tradeoffs.",
+    "Learn whether Canadian Depositary Receipts qualify for a TFSA, how currency hedging and U.S. dividend withholding work, and how CDRs compare with direct shares.",
   canonical: "https://easyfinancetools.com/blog/cdrs-in-a-tfsa-canada",
   category: "TFSA",
   icon: "CDR",
   gradient: "from-emerald-700 to-sky-700",
-  displayDate: "Last updated July 6, 2026",
-  lastUpdated: "July 6, 2026",
+  displayDate: "Last updated December 7, 2026",
+  lastUpdated: "December 7, 2026",
   datePublished: "2026-07-06",
-  dateModified: "2026-07-06",
+  dateModified: "2026-12-07",
   readTime: "10 min read",
   decisionToolTopic: "tfsa",
   officialSources: cdrSources,
@@ -52,7 +56,30 @@ const article = {
     "Canadian Depositary Receipts can make foreign stock exposure feel easier for Canadians because they trade in Canadian dollars on Canadian exchanges. That convenience is useful inside a TFSA, but it can also hide the real decision.",
     "The TFSA question is not just whether the CDR is eligible or easy to buy. The better question is whether this kind of single-company, ratio-based, currency-hedged exposure deserves tax-free room compared with a diversified ETF, direct foreign share, GIC, cash, or a different account.",
   ],
+  quickTools: [
+    {label:"TFSA contribution room calculator",href:"/blog/tfsa-contribution-room-calculator",description:"Check available personal contribution room before adding new money."},
+    {label:"Dividend tax calculator",href:"/tools/dividend-tax-calculator",description:"Compare annual distribution cash with user-entered foreign withholding."},
+  ],
   sections: [
+    {
+      heading:"Can you buy CDRs in a TFSA or RRSP?",
+      paragraphs:[
+        "CIBC identifies its CDRs as eligible for TFSAs and RRSPs in its product brochure. Confirm the particular series, brokerage eligibility and any investor restrictions in the current documents. Ordinary investment income and gains on qualified holdings in a TFSA are generally exempt from Canadian income tax. Special rules apply to non-qualified investments and business income.",
+        "CIBC's FAQ says U.S.-source dividends passed through its CDRs to a qualifying RRSP should generally be exempt from U.S. withholding, unlike those paid to a TFSA. This is issuer-specific guidance, not an exemption for all Canadian wrappers or all foreign countries. Confirm the series and broker's handling; RRSP withdrawals remain generally taxable in Canada.",
+      ],
+      table:{headers:["Account","Canadian tax treatment","U.S. dividend withholding illustration"],rows:[
+        ["TFSA","Ordinary qualified income and withdrawals generally tax-free","Normally 15% with applicable treaty documentation; generally unrecoverable"],
+        ["RRSP","Canadian tax deferred until withdrawal","Generally exempt for qualifying U.S. dividends under CIBC guidance; confirm"],
+        ["Taxable","Foreign dividends generally ordinary income; capital gains rules apply","Normally 15% with treaty documentation; foreign tax credit may be available"]
+      ]},
+    },
+    {
+      heading:"What does foreign dividend withholding actually cost?",
+      paragraphs:[
+        "Suppose a hypothetical C$10,000 holding produces C$200 in gross U.S.-source dividends. If 15% withholding applies, C$30 is withheld and C$170 reaches the TFSA. A qualifying RRSP with zero withholding would retain C$200 inside the account before eventual withdrawal tax. Neither figure accounts for price changes, hedging or other costs.",
+        "For a taxable account, the dividend tax calculator can model Canadian tax on gross foreign income plus any foreign tax that remains unrecovered. Do not enter the same withholding twice. Check actual tax slips rather than assuming dividends become eligible Canadian dividends because the receipt trades in CAD."
+      ],
+    },
     {
       heading: "The tradeoff: convenience vs clarity",
       paragraphs: [
@@ -131,6 +158,8 @@ const article = {
     { title: "Assuming no tax drag", body: "Foreign-income details can be more nuanced than the account label suggests." },
   ],
   related: [
+    {type:"Tool",label:"Dividend Tax Calculator",href:"/tools/dividend-tax-calculator",body:"Estimate tax on foreign dividends and other distributions."},
+    {type:"Tool",label:"TFSA vs RRSP Calculator",href:"/tools/tfsa-vs-rrsp-calculator",body:"Compare equal net contributions and future withdrawal tax assumptions."},
     { type: "Tool", label: "Investment Fit Framework", href: "/tools/investment-fit-framework", body: "Check account location, concentration, currency exposure, and timeline fit." },
     { type: "Tool", label: "TFSA Calculator", href: "/tools/tfsa-calculator", body: "Estimate TFSA room and understand what scarce room is being used for." },
     { type: "Guide", label: "What are CDRs in Canada?", href: "/blog/what-are-cdrs-canada", body: "Learn the underlying CDR mechanics before focusing on TFSA account fit." },
@@ -158,7 +187,9 @@ const article = {
     note: "This page avoids product yield, valuation, or return forecasts.",
   },
   faqs: [
-    { q: "Can I hold CDRs in a TFSA?", a: "Many Canadian-listed securities can be eligible, but you should verify the specific security, account rules, and brokerage treatment before acting." },
+    {q:"Are CDRs safe in a TFSA?",a:"A TFSA does not protect against losses on an underlying stock, issuer or hedge risks. CDRs are investments, not insured deposits. Investment losses do not restore contribution room."},
+    {q:"Do CDRs avoid U.S. withholding tax in a TFSA?",a:"No. Where the standard 15% U.S. treaty withholding applies, it is generally not recoverable in a TFSA. CIBC describes different treatment for qualifying RRSPs; confirm your specific series and broker."},
+    { q: "Can I hold CDRs in a TFSA?", a: "CIBC states that its CDRs qualify for TFSAs. Verify the particular series, account rules, investor restrictions and brokerage treatment before acting." },
     { q: "Are CDR gains tax-free in a TFSA?", a: "Qualifying TFSA withdrawals are generally tax-free in Canada, but investment losses, foreign-income caveats, and issuer mechanics still matter." },
     { q: "Are CDRs better than U.S. stocks in a TFSA?", a: "Not automatically. CDRs can simplify CAD trading, while direct U.S. shares may be cleaner for investors who want USD exposure." },
     { q: "Does this article recommend buying CDRs?", a: "No. It explains how to evaluate CDRs as a TFSA account-fit decision." },
