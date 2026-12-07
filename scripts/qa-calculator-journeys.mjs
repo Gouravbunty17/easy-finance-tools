@@ -185,6 +185,34 @@ async function verifyWidgetFrames(browser){
   console.log("PASS: isolated cross-origin mortgage and French CELI widgets, responsive width, live results, optional attribution and no third-party requests.");
  }finally{await page.close();await new Promise(resolve=>partner.close(resolve));}
 }
+async function verifyMortgageEligibility(browser){
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width:1280,height:850});
+  await page.setRequestInterception(true);
+  page.on("request",r=>{if(r.url().startsWith(BASE)||r.url().startsWith("data:")||r.url().startsWith("blob:"))r.continue();else r.abort();});
+  await page.evaluateOnNewDocument(()=>{window.__EFT_PRERENDERING__=true;localStorage.setItem("theme","light");});
+  await page.goto(BASE+"/tools/mortgage-calculator",{waitUntil:"domcontentloaded"});
+  await page.waitForSelector("#mortgage-quick-results");
+  await new Promise(resolve=>setTimeout(resolve,500));
+  await fill(page,"#mortgage-home-price","500000");
+  await fill(page,"#mortgage-down-payment","50000");
+  await page.select("#mortgage-amortization","30");
+  await page.waitForSelector("#mortgage-quick-results [role=alert]");
+  if(await page.$("#mortgage-in-depth"))throw Error("Invalid mortgage still shows detailed results");
+  await page.$eval("#mortgage-30-year-eligibility",el=>el.scrollIntoView({block:"center"}));
+  await page.click("#mortgage-30-year-eligibility");
+  await page.waitForSelector("#mortgage-in-depth");
+  const text=await page.$eval("#mortgage-quick-results",el=>el.textContent);
+  if(!text.includes("464,850"))throw Error("Insured 30-year balance must include 0.20-point surcharge: "+text);
+  await fill(page,"#mortgage-down-payment","24999");
+  await page.waitForSelector("#mortgage-quick-results [role=alert]");
+  if(await page.$("#mortgage-in-depth"))throw Error("Insufficient down payment still shows detailed results");
+  await fill(page,"#mortgage-down-payment","100000");
+  await page.waitForSelector("#mortgage-in-depth");
+  console.log("PASS: mortgage insured 30-year eligibility, surcharge and invalid deposit checks.");
+ }finally{await page.close();}
+}
 async function main(){
   await fs.mkdir(OUT,{recursive:true});
   const server=createServer(sendFile);
@@ -198,6 +226,7 @@ async function main(){
     }
     await verifyTaxYearSwitch(browser,"/tools/income-tax-calculator","#income-tax-quick-results");
     await verifyTaxYearSwitch(browser,"/tools/net-pay-calculator","#calculator-results");
+    await verifyMortgageEligibility(browser);
     await verifyWidgetFrames(browser);
     console.log("PASS: calculator journeys and tax-year switch checks; screenshots saved for CI artifact.");
   } finally {
