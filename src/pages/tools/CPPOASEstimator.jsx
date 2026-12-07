@@ -23,7 +23,7 @@ import {
 } from "chart.js";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { retirementOfficialSources } from "../../config/officialSources";
-import { MAX_CPP_65, YMPE_2026, YAMPE_2026, OAS_MONTHLY_65, OAS_CLAWBACK_MIN, estimateCPP, estimateOAS, oasClawback } from "../../lib/retirementEstimates.mjs";
+import { MAX_CPP_65, YMPE_2026, YAMPE_2026, OAS_MONTHLY_65, OAS_CLAWBACK_MIN, estimateCPP, projectRetirementHistory, oasClawback } from "../../lib/retirementEstimates.mjs";
 
 ChartJS.register(BarElement, LineElement, CategoryScale, LinearScale, PointElement, Tooltip, Legend, Filler);
 
@@ -44,9 +44,10 @@ export default function CPPOASEstimator() {
   const [oasAge, setOasAge] = useState(65);
   const [yearsContrib, setYearsContrib] = useState(20);
   const [avgIncome, setAvgIncome] = useState(75000);
-  const [yearsCanada, setYearsCanada] = useState(35);
+  const [yearsCanada, setYearsCanada] = useState(20);
   const [retirementIncome, setRetirementIncome] = useState(50000);
   const [result, setResult] = useState(null);
+  const [error, setError] = useState('');
   const currentAgeValue = asNumber(currentAge);
   const yearsContribValue = asNumber(yearsContrib);
   const avgIncomeValue = asNumber(avgIncome);
@@ -54,12 +55,13 @@ export default function CPPOASEstimator() {
   const retirementIncomeValue = asNumber(retirementIncome);
 
   const calculate = () => {
-    const futureYears = Math.max(0, retirementAge - currentAgeValue);
-    const totalYears = Math.min(yearsContribValue + futureYears, 39);
-    const totalYearsCA = Math.min(yearsCanadaValue + futureYears, 40);
-
-    const cpp = estimateCPP(totalYears, avgIncomeValue, retirementAge);
-    const oas = estimateOAS(totalYearsCA, oasAge);
+    const history=projectRetirementHistory({currentAge,cppStartAge:retirementAge,oasStartAge:oasAge,contributionYears:yearsContrib,residenceYears:yearsCanada,averageIncome:avgIncome});
+    if(!history.valid||retirementIncome===''||!Number.isFinite(Number(retirementIncome))||Number(retirementIncome)<0){
+      setError('Enter a valid pre-claim history: current age 18–65, whole years of contributions and residence no greater than years since age 18, future start ages and nonnegative income.');
+      setResult(null);return;
+    }
+    setError('');
+    const {totalYears,totalYearsCA,cpp,oas}=history;
     const { clawback, netOAS } = oasClawback(retirementIncomeValue, oas.adjusted);
     // GIS is excluded; max benefit is not the personal entitlement.
     const totalMonthly = cpp.adjusted + netOAS;
@@ -98,6 +100,7 @@ export default function CPPOASEstimator() {
       lifetimeData,
       totalYears,
       totalYearsCA,
+      cppStartAge:retirementAge, oasStartAge:oasAge,
     });
   };
 
@@ -149,7 +152,7 @@ export default function CPPOASEstimator() {
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="mb-1 block text-sm font-semibold">Current Age</label>
-              <input type="number" value={currentAge} min={18} max={70} onChange={(e) => setCurrentAge(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
+              <input type="number" value={currentAge} min={18} max={65} onChange={(e) => setCurrentAge(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">CPP Start Age</label>
@@ -159,7 +162,7 @@ export default function CPPOASEstimator() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">CPP Contribution Years So Far</label>
-              <input type="number" value={yearsContrib} min={0} max={39} onChange={(e) => setYearsContrib(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
+              <input type="number" value={yearsContrib} min={0} max={Math.min(39,Math.max(0,currentAgeValue-18))} onChange={(e) => setYearsContrib(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">Average Employment Income ($)</label>
@@ -167,7 +170,7 @@ export default function CPPOASEstimator() {
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">Years in Canada After 18</label>
-              <input type="number" value={yearsCanada} min={0} max={47} onChange={(e) => setYearsCanada(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
+              <input type="number" value={yearsCanada} min={0} max={Math.max(0,currentAgeValue-18)} onChange={(e) => setYearsCanada(parseNumericInput(e.target.value, { integer: true }))} className="focus-ring w-full rounded-lg border-2 border-gray-200 p-3 dark:border-gray-600 dark:bg-gray-800" />
             </div>
             <div>
               <label className="mb-1 block text-sm font-semibold">OAS Start Age</label>
@@ -182,27 +185,29 @@ export default function CPPOASEstimator() {
           </div>
 
           <div className="rounded-xl border border-gray-200 bg-slate-50 p-4 text-sm text-slate-700 dark:border-gray-700 dark:bg-slate-900/60 dark:text-slate-300">
-            Use My Service Canada for official records. The 2026 CPP earnings ceilings are {fmtCurrency(YMPE_2026)} and {fmtCurrency(YAMPE_2026)}. Published 2027 CPP earnings ceilings are $76,700 and $87,400. Existing CPP benefits rise 2.7% in 2027; OAS rates rise 0.4% for January–March 2027. The calculator intentionally retains its 2026 current-dollar reference amounts until new benefit maxima are verified. GIS is excluded. These are current-dollar illustrations, not forecasts.
+            Pre-claim illustration for ages 18–65: assumes continued employment until CPP starts, continuous Canadian residence until OAS starts and eligibility under ordinary domestic rules. No international agreements are modeled. Use My Service Canada for official records. The 2026 CPP earnings ceilings are {fmtCurrency(YMPE_2026)} and {fmtCurrency(YAMPE_2026)}. Published 2027 CPP earnings ceilings are $76,700 and $87,400. Existing CPP benefits rise 2.7% in 2027; OAS rates rise 0.4% for January–March 2027. The calculator intentionally retains its 2026 current-dollar reference amounts until new benefit maxima are verified. GIS is excluded. These are current-dollar illustrations, not forecasts.
           </div>
 
           <button onClick={calculate} className="w-full rounded-xl bg-primary py-4 text-lg font-bold text-white transition-colors hover:bg-secondary">
             Estimate My CPP and OAS
           </button>
+          {error&&<p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{error}</p>}
         </div>
 
         <div className="space-y-4">
           {result && (
             <>
               <div className="rounded-2xl bg-gradient-to-r from-blue-700 to-blue-900 p-8 text-center text-white">
-                <p className="text-sm font-semibold uppercase tracking-wide text-blue-200">Estimated Monthly CPP + OAS (GIS excluded)</p>
+                <p className="text-sm font-semibold uppercase tracking-wide text-blue-200">Estimated monthly CPP + OAS after both start (GIS excluded)</p>
                 <p className="mt-2 text-5xl font-bold">${result.totalMonthly.toLocaleString()}/mo</p>
                 <p className="mt-2 text-sm text-blue-200">${result.totalAnnual.toLocaleString()}/year</p>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 {[
-                  { label: `CPP at ${retirementAge}`, value: `$${result.cpp.adjusted.toLocaleString()}/mo` },
-                  { label: "Net OAS", value: `$${result.netOAS.toLocaleString()}/mo` },
+                  { label: `CPP at ${result.cppStartAge}`, value: `$${result.cpp.adjusted.toLocaleString()}/mo` },
+                  { label: `OAS after recovery tax at start age ${result.oasStartAge}`, value: `${result.netOAS.toLocaleString()}/mo` },
+                  { label: "OAS age 75+ gross illustration", value: `${result.oas.at75.toLocaleString()}/mo` },
                   { label: "GIS", value: "Not included" },
                   { label: "OAS clawback", value: result.clawback > 0 ? `-$${result.clawback.toLocaleString()}/mo` : "None" },
                 ].map((item) => (
@@ -213,6 +218,7 @@ export default function CPPOASEstimator() {
                 ))}
               </div>
 
+              <p className="text-sm">Projected residence at OAS start: {result.totalYearsCA} years. {result.oas.eligible ? `The higher of the residence-only amount (${fmtCurrency(result.oas.residencyAmount)}) or the eligible deferral amount (${fmtCurrency(result.oas.deferralAmount)}) is used; they are not combined.` : "Ordinary domestic residency eligibility is not met at the selected start age."} The age-75 illustration is before recovery tax and starts the month after the 75th birthday. Combined income is shown only after both pensions start. <a className="underline" href="https://estimateursv-oasestimator.digital.service.canada.ca/">Use the official OAS/GIS estimator</a>.</p>
               <InlineSourceTrust
                 label="Government benefit references"
                 note="CPP and OAS estimates should be compared with Government of Canada pages and your My Service Canada records."
@@ -232,12 +238,12 @@ export default function CPPOASEstimator() {
               </div>
 
               <div className="surface-card p-6">
-                <h2 className="mb-3 text-lg font-bold text-primary dark:text-accent">CPP Monthly Amount by Collection Age</h2>
+                <h2 className="mb-3 text-lg font-bold text-primary dark:text-accent">CPP timing comparison (same estimated age-65 base)</h2>
                 <Bar data={{ labels: result.scenarios.map((s) => `Age ${s.age}`), datasets: [{ label: "Monthly CPP", data: result.scenarios.map((s) => s.cpp), backgroundColor: result.scenarios.map((s) => (s.age === retirementAge ? "rgba(37,99,235,0.9)" : "rgba(37,99,235,0.35)")), borderRadius: 6 }] }} options={{ responsive: true, plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `$${ctx.raw.toLocaleString()}/month` } } }, scales: { y: { ticks: { callback: (v) => `$${v}` } } } }} />
               </div>
 
               <div className="surface-card p-6">
-                <h2 className="mb-3 text-lg font-bold text-primary dark:text-accent">Lifetime CPP Income Comparison</h2>
+                <h2 className="mb-3 text-lg font-bold text-primary dark:text-accent">Lifetime CPP timing illustration (same base, before tax)</h2>
                 <Line data={{ labels: result.lifetimeData.map((d) => `Age ${d.age}`), datasets: [{ label: "Start at 60", data: result.lifetimeData.map((d) => d.early), borderColor: "#f97316", backgroundColor: "transparent", tension: 0.4 }, { label: "Start at 65", data: result.lifetimeData.map((d) => d.standard), borderColor: "#2563eb", backgroundColor: "transparent", tension: 0.4 }, { label: "Start at 70", data: result.lifetimeData.map((d) => d.late), borderColor: "#16a34a", backgroundColor: "transparent", tension: 0.4 }] }} options={{ responsive: true, plugins: { legend: { position: "top" } }, scales: { y: { ticks: { callback: (v) => `$${(v / 1000).toFixed(0)}k` } } } }} />
               </div>
 
@@ -343,13 +349,14 @@ export default function CPPOASEstimator() {
         summary="This page uses simplified assumptions about contribution years, earnings relative to pensionable maximums, collection-age adjustments, OAS residency years, and clawback thresholds."
         assumptions={[
           "CPP is estimated using simplified earnings and contribution-year fractions rather than your official statement of contributions.",
-          "OAS is estimated based on years in Canada after age 18 and optional deferral.",
+          "OAS uses projected qualifying residence at its own start age. The higher of residence-only or deferral from first eligibility is used; the two increases cannot be combined. Whole-year illustration for continuous Canadian residence and ordinary domestic eligibility.",
           "OAS recovery uses the $95,323 threshold for 2026 income (July 2027–June 2028 recovery period); GIS is excluded.",
           "All numbers here should be checked against Service Canada before making a retirement decision.",
         ]}
         sources={[
           { label: "Government of Canada: CPP overview", href: "https://www.canada.ca/en/services/benefits/publicpensions/cpp.html" },
           { label: "Government of Canada: OAS overview", href: "https://www.canada.ca/en/services/benefits/publicpensions/old-age-security.html" },
+          { label: "Old Age Security Act, section 7.1", href: "https://laws-lois.justice.gc.ca/eng/acts/O-9/section-7.1.html" },
         ]}
         note="Educational estimate only. Use My Service Canada for your actual contribution history and official benefit projections."
       />
