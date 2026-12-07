@@ -2,6 +2,10 @@ import React from "react";
 import CanadianEducationArticle from "./CanadianEducationArticle";
 
 const cdrSources = [
+  { label: "CIBC CDR FAQ", body: "Issuer guidance on dividend withholding, ratios and hedge tracking differences.", href: "https://cdr.cibc.com/en/faq" },
+  { label: "CIBC CDR brochure (page 3)", body: "Disclosed hedge spreads and Canadian registered-account eligibility.", href: "https://cdr.cibc.com/v1/file/?file-name=Canadian+Depositary+Receipts+Brochure.pdf&uuid=50ba4188-d192-406e-acc3-440bde66294d" },
+  { label: "BMO CDR education", body: "Issuer-specific CDR mechanics, hedging costs and bid-ask spreads.", href: "https://www.bmo.com/en-ca/main/personal/investments/learning-centre/cdr/" },
+
   {
     label: "CIBC",
     body: "CIBC's CDR directory and product site for current Canadian Depositary Receipt listings, ratios, exchanges, and issuer information.",
@@ -32,17 +36,17 @@ const cdrSources = [
 const article = {
   slug: "what-are-cdrs-canada",
   title: "What Are CDRs in Canada? Canadian Depositary Receipts Explained",
-  seoTitle: "What Are CDRs in Canada? Canadian Depositary Receipts Explained",
+  seoTitle: "Canadian Depositary Receipts (CDRs): Fees, Risks & Stock Comparison",
   metaDescription:
-    "Learn how Canadian Depositary Receipts work, including CAD trading, currency hedging, CDR ratios, fees, liquidity, risks, and when CDRs may or may not fit your portfolio.",
+    "Learn what CDR stocks are in Canada, how CDR ratios and fees work, and compare hedged Canadian depositary receipts with direct foreign stocks and ADRs.",
   canonical: "https://easyfinancetools.com/blog/what-are-cdrs-canada",
   category: "Investing",
   icon: "CDR",
   gradient: "from-emerald-700 to-sky-700",
-  displayDate: "Published June 19, 2026",
-  lastUpdated: "June 19, 2026",
+  displayDate: "Last updated December 7, 2026",
+  lastUpdated: "December 7, 2026",
   datePublished: "2026-06-19",
-  dateModified: "2026-06-19",
+  dateModified: "2026-12-07",
   readTime: "11 min read",
   decisionToolTopic: "investing",
   officialSources: cdrSources,
@@ -53,7 +57,7 @@ const article = {
     "CDRs trade in Canadian dollars on Canadian exchanges.",
     "Most CDRs represent a fraction of one foreign-listed share through a variable CDR ratio.",
     "The ratio can change over time, partly to absorb the cost of the notional currency hedge.",
-    "CDRs do not have a traditional ongoing management fee, but hedge costs and spreads still matter.",
+    "Some issuers do not charge a conventional management fee, but embedded hedge costs, tracking differences and trading spreads still matter.",
     "CDRs can simplify access to foreign stocks, but they do not remove single-stock, liquidity, currency, tax, or suitability risk.",
   ],
   intro: [
@@ -62,6 +66,26 @@ const article = {
     "This guide explains the mechanics first, then the decision: when CDRs may fit, when buying the U.S. stock directly may be cleaner, and when a diversified ETF may be a better answer.",
   ],
   sections: [
+    {
+      heading:"CDR fees: CIBC vs BMO",
+      paragraphs:[
+        "CIBC's brochure describes average annual FX forward spreads of up to 0.60% for its U.S. CDRs and 0.80% for its global CDRs. BMO's current educational page describes typical annual hedging costs below a range of 0.60% to 0.80%. These are issuer disclosures, not guaranteed all-in annual costs or an assertion that every series charges the same amount.",
+        "Interest-rate differences across currencies, market volatility and hedge rebalancing can create additional tracking differences. Trading commissions, spreads, currency conversion of distributions and taxes may matter too. Read the applicable prospectus and current series details."
+      ],
+      table:{headers:["Illustrative annual spread","Cost on C$10,000 at constant value"],rows:[["0.60%","C$60"],["0.80%","C$80"]]},
+    },
+    {
+      heading:"CDR vs stock: how exchange rates change returns",
+      paragraphs:[
+        "Suppose a U.S. stock rises 10% in USD over a year. Its unhedged Canadian-dollar return equals (1 + stock return) multiplied by (1 + change in CAD per USD), minus one. A perfectly hedged receipt would approximately follow the stock's local-currency return before costs. Actual CDR performance will differ."
+      ],
+      table:{headers:["USD movement against CAD","Unhedged direct share","Idealized hedged return before costs"],rows:[["USD strengthens 10%","+21%","+10%"],["USD unchanged","+10%","+10%"],["USD weakens 10%","−1%","+10%"]]},
+      bullets:["Example ignores dividends, tax, trading costs and actual hedge tracking. It is not a forecast.","CAD listing alone does not create hedging; confirm the terms of the actual series."],
+    },
+    {
+      heading:"ADR vs CDR: what is the difference?",
+      paragraphs:["An American depositary receipt generally trades in the United States and represents a foreign company's shares. A Canadian depositary receipt trades in Canada in CAD. CDR products discussed here include a notional CAD currency hedge; an ADR's USD trading denomination by itself does not establish a currency hedge. Both can represent fractional or multiple shares and both require checking depositary terms and foreign-tax treatment."],
+    },
     {
       heading: "What is a CDR?",
       paragraphs: [
@@ -267,6 +291,8 @@ const article = {
     },
   ],
   related: [
+    {type:"Guide",label:"CDRs in a TFSA: eligibility and withholding",href:"/blog/cdrs-in-a-tfsa-canada",body:"Review registered-account rules and a withholding example."},
+    {type:"Tool",label:"Dividend Tax Calculator",href:"/tools/dividend-tax-calculator",body:"Model foreign income and unrecovered withholding."},
     {
       type: "Tool",
       label: "Investment Fit Framework",
@@ -333,6 +359,8 @@ const article = {
     note: "Verify the issuer directory, brokerage quote, account eligibility, spread, and tax treatment before placing an order.",
   },
   faqs: [
+    {q:"Are Canadian depositary receipts safe?",a:"CDRs are not insured deposits or guaranteed investments. Their value depends on the underlying company and receipt mechanics, with additional hedge, liquidity and issuer risks."},
+    {q:"What fees do CDRs have?",a:"CIBC discloses average annual forward spreads up to 0.60% on U.S. CDRs and 0.80% on global CDRs; BMO describes typical hedging costs below a 0.60%–0.80% range. Actual tracking differences and other costs can be greater. Check the series documents."},
     {
       q: "What are CDRs in Canada?",
       a: "CDRs are Canadian-listed receipts that provide exposure to foreign-listed companies in Canadian dollars, usually through fractional exposure to the underlying shares.",
