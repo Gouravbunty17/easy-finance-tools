@@ -5,7 +5,7 @@ import Logo from "./Logo";
 import { SITEWIDE_FINANCIAL_DISCLAIMER } from "./PageDisclaimer";
 
 const columns = [
-  {title:"Explore tools",links:[["Income Tax","/tools/income-tax-calculator"],["TFSA Calculator","/tools/tfsa-calculator"],["RRSP Calculator","/tools/rrsp-calculator"],["Mortgage Calculator","/tools/mortgage-calculator"],["Portfolio Analyzer","/tools/portfolio-analyzer"],["All calculators","/tools"]]},
+  {title:"Explore tools",links:[["Income Tax","/tools/income-tax-calculator"],["TFSA Calculator","/tools/tfsa-calculator"],["RRSP Calculator","/tools/rrsp-calculator"],["Mortgage Calculator","/tools/mortgage-calculator"],["Portfolio Analyzer","/tools/portfolio-analyzer"],["All calculators","/tools"],["Embed our calculators","/embed-calculators"]]},
   {title:"Learn & verify",links:[["Canadian guides","/blog"],["Methodology","/methodology"],["Editorial standards","/editorial-standards"],["Founder transparency","/founder-transparency"],["Corrections","/corrections"]]},
   {title:"About & legal",links:[["About","/about"],["Contact","/contact"],["Privacy","/privacy"],["Terms","/terms"],["Affiliate disclosure","/affiliate-disclosure"],["Full disclaimer","/disclaimer"]]},
 ];

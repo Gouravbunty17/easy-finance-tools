@@ -11,6 +11,7 @@ export const STATIC_ROUTES = [
   { route: "/fr/outils/calculateur-droits-celi", sourcePath: "src/pages/fr/FrenchTfsaRoomCalculator.jsx", group: "pages" },
   { route: "/fr/outils/calculateur-reer", sourcePath: "src/pages/fr/FrenchRrspCalculator.jsx", group: "pages" },
   { route: "/fr/outils/calculateur-celiapp", sourcePath: "src/pages/fr/FrenchFhsaCalculator.jsx", group: "pages" },
+  { route: "/embed-calculators", sourcePath: "src/pages/EmbedCalculators.jsx", group: "pages" },
   { route: "/tools", sourcePath: "src/pages/ToolsPage.jsx", group: "pages" },
   { route: "/blog", sourcePath: "src/pages/Blog.jsx", group: "pages" },
   { route: "/blog/investing", sourcePath: "src/pages/InvestingCategory.jsx", group: "pages" },

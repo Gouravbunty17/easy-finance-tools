@@ -21,6 +21,7 @@ import { isFrenchRoute } from './config/localizedRoutes.mjs';
 const CommandPalette = lazy(() => import('./components/CommandPalette'));
 
 // Lazy-loaded route chunks - only downloaded when visited.
+const EmbedCalculators = lazyWithPreload(() => import('./pages/EmbedCalculators'));
 const ToolsPage = lazyWithPreload(() => import('./pages/ToolsPage'));
 const Blog = lazyWithPreload(() => import('./pages/Blog'));
 const InvestingCategory = lazyWithPreload(() => import('./pages/InvestingCategory'));
@@ -134,6 +135,7 @@ const CoveredCallETFTaxesCanada = lazyWithPreload(() => import('./pages/blog/cov
 const routeEntries = [
   ['/', Home],
   ['/tools', ToolsPage],
+  ['/embed-calculators', EmbedCalculators],
   ['/fr', FrenchHome],
   ['/fr/outils', FrenchTools],
   ['/fr/outils/calculateur-hypothecaire', FrenchMortgageCalculator],

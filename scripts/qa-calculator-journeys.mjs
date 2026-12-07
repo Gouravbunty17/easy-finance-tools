@@ -8,6 +8,7 @@ const DIST = path.resolve(process.cwd(), "dist");
 const HOST = "127.0.0.1", PORT = 4189;
 const BASE = "http://" + HOST + ":" + PORT;
 const OUT = path.resolve(process.cwd(), "reports/browser-qa");
+const embedHeaders = JSON.parse(fsSync.readFileSync(path.resolve(process.cwd(), "vercel.json"),"utf8")).headers.find(rule=>rule.source==="/embed/(.*)").headers;
 const TYPES = {".html":"text/html; charset=utf-8",".css":"text/css; charset=utf-8",".js":"text/javascript; charset=utf-8",".json":"application/json; charset=utf-8",".png":"image/png",".svg":"image/svg+xml",".webp":"image/webp",".woff2":"font/woff2"};
 const CASES = [
   {slug:"dividend-tax",path:"/tools/dividend-tax-calculator",input:"#dividend-tax-eligible",value:"10000",result:"#dividend-tax-results"},
@@ -29,11 +30,13 @@ async function sendFile(req,res) {
     const requested = decodeURIComponent(url.pathname);
     const absolute = path.resolve(DIST, "." + requested);
     if (!absolute.startsWith(DIST + path.sep) && absolute !== DIST) {res.writeHead(403);res.end();return;}
-    let file = absolute;
+    let file = requested==="/embed/calculator"?absolute+".html":absolute;
     try {if ((await fs.stat(file)).isDirectory()) file=path.join(file,"index.html");}
     catch {file=path.join(DIST,"index.html");}
     const body=await fs.readFile(file);
-    res.writeHead(200,{"content-type":TYPES[path.extname(file)]||"application/octet-stream"});
+    const headers={"content-type":TYPES[path.extname(file)]||"application/octet-stream"};
+    if(requested.startsWith("/embed/"))for(const h of embedHeaders)headers[h.key]=h.value;
+    res.writeHead(200,headers);
     res.end(body);
   } catch(err) {res.writeHead(500);res.end(err.message);}
 }
@@ -141,6 +144,47 @@ async function verifyTaxYearSwitch(browser,route,result){
     console.log("PASS "+route+": selected year recalculates results and blocks unsupported Quebec 2027");
   }finally{await page.close();}
 }
+async function verifyWidgetFrames(browser){
+ const partner=createServer((_req,res)=>{
+  res.writeHead(200,{"content-type":"text/html; charset=utf-8"});
+  res.end('<!doctype html><html><body><iframe id="partner-frame" title="Financial widget" width="320" height="860" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" src="'+BASE+'/embed/calculator?tool=mortgage&lang=en&credit=1"></iframe></body></html>');
+ });
+ await new Promise((resolve,reject)=>{partner.once("error",reject);partner.listen(0,HOST,resolve);});
+ const origin="http://"+HOST+":"+partner.address().port;
+ const page=await browser.newPage();
+ const errors=[],external=[];
+ page.on("pageerror",e=>errors.push(e.message));
+ page.on("request",r=>{if(!r.url().startsWith(BASE)&&!r.url().startsWith(origin)&&!r.url().startsWith("data:"))external.push(r.url());});
+ try{
+  await page.setViewport({width:390,height:900});
+  await page.goto(origin,{waitUntil:"networkidle0"});
+  let frame=await (await page.$("#partner-frame")).contentFrame();
+  if(!frame)throw new Error("Partner frame blocked");
+  await frame.waitForSelector("#embed-results");
+  const original=await frame.$eval("#embed-results",el=>el.textContent);
+  const input=await frame.$('input[type="number"]');
+  await input.click({clickCount:3});
+  await page.keyboard.press("Backspace");
+  await page.keyboard.type("450000");
+  await frame.waitForFunction(previous=>document.querySelector("#embed-results").textContent!==previous,{},original);
+  const overflow=await frame.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+2);
+  if(overflow)throw new Error("Embed horizontal overflow at 320px");
+  if(!await frame.$('a[rel~="nofollow"]'))throw new Error("Optional attribution link absent");
+  await page.$eval("#partner-frame",(el,src)=>el.src=src,BASE+"/embed/calculator?tool=tfsa&lang=fr&credit=0");
+  await page.waitForFunction(()=>document.querySelector("#partner-frame").src.includes("tool=tfsa"));
+  await new Promise(resolve=>setTimeout(resolve,500));
+  frame=await (await page.$("#partner-frame")).contentFrame();
+  await frame.waitForSelector("#embed-results");
+  await frame.waitForFunction(()=>document.documentElement.lang==="fr-CA");
+  if(await frame.$('footer a'))throw new Error("Optional attribution could not be removed");
+  const before=await frame.$eval("#embed-results",el=>el.textContent);
+  await frame.select("select","2027");
+  await frame.waitForFunction(previous=>document.querySelector("#embed-results").textContent!==previous,{},before);
+  if(external.length)throw new Error("External requests from widget: "+external.join(", "));
+  if(errors.length)throw new Error("Widget browser errors: "+errors.join("; "));
+  console.log("PASS: isolated cross-origin mortgage and French CELI widgets, responsive width, live results, optional attribution and no third-party requests.");
+ }finally{await page.close();await new Promise(resolve=>partner.close(resolve));}
+}
 async function main(){
   await fs.mkdir(OUT,{recursive:true});
   const server=createServer(sendFile);
@@ -154,6 +198,7 @@ async function main(){
     }
     await verifyTaxYearSwitch(browser,"/tools/income-tax-calculator","#income-tax-quick-results");
     await verifyTaxYearSwitch(browser,"/tools/net-pay-calculator","#calculator-results");
+    await verifyWidgetFrames(browser);
     console.log("PASS: calculator journeys and tax-year switch checks; screenshots saved for CI artifact.");
   } finally {
     if(browser)await browser.close();
