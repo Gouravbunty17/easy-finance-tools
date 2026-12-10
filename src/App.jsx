@@ -285,16 +285,14 @@ export function preloadRouteForPathname(pathname) {
 
 function useSpaPageTracking() {
   const location = useLocation();
-  const hasTrackedInitialPage = useRef(false);
+  const previousPath = useRef(location.pathname);
 
   useEffect(() => {
-    if (!hasTrackedInitialPage.current) {
-      hasTrackedInitialPage.current = true;
-      return;
-    }
-
-    // Page location is constructed and query/fragment-stripped by analytics.js.
-    trackPageView({ page_title: document.title });
+    if (previousPath.current === location.pathname) return;
+    const prior = previousPath.current;
+    previousPath.current = location.pathname;
+    // Avoid StrictMode's duplicate initial effect; analytics config owns first view.
+    trackPageView({ page_title: document.title }, prior);
   }, [location.pathname]);
 }
 

@@ -1,11 +1,14 @@
 import React, { useState } from "react";
 import SEO from "../components/SEO";
+import {trackEvent} from "../lib/analytics";
+import {CONTACT_TOPICS,contactAcceptedEvents} from "../lib/conversionEvents.mjs";
 
 const createInitialForm = () => ({
   name: "",
   email: "",
   message: "",
   company: "",
+  topic: "general",
   formStartedAt: Date.now(),
 });
 
@@ -20,6 +23,7 @@ export default function Contact() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if(isSubmitting)return;
     setStatus({ type: "", message: "" });
 
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
@@ -40,6 +44,7 @@ export default function Contact() {
         throw new Error(data?.error || "We could not send your message right now.");
       }
 
+      for(const event of contactAcceptedEvents({topic:form.topic,accepted:data.ok===true,honeypot:form.company}))trackEvent(event.name,event.params);
       setForm(createInitialForm());
       setStatus({
         type: "success",
@@ -119,6 +124,10 @@ export default function Contact() {
                 />
               </label>
 
+              <label className="block">
+                <span className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200">Reason for contacting us</span>
+                <select id="contact-topic" value={form.topic} onChange={updateField("topic")} className="focus-ring w-full rounded-xl border border-slate-200 px-4 py-3 dark:border-slate-700 dark:bg-slate-900">{Object.entries(CONTACT_TOPICS).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select>
+              </label>
               <label className="block">
                 <span className="mb-2 block text-sm font-semibold text-slate-700 dark:text-slate-200">Message</span>
                 <textarea

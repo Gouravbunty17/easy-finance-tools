@@ -131,20 +131,27 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       window.gtag = gtag;
+      // Queue config before app events, even though the network script loads later.
+      var initialPath = window.location.pathname.replace(/\/{2,}/g, '/').replace(/\/+$/, '') || '/';
+      if (!/^\/[a-zA-Z0-9/_-]*$/.test(initialPath) || initialPath.length > 180) initialPath = '/';
+      var referrerOrigin = '';
+      try { var parsedReferrer = new URL(document.referrer); if (/^https?:$/.test(parsedReferrer.protocol)) referrerOrigin = parsedReferrer.origin; } catch (_) {}
+      gtag('js', new Date());
+      gtag('config', 'G-3KQXRRRQFK', {
+        page_title: document.title,
+        page_location: window.location.origin + initialPath,
+        page_referrer: referrerOrigin,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        send_page_view: true
+      });
       window.loadEasyFinanceAnalytics = function() {
-        if (window.__eftAnalyticsLoaded) return;
+        if (window.__eftAnalyticsLoaded || window.__EFT_PRERENDERING__ || window.location.hostname !== 'easyfinancetools.com') return;
         window.__eftAnalyticsLoaded = true;
         var script = document.createElement('script');
         script.async = true;
         script.src = 'https://www.googletagmanager.com/gtag/js?id=G-3KQXRRRQFK';
         document.head.appendChild(script);
-        gtag('js', new Date());
-        gtag('config', 'G-3KQXRRRQFK', {
-          page_title: document.title,
-          // Never send URL search parameters or hash fragments (may contain private inputs).
-          page_location: window.location.origin + window.location.pathname,
-          send_page_view: true
-        });
       };
       window.addEventListener('load', function() {
         var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];

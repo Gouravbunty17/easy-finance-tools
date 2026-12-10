@@ -96,6 +96,8 @@ module.exports = async function handler(req, res) {
   const name = cleanText(body?.name, MAX_NAME_LENGTH);
   const email = cleanText(body?.email, MAX_EMAIL_LENGTH).toLowerCase();
   const message = cleanText(body?.message, MAX_MESSAGE_LENGTH);
+  const topics={general:"General question",partner:"Partnership or embedding",correction:"Calculator or content correction",feature:"Feature request",privacy:"Privacy request"};
+  const topic=Object.hasOwn(topics,body?.topic)?topics[body.topic]:topics.general;
   const honeypot = cleanText(body?.company, 200);
   const formStartedAt = Number(body?.formStartedAt || 0);
 
@@ -131,7 +133,7 @@ module.exports = async function handler(req, res) {
       from: process.env.CONTACT_FROM_EMAIL || DEFAULT_FROM,
       to: CONTACT_TO,
       replyTo: email,
-      subject: "New Easy Finance Tools Contact Form Submission",
+      subject: `Easy Finance Tools Contact: ${topic}`,
       text: plainTextEmail({ name, email, message, timestamp }),
       html: htmlEmail({ name, email, message, timestamp }),
     });

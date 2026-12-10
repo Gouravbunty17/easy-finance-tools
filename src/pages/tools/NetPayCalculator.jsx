@@ -7,6 +7,7 @@ import NumberInput from "../../components/NumberInput";
 import OfficialSourceNote from "../../components/OfficialSourceNote";
 import { taxOfficialSources } from "../../config/officialSources";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
+import useCalculatorEngagement from "../../hooks/useCalculatorEngagement";
 import { estimateAnnualIncomeTax } from "../../lib/annualIncomeTax.mjs";
 
 const PROV = {
@@ -61,6 +62,8 @@ export default function NetPayCalculator() {
   const [payFreq, setPayFreq] = useState(26);
   const [rrspContrib, setRrspContrib] = useState(0);
   const [otherDeductions, setOtherDeductions] = useState(0);
+
+  useCalculatorEngagement("net_pay_calculator", [mode,salary,hourlyRate,hoursPerWeek,province,payFreq,rrspContrib,otherDeductions,taxYear]);
 
   const results = useMemo(() => {
     const annualGross = mode === "salary" ? asNumber(salary) : asNumber(hourlyRate) * asNumber(hoursPerWeek, 40) * 52;

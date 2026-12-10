@@ -1,13 +1,15 @@
 import React,{useState} from "react";
 import {Link} from "react-router-dom";
 import SEO from "../components/SEO";
+import {trackEvent} from "../lib/analytics";
+import {embedCopyEvent} from "../lib/conversionEvents.mjs";
 import {EMBED_TOOLS,embedPath,embedMarkup} from "../lib/embedConfig.mjs";
 const canonical="https://easyfinancetools.com/embed-calculators";
 export default function EmbedCalculators(){
  const [tool,setTool]=useState("mortgage"),[lang,setLang]=useState("en"),[attribution,setAttribution]=useState(true),[copied,setCopied]=useState(false);
  const options={tool,lang,attribution},code=embedMarkup(options);
  const change=setter=>e=>{setter(e.target.value);setCopied(false);};
- const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);}catch{setCopied(false);}};
+ const copy=async()=>{try{await navigator.clipboard.writeText(code);setCopied(true);const event=embedCopyEvent(options);if(event)trackEvent(event.name,event.params);}catch{setCopied(false);}};
  const field="focus-ring w-full rounded-xl border border-slate-300 bg-white p-3 dark:border-slate-700 dark:bg-slate-900";
  return <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
  <SEO title="Free Embeddable Canadian Financial Calculators" description="Add free Canadian mortgage and TFSA room calculators to your website in English or French. Responsive iframe, no signup or tracking inside the widget." canonical={canonical}/>

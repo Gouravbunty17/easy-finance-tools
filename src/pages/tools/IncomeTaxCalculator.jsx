@@ -10,7 +10,7 @@ import ToolPageSchema from "../../components/ToolPageSchema";
 import InlineSourceTrust from "../../components/InlineSourceTrust";
 import { StressTestYourInputs, WhenThisToolIsWeakest, WhyThisToolExists } from "../../components/ToolTrustBlocks";
 import CalculatorDecisionCheck from "../../components/CalculatorDecisionCheck";
-import { trackEvent, trackToolStart } from "../../lib/analytics";
+import useCalculatorEngagement from "../../hooks/useCalculatorEngagement";
 import SurfaceTrackedLink from "../../components/SurfaceTrackedLink";
 import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { taxOfficialSources } from "../../config/officialSources";
@@ -58,15 +58,7 @@ export default function IncomeTaxCalculator() {
   const [province, setProvince] = useState("ON");
   const [rrsp, setRrsp] = useState(0);
   const [selfEmployed, setSelfEmployed] = useState(false);
-  const [hasTrackedStart, setHasTrackedStart] = useState(false);
-
-  const trackStartOnce = () => {
-    if (hasTrackedStart) return;
-    trackToolStart("income_tax_calculator", { entry_point: "input_interaction" });
-    // Results update immediately in this calculator: count first engaged view once, not every keystroke.
-    trackEvent("tool_result_view", { tool_name: "income_tax_calculator", method: "live_preview" });
-    setHasTrackedStart(true);
-  };
+  useCalculatorEngagement("income_tax_calculator", [income,rrsp,province,taxYear,selfEmployed]);
 
   const incomeValue = asNumber(income);
   const rrspValue = asNumber(rrsp);
@@ -100,7 +92,7 @@ export default function IncomeTaxCalculator() {
         </p>
       </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800"><label className="font-bold text-primary dark:text-white">Calculation year <select aria-label="Calculation year" className="ml-2 rounded border p-2 dark:bg-slate-900" value={taxYear} onChange={e=>{trackStartOnce();setTaxYear(Number(e.target.value));}}><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label><a className="font-semibold text-secondary hover:underline" href="#tax-year-reference-details">2026 / 2027 published limits ↓</a></div>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800"><label className="font-bold text-primary dark:text-white">Calculation year <select aria-label="Calculation year" className="ml-2 rounded border p-2 dark:bg-slate-900" value={taxYear} onChange={e=>{setTaxYear(Number(e.target.value));}}><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label><a className="font-semibold text-secondary hover:underline" href="#tax-year-reference-details">2026 / 2027 published limits ↓</a></div>
       <a href="#income-tax-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white md:hidden"><span><span className="block text-xs font-semibold">Estimated annual take-home</span><strong className="eft-metric mt-1 block text-xl">{fmt(results.takeHome)}</strong></span><span className="shrink-0 font-bold text-secondary">See results ↓</span></a>
       <section className="grid items-start gap-6 md:grid-cols-2 lg:gap-8" aria-label="Canadian income tax inputs and live results">
         <div className="eft-surface space-y-5 p-5 sm:p-7">
@@ -110,14 +102,14 @@ export default function IncomeTaxCalculator() {
             <label className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => { trackStartOnce(); setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
+              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => {  setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
             </div>
             <p className="text-xs text-gray-500 mt-2">{selfEmployed ? 'Net business profit after business expenses, before personal tax and CPP. Do not enter gross sales or mixed employment income.' : 'Use annual gross employment income before tax.'}</p>
           </div>
 
           <div>
             <label className="block text-sm font-medium mb-1">Province or Territory</label>
-            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => { trackStartOnce(); setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
+            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => {  setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
               {PROVINCES.map((item) => <option key={item.code} value={item.code} disabled={taxYear===2027 && item.code==="QC"}>{item.name}</option>)}
             </select>
           </div>
@@ -126,13 +118,13 @@ export default function IncomeTaxCalculator() {
             <label className="block text-sm font-medium mb-1">RRSP Contribution</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => { trackStartOnce(); setRrsp(parseNumericInput(e.target.value)); }} min={0} />
+              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => {  setRrsp(parseNumericInput(e.target.value)); }} min={0} />
             </div>
             <p className="text-xs text-gray-500 mt-2">Each RRSP dollar reduces taxable income before income tax is calculated.</p>
           </div>
 
           <div className="flex items-center gap-3">
-            <input type="checkbox" id="selfEmployed" disabled={province==="QC"} checked={selfEmployed} onChange={(e) => { trackStartOnce(); setSelfEmployed(e.target.checked); }} className="w-5 h-5 accent-primary" />
+            <input type="checkbox" id="selfEmployed" disabled={province==="QC"} checked={selfEmployed} onChange={(e) => {  setSelfEmployed(e.target.checked); }} className="w-5 h-5 accent-primary" />
             <label htmlFor="selfEmployed" className="text-sm font-medium cursor-pointer">Self-employed estimate (outside Quebec, no voluntary EI)</label>
           </div>
 
@@ -211,14 +203,14 @@ export default function IncomeTaxCalculator() {
 
       <details id="tax-year-reference-details" className="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-gray-800">
         <summary className="cursor-pointer text-sm font-bold text-primary dark:text-white">Published 2026 / 2027 limits and references · optional</summary>
-        <div className="mt-4"><TaxYearReference year={referenceYear} onChange={year=>{trackStartOnce();setReferenceYear(year);}} /></div>
+        <div className="mt-4"><TaxYearReference year={referenceYear} onChange={year=>{setReferenceYear(year);}} /></div>
       </details>
       
       <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-gray-800">
         <h2 className="text-xl font-bold text-primary dark:text-accent">Side-by-side RRSP deduction comparison · {taxYear} tax assumptions</h2>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Uses the same income, province and calculation year. The separate published-limits panel is for reference only.</p>
         <label htmlFor="comparison-rrsp" className="mt-4 block text-sm font-semibold">Scenario B: RRSP deduction (CAD)</label>
-        <input id="comparison-rrsp" type="number" min="0" value={comparisonRrsp} onChange={e=>{trackStartOnce();setComparisonRrsp(parseNumericInput(e.target.value));}} className="mt-2 w-full rounded-lg border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900" />
+        <input id="comparison-rrsp" type="number" min="0" value={comparisonRrsp} onChange={e=>{setComparisonRrsp(parseNumericInput(e.target.value));}} className="mt-2 w-full rounded-lg border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900" />
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900"><p className="text-sm text-slate-500">Scenario A · no RRSP deduction</p><p className="mt-2 text-2xl font-bold">{fmt(compareTax(0))} tax</p></div>
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-900"><p className="text-sm text-slate-500">Scenario B · {fmt(asNumber(comparisonRrsp))} deduction</p><p className="mt-2 text-2xl font-bold">{fmt(compareTax(comparisonRrsp))} tax</p></div>
