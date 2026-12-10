@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
+import {trackToolStart,trackToolCalculate} from "../../lib/analytics";
 import FAQ from "../../components/FAQ";
 import MethodologyPanel from "../../components/MethodologyPanel";
 import SourceList from "../../components/SourceList";
@@ -48,6 +49,7 @@ export default function CPPOASEstimator() {
   const [retirementIncome, setRetirementIncome] = useState(50000);
   const [result, setResult] = useState(null);
   const [error, setError] = useState('');
+  const tracked=useRef(false);
   const currentAgeValue = asNumber(currentAge);
   const yearsContribValue = asNumber(yearsContrib);
   const avgIncomeValue = asNumber(avgIncome);
@@ -61,6 +63,7 @@ export default function CPPOASEstimator() {
       setResult(null);return;
     }
     setError('');
+    if(!tracked.current){tracked.current=true;trackToolStart('cpp_oas_estimator',{entry_point:'calculate_button'});trackToolCalculate('cpp_oas_estimator',{action:'valid_submission'});}
     const {totalYears,totalYearsCA,cpp,oas}=history;
     const { clawback, netOAS } = oasClawback(retirementIncomeValue, oas.adjusted);
     // GIS is excluded; max benefit is not the personal entitlement.
