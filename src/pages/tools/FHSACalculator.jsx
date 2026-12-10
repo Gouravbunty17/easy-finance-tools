@@ -180,7 +180,6 @@ export default function FHSACalculator() {
         <span className="eft-eyebrow">FIRST HOME SAVINGS ACCOUNT · CANADA</span>
         <h1 className="eft-display mt-3 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">FHSA Calculator Canada</h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-300">Estimate your FHSA deduction value and down-payment savings using your own income, room and timeline. Check eligibility with CRA before contributing.</p>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
       </header>
       <a href="#fhsa-quick-results" className="focus-ring mb-4 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
         <span><span className="block text-xs font-semibold">Estimated deduction value</span><strong className="eft-metric mt-1 block text-xl">{formatCurrency(result.totalTaxSavings)}</strong></span>
@@ -331,6 +330,7 @@ export default function FHSACalculator() {
           <p className="eft-eyebrow">HOW THE FHSA WORKS</p>
           <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">Understand the limits and tradeoffs</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
           <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">The FHSA annual reference is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, subject to your available participation room and lifetime limit. A qualifying home withdrawal has separate rules.</p>
           <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the FHSA room and tax guide →</TrackedLink>
         </div>
