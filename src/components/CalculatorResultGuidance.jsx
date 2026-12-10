@@ -1,3 +1,4 @@
+import { SectionHeading, SectionSubheading } from './DetailHeading';
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -22,7 +23,7 @@ export default function CalculatorResultGuidance({
   return (
     <section className={`rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900/60 ${className}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:text-emerald-300">Calculator guidance</p>
-      <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">What this result means</h2>
+      <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">What this result means</SectionHeading>
       <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">
         {whatThisResultMeans || "Use this result as a planning estimate, then review the assumptions, Canadian caveats, official sources, and next-step links before acting on it."}
       </p>
@@ -30,7 +31,7 @@ export default function CalculatorResultGuidance({
       <div className="mt-5 grid gap-4 lg:grid-cols-3">
         {normalizedAssumptions.length ? (
           <div>
-            <h3 className="text-sm font-bold text-primary dark:text-accent">Key assumptions</h3>
+            <SectionSubheading className="text-sm font-bold text-primary dark:text-accent">Key assumptions</SectionSubheading>
             <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
               {normalizedAssumptions.map((item) => <li key={item}>- {item}</li>)}
             </ul>
@@ -39,7 +40,7 @@ export default function CalculatorResultGuidance({
 
         {normalizedCaveats.length ? (
           <div>
-            <h3 className="text-sm font-bold text-primary dark:text-accent">Canadian tax caveat</h3>
+            <SectionSubheading className="text-sm font-bold text-primary dark:text-accent">Canadian tax caveat</SectionSubheading>
             <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
               {normalizedCaveats.map((item) => <li key={item}>- {item}</li>)}
             </ul>
@@ -47,7 +48,7 @@ export default function CalculatorResultGuidance({
         ) : null}
 
         <div>
-          <h3 className="text-sm font-bold text-primary dark:text-accent">Sources and next steps</h3>
+          <SectionSubheading className="text-sm font-bold text-primary dark:text-accent">Sources and next steps</SectionSubheading>
           {normalizedSources.length ? (
             <div className="mt-3 flex flex-wrap gap-2">
               {normalizedSources.slice(0, 4).map((item) => (

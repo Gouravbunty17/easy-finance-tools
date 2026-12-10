@@ -1,3 +1,4 @@
+import { SectionHeading } from './DetailHeading';
 import React from "react";
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
 
@@ -15,7 +16,7 @@ export default function WatchOutBox({
         <ExclamationTriangleIcon className="mt-1 h-6 w-6 shrink-0 text-amber-700 dark:text-amber-300" aria-hidden="true" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700 dark:text-amber-300">Important warnings</p>
-          <h2 className="mt-2 text-2xl font-bold text-amber-950 dark:text-amber-100">{title}</h2>
+          <SectionHeading className="mt-2 text-2xl font-bold text-amber-950 dark:text-amber-100">{title}</SectionHeading>
           {intro ? <p className="mt-3 text-sm leading-7">{intro}</p> : null}
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { SectionHeading } from './DetailHeading';
 import React from 'react';
 
 export default function ResultInsightCard({ eyebrow = 'Result insight', title, children, tone = 'blue' }) {
@@ -11,7 +12,7 @@ export default function ResultInsightCard({ eyebrow = 'Result insight', title, c
   return (
     <section className={`rounded-[1.75rem] border p-6 shadow-[0_16px_45px_rgba(15,23,42,0.06)] ${tones[tone] || tones.blue}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">{eyebrow}</p>
-      <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</h2>
+      <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</SectionHeading>
       <div className="mt-4 space-y-3 text-sm leading-7 text-slate-700 dark:text-slate-300">
         {children}
       </div>

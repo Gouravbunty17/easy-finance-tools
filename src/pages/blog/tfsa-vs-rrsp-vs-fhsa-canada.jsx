@@ -18,6 +18,7 @@ const article = {
   datePublished: "2026-04-29",
   dateModified: "2026-12-06",
   readTime: "11 min read",
+  verified2027Limits: [{"label":"2027 TFSA limit: $7,500","href":"https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html"},{"label":"2027 RRSP dollar ceiling: $35,390","href":"https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"}],
   shortAnswerHeadline: "Which registered account should Canadians use first?",
   shortAnswer: "If you are an eligible first-time home buyer with a realistic home timeline, the FHSA often deserves first consideration. If not, the TFSA often comes first for flexibility and lower income, while the RRSP becomes stronger when your current tax rate is meaningfully higher than your expected retirement tax rate.",
   keyPoints: [

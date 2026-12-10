@@ -5,12 +5,12 @@ import Logo from "./Logo";
 import { SITEWIDE_FINANCIAL_DISCLAIMER } from "./PageDisclaimer";
 
 const columns = [
-  {"title":"Tax and income","links":[["Income Tax Calculator","/tools/income-tax-calculator"],["Net Pay Calculator","/tools/net-pay-calculator"],["Salary to Hourly Calculator","/tools/salary-to-hourly-calculator"],["GST/HST Calculator","/tools/gst-hst-calculator"],["Capital Gains Tax Calculator","/tools/capital-gains-tax"]]},
+  {"title":"Tax and income","links":[["Income Tax Calculator","/tools/income-tax-calculator"],["Net Pay Calculator","/tools/net-pay-calculator"]]},
   {"title":"Registered savings accounts","links":[["TFSA Calculator","/tools/tfsa-calculator"],["RRSP Calculator","/tools/rrsp-calculator"],["FHSA Calculator","/tools/fhsa-calculator"],["TFSA vs RRSP Calculator","/tools/tfsa-vs-rrsp-calculator"],["Account Decision Tool","/tools/account-decision-tool"]]},
-  {"title":"Mortgage and home buying","links":[["Mortgage Calculator","/tools/mortgage-calculator"],["Mortgage Affordability Calculator","/tools/mortgage-affordability-calculator"],["Rent vs Buy Calculator","/tools/rent-vs-buy"]]},
-  {"title":"Investment and dividends","links":[["Dividend Calculator","/tools/dividend-calculator"],["Dividend Tax Calculator","/tools/dividend-tax-calculator"],["Compound Interest Calculator","/tools/compound-interest-calculator"],["GIC Calculator","/tools/gic-calculator"],["Portfolio Analyzer","/tools/portfolio-analyzer"],["Investment Fit Framework","/tools/investment-fit-framework"],["Net Worth Calculator","/tools/investment-tracker"]]},
+  {"title":"Mortgage and home buying","links":[["Mortgage Calculator","/tools/mortgage-calculator"],["Mortgage Affordability Calculator","/tools/mortgage-affordability-calculator"]]},
+  {"title":"Investment and dividends","links":[["Dividend Calculator","/tools/dividend-calculator"],["Dividend Tax Calculator","/tools/dividend-tax-calculator"],["Compound Interest Calculator","/tools/compound-interest-calculator"]]},
   {"title":"Retirement planning","links":[["FIRE Calculator","/tools/fire-calculator"],["CPP and OAS Estimator","/tools/cpp-oas-estimator"]]},
-  {"title":"Additional tools","links":[["AI Cost Calculator","/tools/ai-cost-calculator"],["Budget Tracker","/tools/budget-tracker"],["Debt Payoff Calculator","/tools/debt-payoff"],["Savings Goal Calculator","/tools/savings-goal"],["Inflation Calculator","/tools/inflation-calculator"],["CAD/USD Converter","/tools/cad-usd-converter"],["Tip Calculator","/tools/tip-calculator"]]},
+  {"title":"Additional tools","links":[["AI Cost Calculator","/tools/ai-cost-calculator"]]},
   {title:"Explore tools",links:[["All calculators","/tools"],["Embed our calculators","/embed-calculators"]]},
   {title:"Learn & verify",links:[["Canadian guides","/blog"],["Methodology","/methodology"],["Editorial standards","/editorial-standards"],["Founder transparency","/founder-transparency"],["Corrections","/corrections"]]},
   {title:"About & legal",links:[["About","/about"],["Contact","/contact"],["Privacy","/privacy"],["Terms","/terms"],["Affiliate disclosure","/affiliate-disclosure"],["Full disclaimer","/disclaimer"]]},

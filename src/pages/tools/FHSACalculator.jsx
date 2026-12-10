@@ -1,3 +1,4 @@
+import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import useCalculatorEngagement from '../../hooks/useCalculatorEngagement';
 import TrackedLink from '../../components/TrackedLink';
@@ -188,7 +189,7 @@ export default function FHSACalculator() {
       <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.84fr)]" aria-label="FHSA calculator inputs and results">
         <aside className="eft-surface h-fit p-5 sm:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Input</p>
-          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Start with your FHSA contribution</h2>
+          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Calculate your FHSA contribution and tax savings</h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Enter the planning assumptions you know today. This tool is strongest when you treat it as a decision aid, not a final CRA record.
           </p>
@@ -328,12 +329,13 @@ export default function FHSACalculator() {
       <section id="fhsa-in-depth" className="mt-10 scroll-mt-24" aria-label="FHSA methodology, examples and sources">
         <div className="mb-6 border-b border-slate-200 pb-4 dark:border-slate-700">
           <p className="eft-eyebrow">HOW THE FHSA WORKS</p>
-          <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">Understand the limits and tradeoffs</h2>
+          <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">FHSA contribution limits, eligibility and withdrawal rules</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
           <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">The FHSA annual reference is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, subject to your available participation room and lifetime limit. A qualifying home withdrawal has separate rules.</p>
           <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the FHSA room and tax guide →</TrackedLink>
         </div>
+          <DetailHeadingScope>
           <div className="mt-6">
             <EducationalDisclaimer />
             <PrivacyNote className="mt-4" />
@@ -381,7 +383,7 @@ export default function FHSACalculator() {
 
           <section className="eft-surface mt-8 p-5 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Interpretation</p>
-            <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">What this scenario means in plain English</h2>
+            <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">FHSA contribution room and tax deduction estimates</h3>
             <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">{result.interpretation}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
@@ -486,7 +488,7 @@ export default function FHSACalculator() {
               ]}
             />
             <NextStepLinks
-              title="Use the FHSA result carefully"
+              title="FHSA qualifying withdrawal and planning risks"
               intro="Before opening or funding an FHSA, confirm eligibility, contribution room, and whether the home timeline is realistic."
               links={[
                 {
@@ -512,7 +514,7 @@ export default function FHSACalculator() {
           <section className="eft-surface mt-8 p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Output</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Growth projection</p>
                 <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Projected FHSA balance over time</h2>
               </div>
               <div className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 dark:bg-slate-900 dark:text-slate-300">
@@ -576,7 +578,7 @@ export default function FHSACalculator() {
               },
             ].map((section) => (
               <div key={section.title} className="surface-card p-5">
-                <h2 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h2>
+                <h3 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h3>
                 <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
                   {section.items.map((item) => (
                     <li key={item} className="flex gap-2">
@@ -592,7 +594,7 @@ export default function FHSACalculator() {
           <section className="mt-8 grid gap-4 lg:grid-cols-2">
             <div className="surface-card p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Common mistakes</p>
-              <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Where FHSA planning usually breaks down</h2>
+              <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">FHSA eligibility and home-purchase risks</h3>
               <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
                 <p><strong>Opening the provider before the plan exists:</strong> the account wrapper matters less than whether the FHSA should win the next contribution at all.</p>
                 <p><strong>Chasing only the tax deduction:</strong> if the home purchase is uncertain or very far away, the TFSA may still be the cleaner account.</p>
@@ -630,6 +632,8 @@ export default function FHSACalculator() {
               </div>
             </div>
           </section>
+      
+          </DetailHeadingScope>
       </section>
 
       <CalculatorCaseStudy
@@ -662,7 +666,7 @@ export default function FHSACalculator() {
           { label: 'Department of Finance Canada: FHSA background', href: 'https://www.canada.ca/en/department-finance/news/2022/08/design-of-the-tax-free-first-home-savings-account.html' },
           { label: 'EasyFinanceTools methodology', href: 'https://easyfinancetools.com/methodology' },
         ]}
-        note="Educational planning tool only. Verify eligibility, room, withdrawal rules, and investment suitability before making contributions or opening an account."
+        note="Verify eligibility, room, withdrawal rules, and investment suitability before making contributions or opening an account."
       />
 
       <SourceList
@@ -699,7 +703,7 @@ export default function FHSACalculator() {
         note="Manual review needed each year: confirm annual FHSA limits, TFSA limits referenced in related links, and any updated CRA interpretation notes."
       />
 
-      <FAQ includeSchema={false} items={FHSA_FAQS} />
+      <FAQ persistAnswers includeSchema={false} items={FHSA_FAQS} />
     </main>
   );
 }

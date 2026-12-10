@@ -1,3 +1,4 @@
+import { SectionHeading } from './DetailHeading';
 import React from "react";
 import { Link } from "react-router-dom";
 
@@ -39,7 +40,7 @@ export default function ContributorReviewBox({
   return (
     <section className={`rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800 ${className}`}>
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:text-emerald-300">{content.label}</p>
-      <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">{content.title}</h2>
+      <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">{content.title}</SectionHeading>
       <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{content.body}</p>
       {state === "investor" && commentary ? (
         <blockquote className="mt-4 rounded-2xl border-l-4 border-secondary bg-slate-50 p-4 text-sm leading-7 text-slate-700 dark:bg-slate-900/60 dark:text-slate-300">
