@@ -213,6 +213,47 @@ async function verifyMortgageEligibility(browser){
   console.log("PASS: mortgage insured 30-year eligibility, surcharge and invalid deposit checks.");
  }finally{await page.close();}
 }
+async function verifyConversionEvents(browser){
+ const page=await browser.newPage();
+ try{
+  await page.setViewport({width:1280,height:850});
+  await page.setRequestInterception(true);
+  page.on("request",r=>{
+   if(r.url()===BASE+"/api/contact"){r.respond({status:200,contentType:"application/json",body:'{"ok":true}'});return;}
+   if(r.url().startsWith(BASE)||r.url().startsWith("data:")||r.url().startsWith("blob:"))r.continue();else r.abort();
+  });
+  await page.evaluateOnNewDocument(()=>{
+   window.__EFT_PRERENDERING__=true;
+   Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{if(window.__rejectCopy)throw Error("mock rejected");}}});
+  });
+  const events=()=>page.evaluate(()=>window.dataLayer.filter(x=>x[0]==="event").map(x=>({name:x[1],params:x[2]})));
+  await page.goto(BASE+"/embed-calculators",{waitUntil:"domcontentloaded"});
+  await page.waitForSelector("#embed-code");
+  await new Promise(r=>setTimeout(r,500));
+  await page.select("#embed-tool","tfsa");await page.select("#embed-language","fr");
+  const button=await page.waitForFunction(()=>[...document.querySelectorAll("button")].find(e=>e.textContent==="Copy embed code"));
+  const el=button.asElement();await el.click();
+  await page.waitForFunction(()=>window.dataLayer.some(x=>x[0]==="event"&&x[1]==="embed_code_copy"));
+  const copied=(await events()).filter(e=>e.name==="embed_code_copy");
+  if(copied.length!==1||copied[0].params.language!=="fr"||copied[0].params.tool_name!=="tfsa_room_calculator")throw Error("Unexpected copy event");
+  await page.evaluate(()=>{window.__rejectCopy=true;});await el.click();
+  await new Promise(r=>setTimeout(r,100));
+  if((await events()).filter(e=>e.name==="embed_code_copy").length!==1)throw Error("Rejected copy counted");
+  await page.goto(BASE+"/contact",{waitUntil:"domcontentloaded"});
+  await page.waitForSelector("#contact-topic");
+  await new Promise(r=>setTimeout(r,500));
+  await fill(page,'input[placeholder="John Smith"]',"QA Test");
+  await fill(page,'input[placeholder="john@example.com"]',"qa@example.com");
+  await page.select("#contact-topic","partner");
+  await fill(page,"form textarea","Synthetic browser QA message");
+  await page.click('form button[type="submit"]');
+  await page.waitForFunction(()=>window.dataLayer.some(x=>x[0]==="event"&&x[1]==="partner_inquiry"));
+  const accepted=(await events()).filter(e=>["partner_inquiry","contact_submit_success"].includes(e.name));
+  if(accepted.length!==2||accepted.some(e=>e.params.inquiry_type!=="partner"))throw Error("Unexpected contact conversion");
+  if(/qa@example|QA Test|Synthetic browser QA message/.test(JSON.stringify(accepted)))throw Error("Contact PII in telemetry");
+  console.log("PASS: successful copy, rejected copy, mocked accepted partner form and privacy-limited conversion payloads.");
+ }finally{await page.close();}
+}
 async function main(){
   await fs.mkdir(OUT,{recursive:true});
   const server=createServer(sendFile);
@@ -228,6 +269,7 @@ async function main(){
     await verifyTaxYearSwitch(browser,"/tools/net-pay-calculator","#calculator-results");
     await verifyMortgageEligibility(browser);
     await verifyWidgetFrames(browser);
+    await verifyConversionEvents(browser);
     console.log("PASS: calculator journeys and tax-year switch checks; screenshots saved for CI artifact.");
   } finally {
     if(browser)await browser.close();
