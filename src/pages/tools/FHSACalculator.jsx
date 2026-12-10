@@ -180,6 +180,7 @@ export default function FHSACalculator() {
         <span className="eft-eyebrow">FIRST HOME SAVINGS ACCOUNT · CANADA</span>
         <h1 className="eft-display mt-3 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">FHSA Calculator Canada</h1>
         <p className="mt-3 max-w-3xl text-base leading-7 text-slate-600 dark:text-slate-300">Estimate your FHSA deduction value and down-payment savings using your own income, room and timeline. Check eligibility with CRA before contributing.</p>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
       </header>
       <a href="#fhsa-quick-results" className="focus-ring mb-4 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
         <span><span className="block text-xs font-semibold">Estimated deduction value</span><strong className="eft-metric mt-1 block text-xl">{formatCurrency(result.totalTaxSavings)}</strong></span>
@@ -403,7 +404,7 @@ export default function FHSACalculator() {
 
           <div className="mt-8 grid gap-4">
             <ResultInterpretation
-              title="Decision read: what should this FHSA result change?"
+              title="What your FHSA tax savings and home-fund estimate mean"
               summary={`This scenario estimates ${formatCurrency(result.totalTaxSavings)} of deduction value and a projected purchase balance of ${formatCurrency(result.projectedBalance)}. The useful question is whether eligibility and timeline make the FHSA stronger than TFSA flexibility or RRSP-only planning.`}
               points={[
                 {
