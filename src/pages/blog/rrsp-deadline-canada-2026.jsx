@@ -15,6 +15,7 @@ const article = {
   datePublished: "2026-04-29",
   dateModified: "2026-12-06",
   readTime: "10 min read",
+  verified2027Limits: [{"label":"2027 RRSP dollar ceiling: $35,390","href":"https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html"}],
   shortAnswerHeadline: "When is the RRSP contribution deadline for the 2026 tax year?",
   shortAnswer: "March 1, 2027 is the deadline for new RRSP contributions you wish to deduct against 2026 income, subject to available deduction room. The previous deadline, March 2, 2026, applied to the 2025 tax year.",
   keyPoints: [
