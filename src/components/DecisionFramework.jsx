@@ -71,7 +71,7 @@ export default function DecisionFramework({
                 {item.icon ? (
                   <item.icon className="mb-3 h-6 w-6 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
                 ) : null}
-                <SectionSubheading className="text-lg font-bold text-primary dark:text-accent">{item.title}</SectionSubheading
+                <SectionSubheading className="text-lg font-bold text-primary dark:text-accent">{item.title}</SectionSubheading>
               </div>
               {item.badge ? (
                 <span className="shrink-0 rounded-full bg-secondary/10 px-3 py-1 text-xs font-bold text-secondary">
