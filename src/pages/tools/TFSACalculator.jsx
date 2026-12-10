@@ -272,8 +272,6 @@ export default function TFSACalculator() {
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Estimate contribution room and potential tax-free growth. Confirm your personal room with CRA before contributing.
           </p>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA annual limits</a> verified December 10, 2026: $7,000 for 2026; $7,500 effective January 1, 2027.
-          </p>
 
       </header>
       <a href="#tfsa-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
@@ -438,6 +436,7 @@ export default function TFSACalculator() {
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Assumptions, risks and deeper analysis</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA TFSA rules" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA annual limits</a> verified December 10, 2026: $7,000 for 2026; $7,500 effective January 1, 2027.</p>
         </div>
           <div className="mt-6">
             <EducationalDisclaimer />
