@@ -28,9 +28,11 @@ export function trackEvent(eventName, params = {}) {
   window.dataLayer.push({ event: eventName, ...payload });
 }
 
-export function trackPageView(params = {}) {
+export function trackPageView(params = {}, priorPath = '/') {
   if (typeof window === "undefined") return;
 
+  // Update tag-level context for subsequent events without triggering a config pageview.
+  if (typeof window.gtag === "function") window.gtag("set", { ...getPageContext(), page_referrer: window.location.origin + safePagePath(priorPath) });
   trackEvent("page_view", {
     page_title: document.title,
     ...params,
