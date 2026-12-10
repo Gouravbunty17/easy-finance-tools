@@ -258,8 +258,6 @@ export default function RRSPCalculator() {
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Estimate deduction benefits, then compare your retirement outlook. Real RRSP room comes from your CRA Notice of Assessment.
           </p>
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings</a> verified December 10, 2026: $33,810 for 2026; $35,390 for 2027. Your deduction limit may differ.
-          </p>
 
 
       </header>
@@ -451,6 +449,7 @@ export default function RRSPCalculator() {
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Assumptions, risks and deeper analysis</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA RRSP rules" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings</a> verified December 10, 2026: $33,810 for 2026; $35,390 for 2027. Your deduction limit may differ.</p>
         </div>
           <div className="mt-6">
             <EducationalDisclaimer />
