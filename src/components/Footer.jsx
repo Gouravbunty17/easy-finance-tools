@@ -5,7 +5,13 @@ import Logo from "./Logo";
 import { SITEWIDE_FINANCIAL_DISCLAIMER } from "./PageDisclaimer";
 
 const columns = [
-  {title:"Explore tools",links:[["Income Tax","/tools/income-tax-calculator"],["TFSA Calculator","/tools/tfsa-calculator"],["RRSP Calculator","/tools/rrsp-calculator"],["Mortgage Calculator","/tools/mortgage-calculator"],["Portfolio Analyzer","/tools/portfolio-analyzer"],["All calculators","/tools"],["Embed our calculators","/embed-calculators"]]},
+  {"title":"Tax and income","links":[["Income Tax Calculator","/tools/income-tax-calculator"],["Net Pay Calculator","/tools/net-pay-calculator"],["Salary to Hourly Calculator","/tools/salary-to-hourly-calculator"],["GST/HST Calculator","/tools/gst-hst-calculator"],["Capital Gains Tax Calculator","/tools/capital-gains-tax"]]},
+  {"title":"Registered savings accounts","links":[["TFSA Calculator","/tools/tfsa-calculator"],["RRSP Calculator","/tools/rrsp-calculator"],["FHSA Calculator","/tools/fhsa-calculator"],["TFSA vs RRSP Calculator","/tools/tfsa-vs-rrsp-calculator"],["Account Decision Tool","/tools/account-decision-tool"]]},
+  {"title":"Mortgage and home buying","links":[["Mortgage Calculator","/tools/mortgage-calculator"],["Mortgage Affordability Calculator","/tools/mortgage-affordability-calculator"],["Rent vs Buy Calculator","/tools/rent-vs-buy"]]},
+  {"title":"Investment and dividends","links":[["Dividend Calculator","/tools/dividend-calculator"],["Dividend Tax Calculator","/tools/dividend-tax-calculator"],["Compound Interest Calculator","/tools/compound-interest-calculator"],["GIC Calculator","/tools/gic-calculator"],["Portfolio Analyzer","/tools/portfolio-analyzer"],["Investment Fit Framework","/tools/investment-fit-framework"],["Net Worth Calculator","/tools/investment-tracker"]]},
+  {"title":"Retirement planning","links":[["FIRE Calculator","/tools/fire-calculator"],["CPP and OAS Estimator","/tools/cpp-oas-estimator"]]},
+  {"title":"Additional tools","links":[["AI Cost Calculator","/tools/ai-cost-calculator"],["Budget Tracker","/tools/budget-tracker"],["Debt Payoff Calculator","/tools/debt-payoff"],["Savings Goal Calculator","/tools/savings-goal"],["Inflation Calculator","/tools/inflation-calculator"],["CAD/USD Converter","/tools/cad-usd-converter"],["Tip Calculator","/tools/tip-calculator"]]},
+  {title:"Explore tools",links:[["All calculators","/tools"],["Embed our calculators","/embed-calculators"]]},
   {title:"Learn & verify",links:[["Canadian guides","/blog"],["Methodology","/methodology"],["Editorial standards","/editorial-standards"],["Founder transparency","/founder-transparency"],["Corrections","/corrections"]]},
   {title:"About & legal",links:[["About","/about"],["Contact","/contact"],["Privacy","/privacy"],["Terms","/terms"],["Affiliate disclosure","/affiliate-disclosure"],["Full disclaimer","/disclaimer"]]},
 ];
@@ -24,6 +30,11 @@ export default function Footer() {
             <Link to="/fr" className="hover:text-white hover:underline">Accueil</Link>
             <Link to="/fr/outils" className="hover:text-white hover:underline">Calculateurs</Link>
             <Link to="/fr/outils/calculateur-hypothecaire" className="hover:text-white hover:underline">Calculateur hypothécaire</Link>
+            <Link to="/fr/outils/calculateur-impot-revenu" className="hover:text-white hover:underline">Impôt sur le revenu</Link>
+            <Link to="/fr/outils/calculateur-droits-celi" className="hover:text-white hover:underline">Droits de cotisation au CELI</Link>
+            <Link to="/fr/outils/calculateur-reer" className="hover:text-white hover:underline">Calculateur REER</Link>
+            <Link to="/fr/outils/calculateur-celiapp" className="hover:text-white hover:underline">Calculateur CELIAPP</Link>
+            <Link to="/tools" hrefLang="en-CA" className="hover:text-white hover:underline">Autres outils (anglais)</Link>
             <Link to="/methodology" hrefLang="en-CA" className="hover:text-white hover:underline">Méthodologie (anglais)</Link>
             <Link to="/privacy" hrefLang="en-CA" className="hover:text-white hover:underline">Confidentialité (anglais)</Link>
             <Link to="/disclaimer" hrefLang="en-CA" className="hover:text-white hover:underline">Avis juridique (anglais)</Link>
@@ -42,7 +53,7 @@ export default function Footer() {
           <p className="mt-4 max-w-sm text-sm leading-7 text-slate-300">Independent, source-linked Canadian calculators and decision guides. No login required. Educational only—not licensed financial advice.</p>
           <span className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#28766F] bg-[#123D42] px-3 py-2 text-xs font-semibold text-[#9CF2DE]"><span className="h-2 w-2 rounded-full bg-[#65D6BC]" />Built for Canadians</span>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
           {columns.map(column=><nav key={column.title} aria-label={column.title}>
             <h3 className="text-xs font-extrabold uppercase tracking-[.15em] text-[#6DDFC8]">{column.title}</h3>
             <ul className="mt-5 space-y-3">{column.links.map(([name,to])=><li key={to}><Link to={to} className="text-sm text-slate-300 transition hover:text-white hover:underline hover:underline-offset-4">{name}</Link></li>)}</ul>
