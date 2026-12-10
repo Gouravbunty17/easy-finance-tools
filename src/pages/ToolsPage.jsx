@@ -146,7 +146,7 @@ const TOOL_CATEGORIES = [
     ],
   },
   {
-    title: "General Calculators",
+    title: "Additional tools",
     icon: WrenchScrewdriverIcon,
     tools: [
       {
