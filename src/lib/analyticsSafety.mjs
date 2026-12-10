@@ -5,7 +5,7 @@ const ALLOWED_FIELDS = new Set([
   "cta_label", "destination", "destination_type", "section",
   "tool_name", "tool_category", "content_type", "article_slug",
   "entry_point", "action", "enabled", "offer_name", "page_title",
-  "flow_step", "analysis_mode", "outcome", "method", "surface", "feature",
+  "flow_step", "analysis_mode", "outcome", "method", "surface", "feature", "language", "inquiry_type",
 ]);
 function safeText(value) {
   if (typeof value !== "string") return null;
@@ -37,6 +37,12 @@ export function sanitizeEventParams(raw = {}) {
     if (key === "destination") {
       const dest = safeDestination(value);
       if (dest !== null) clean[key] = dest;
+    } else if (key === "language" && ["en","fr"].includes(value)) {
+      clean[key] = value;
+    } else if (key === "inquiry_type" && ["general","partner","correction","feature","privacy"].includes(value)) {
+      clean[key] = value;
+    } else if (key === "language" || key === "inquiry_type") {
+      continue;
     } else if (key === "enabled" && typeof value === "boolean") {
       clean[key] = value;
     } else {
