@@ -216,6 +216,7 @@ export default function CanadianEducationArticle({ article }) {
           <UpdatedForRulesBadge />
         </div>
         <TLDRBox headline={article.shortAnswerHeadline} answer={article.shortAnswer} points={article.keyPoints} />
+        {article.verified2027Limits?.length ? <p className="mt-3 text-sm text-slate-600 dark:text-slate-300">{article.verified2027Limits.map(({label,href},i)=><React.Fragment key={href}>{i>0?" · ":""}<a className="underline" href={href}>{label}</a></React.Fragment>)} — CRA figures verified December 10, 2026. Personal contribution room may differ.</p> : null}
         {article.quickTools?.length ? (
           <nav aria-label="Compare the registered-account calculators" className="my-8 rounded-2xl border border-[#A8DDD1] bg-[#F0FAF7] p-5 dark:border-emerald-900 dark:bg-emerald-950/20">
             <h2 className="text-lg font-bold text-primary dark:text-white">Test the accounts with your own numbers</h2>
