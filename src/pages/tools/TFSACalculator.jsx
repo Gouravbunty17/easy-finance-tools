@@ -253,7 +253,7 @@ export default function TFSACalculator() {
     <main className="eft-calculator-page eft-workspace mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
         title="TFSA Calculator Canada 2026 & 2027: Room and Growth"
-        description="Estimate TFSA room, carryforward, withdrawals, and tax-free growth in minutes with published 2026 and 2027 Canadian limits and source-linked caveats."
+        description="Estimate 2026 TFSA contribution room, withdrawals and tax-free growth. Preview 2027 using the published $7,500 limit, effective January 1, 2027."
         canonical="https://easyfinancetools.com/tools/tfsa-calculator"
       />
       <ToolPageSchema
