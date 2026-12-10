@@ -43,6 +43,7 @@ jobs:
           npm --prefix "$RUNNER_TEMP/eft-before" run build
           node scripts/qa-registered-followup.mjs "$RUNNER_TEMP/eft-before/dist" before
           node scripts/qa-registered-followup.mjs dist after
+          node scripts/verify-followup-live.mjs
       - name: Attach follow-up before and after evidence
         if: always() && github.event_name == 'pull_request' && github.head_ref == 'phase27a1-followup-source-hygiene'
         uses: actions/upload-artifact@v4
