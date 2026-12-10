@@ -56,7 +56,7 @@ export default function DecisionFramework({
     <section className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-gray-900">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">{eyebrow}</p>
-        {title ? <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</SectionHeading : null}
+        {title ? <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</SectionHeading> : null}
         {intro ? <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{intro}</p> : null}
       </div>
 
