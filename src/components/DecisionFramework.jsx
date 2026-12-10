@@ -1,3 +1,4 @@
+import { SectionHeading, SectionSubheading } from './DetailHeading';
 import React from 'react';
 import {
   ArrowPathIcon,
@@ -55,7 +56,7 @@ export default function DecisionFramework({
     <section className="rounded-[1.75rem] border border-slate-200/80 bg-white p-6 shadow-[0_18px_55px_rgba(15,23,42,0.08)] dark:border-slate-800 dark:bg-gray-900">
       <div className="max-w-3xl">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">{eyebrow}</p>
-        {title ? <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</h2> : null}
+        {title ? <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">{title}</SectionHeading : null}
         {intro ? <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{intro}</p> : null}
       </div>
 
@@ -70,7 +71,7 @@ export default function DecisionFramework({
                 {item.icon ? (
                   <item.icon className="mb-3 h-6 w-6 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />
                 ) : null}
-                <h3 className="text-lg font-bold text-primary dark:text-accent">{item.title}</h3>
+                <SectionSubheading className="text-lg font-bold text-primary dark:text-accent">{item.title}</SectionSubheading
               </div>
               {item.badge ? (
                 <span className="shrink-0 rounded-full bg-secondary/10 px-3 py-1 text-xs font-bold text-secondary">
