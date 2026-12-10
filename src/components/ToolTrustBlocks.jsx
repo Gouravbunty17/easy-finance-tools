@@ -12,7 +12,7 @@ function TrustBlock({ eyebrow, title, children, tone = "slate", className = "" }
   return (
     <section className={`rounded-3xl border p-5 shadow-sm ${tones[tone] || tones.slate} ${className}`}>
       <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">{eyebrow}</p>
-      <SectionHeading className="mt-2 text-xl font-bold text-primary dark:text-accent">{title}</SectionHeading
+      <SectionHeading className="mt-2 text-xl font-bold text-primary dark:text-accent">{title}</SectionHeading>
       <div className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{children}</div>
     </section>
   );
