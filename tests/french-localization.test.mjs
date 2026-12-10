@@ -18,7 +18,8 @@ test("only existing translated routes have reciprocal hreflang and exact languag
   assert.deepEqual(getLanguageAlternates(en),getLanguageAlternates(fr));
   assert.equal(getLanguageSwitchPath(en),fr);
   assert.equal(getLanguageSwitchPath(fr),en);
-  assert.equal(getLanguageAlternates(en).length,2);
+  assert.equal(getLanguageAlternates(en).length,3);
+  assert.deepEqual(getLanguageAlternates(en).find(x=>x.language==="x-default"),{language:"x-default",href:"https://easyfinancetools.com"+en});
  }
  assert.deepEqual(getLanguageAlternates("/tools/dividend-calculator"),[]);
  assert.equal(getLanguageSwitchPath("/tools/dividend-calculator"),"/fr");
