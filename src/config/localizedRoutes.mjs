@@ -24,5 +24,5 @@ export function getLanguageAlternates(path="/") {
  const pair=pairs.get(normalizedPath(path));
  if(!pair)return [];
  const origin="https://easyfinancetools.com";
- return [{language:"en-CA",href:origin+pair.en},{language:"fr-CA",href:origin+pair.fr}];
+ return [{language:"en-CA",href:origin+pair.en},{language:"fr-CA",href:origin+pair.fr},{language:"x-default",href:origin+pair.en}];
 }
