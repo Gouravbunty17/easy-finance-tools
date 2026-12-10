@@ -15,6 +15,7 @@ const article = {
   datePublished: "2026-04-29",
   dateModified: "2026-12-06",
   readTime: "9 min read",
+  verified2027Limits: [{"label":"2027 TFSA limit: $7,500","href":"https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html"}],
   shortAnswerHeadline: "How much TFSA room do Canadians get in 2026?",
   shortAnswer: "The TFSA annual dollar limit for 2026 is $7,000 and the 2027 limit is $7,500 effective January 1, 2027. Your actual available room can be higher or lower because unused room carries forward, prior-year withdrawals are added back on January 1 of the following year, and current-year contributions reduce room immediately.",
   keyPoints: [
