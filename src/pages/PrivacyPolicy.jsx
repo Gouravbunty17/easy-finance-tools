@@ -22,14 +22,14 @@ export default function PrivacyPolicy() {
         robots={isLegacyPrivacyPath ? "noindex,follow,max-image-preview:large" : undefined}
       />
       <h1 className="text-4xl font-bold text-primary dark:text-accent mb-2">Privacy Policy</h1>
-      <p className="text-gray-500 mb-10">Last updated: November 3, 2026</p>
+      <p className="text-gray-500 mb-10">Last updated: December 10, 2026</p>
 
       <div className="prose dark:prose-invert max-w-none">
         <p>
           This Privacy Policy explains how EasyFinanceTools ("we", "our", or "the Site") collects, uses, and protects information when you use easyfinancetools.com. It is written to meet the requirements of Canada's <strong>Personal Information Protection and Electronic Documents Act (PIPEDA)</strong>, Quebec's <strong>Law 25</strong>, the European Union and United Kingdom's <strong>General Data Protection Regulation (GDPR)</strong>, and California's <strong>Consumer Privacy Act (CCPA/CPRA)</strong>, to the extent any of those laws apply to your visit.
         </p>
         <p>
-          <strong>The short version:</strong> numbers you type into a calculator never leave your browser. We do not have user accounts, we do not sell data, and the only routine data collected is standard web analytics and server logs needed to run and improve the Site.
+          <strong>The short version:</strong> numbers you type into a calculator never leave your browser. We do not have user accounts, we do not sell data, and the only routine data collected is standard web analytics and server logs needed to run and improve the Site. Optional contact submissions are processed separately.
         </p>
 
         <h2>Portfolio Analyzer beta and CSV privacy</h2>
@@ -39,7 +39,7 @@ export default function PrivacyPolicy() {
           EasyFinanceTools is an independent Canadian website operated and edited by <strong>Gourav Kumar</strong> from <strong>Brampton, Ontario, Canada</strong>. Ontario law and Canadian federal privacy law are the primary frameworks that apply to the Site. Read more on the <Link to="/about" className="text-secondary">About page</Link>.
         </p>
         <p>
-          For privacy questions, data-access requests, corrections, or deletion requests, use our <Link to="/contact" className="text-secondary">Contact page</Link> and include "Privacy Request" in the subject line. We aim to respond within 30 days, as required by PIPEDA.
+          For privacy questions, data-access requests, corrections, or deletion requests, use our <Link to="/contact" className="text-secondary">Contact page</Link> and select the Privacy request category. We aim to respond within 30 days, as required by PIPEDA.
         </p>
 
         <h2>2. What data we collect</h2>
@@ -54,7 +54,7 @@ export default function PrivacyPolicy() {
         <h3>2.2 Data collected automatically</h3>
         <ul>
           <li>
-            <strong>Google Analytics 4</strong> (property <code>G-3KQXRRRQFK</code>) collects anonymized page URLs viewed, referring URL, session duration, approximate city-level geolocation derived from IP, device type, browser, operating system, and language. IP addresses are truncated by Google before storage. IP anonymization is enabled by default in GA4.
+            <strong>Google Analytics 4</strong> (property <code>G-3KQXRRRQFK</code>) collects usage information such as page views, referring site, session duration, approximate location, browser and device information. Custom usage events count generic calculator interactions, successful embed-code copies, and accepted contact submissions by a fixed category. Custom events do not include calculator input values, clipboard contents, names, email addresses or message text. Google Signals and ad-personalization signals are disabled in our tag configuration. Analytics identifiers can distinguish browsers; usage data should not be treated as fully anonymous.
           </li>
           <li>
             <strong>Vercel</strong>, our hosting and edge-CDN provider, logs the request IP address, URL, timestamp, and user-agent string for every page load. These logs are retained for approximately 30 days and are used for security, abuse detection, and debugging.
@@ -81,7 +81,7 @@ export default function PrivacyPolicy() {
         <p>The Site relies on the following providers:</p>
         <ul>
           <li>
-            <strong>Google Analytics 4 (Google LLC)</strong> - anonymous usage analytics. See <a href="https://policies.google.com/privacy" className="text-secondary" target="_blank" rel="noreferrer">policies.google.com/privacy</a>. Data may be transferred to the United States.
+            <strong>Google Analytics 4 (Google LLC)</strong> - usage analytics. See <a href="https://policies.google.com/privacy" className="text-secondary" target="_blank" rel="noreferrer">policies.google.com/privacy</a>. Data may be transferred to the United States.
           </li>
           <li>
             <strong>Vercel Inc.</strong> - hosting, edge CDN, and serverless functions, including the Contact form backend. Privacy policy: <a href="https://vercel.com/legal/privacy-policy" className="text-secondary" target="_blank" rel="noreferrer">vercel.com/legal/privacy-policy</a>. Data may be transferred to the United States.
@@ -183,7 +183,7 @@ export default function PrivacyPolicy() {
 
         <h2>11. Contact for privacy requests</h2>
         <p>
-          Privacy questions, access requests, correction requests, and deletion requests should be sent through our <Link to="/contact" className="text-secondary">Contact page</Link> with "Privacy Request" in the subject. We respond within 30 days as required by PIPEDA.
+          Privacy questions, access requests, correction requests, and deletion requests should be sent through our <Link to="/contact" className="text-secondary">Contact page</Link> using the Privacy request category. We respond within 30 days as required by PIPEDA.
         </p>
         <p>
           If you are not satisfied with our response, you may escalate to the <a href="https://www.priv.gc.ca" className="text-secondary" target="_blank" rel="noreferrer">Office of the Privacy Commissioner of Canada</a>, to the <a href="https://www.cai.gouv.qc.ca/" className="text-secondary" target="_blank" rel="noreferrer">Commission d'acces a l'information du Quebec</a> for Quebec residents, or to your national GDPR supervisory authority for EU or UK residents.
