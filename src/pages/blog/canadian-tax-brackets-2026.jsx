@@ -274,7 +274,7 @@ export default function CanadianTaxBrackets2026() {
           <h2>Tax planning tips for 2026</h2>
           <ul>
             <li>Check your Notice of Assessment from CRA — it shows your available RRSP room carried forward.</li>
-            <li>CRA dollar ceilings: $33,810 for 2026, $35,390 for 2027, and the newly announced $36,390 for 2028. Your individual deduction room can differ.</li>
+            <li><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html">CRA dollar ceilings</a>: $33,810 for 2026, $35,390 for 2027 (verified December 10, 2026), and $36,390 for 2028. Your individual deduction room can differ.</li>
             <li>The deadline for new RRSP contributions to deduct against 2026 income is March 1, 2027, subject to available deduction room. March 2, 2026 was the deadline for 2025. Report first-60-days contributions even if you defer the deduction.</li>
             <li>If you expect a materially higher income in 2026, consider saving RRSP room for a contribution next year when the deduction is worth more.</li>
             <li>Use the TFSA for savings and investments when your RRSP room is limited, when your income is lower, or when you value flexibility over the immediate deduction.</li>
