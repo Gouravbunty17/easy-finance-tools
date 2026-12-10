@@ -23,3 +23,11 @@ test("Sitemap language alternates are reciprocal, self-inclusive, and use x-defa
   assert.doesNotMatch(blocks[2], /hreflang/);
   assert.doesNotMatch(generateSitemapXml([{route:"/"}], origin), /hreflang/);
 });
+
+
+test("Sitemap emits only explicit valid content dates", () => {
+ const xml = generateSitemapXml([{route:"/blog/example",lastModified:"2026-12-06"},{route:"/tools"}]);
+ assert.equal((xml.match(/<lastmod>/g)||[]).length,1);
+ assert.match(xml,/<lastmod>2026-12-06<\/lastmod>/);
+ assert.throws(()=>generateSitemapXml([{route:"/blog/example",lastModified:"2026-02-30"}]),/Invalid/);
+});
