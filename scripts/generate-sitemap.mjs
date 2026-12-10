@@ -9,13 +9,24 @@ import { getLanguageAlternates } from "../src/config/localizedRoutes.mjs";
 // Use the same locale registry as the HTML head; never reference excluded routes.
 export function generateSitemapXml(routes, siteOrigin = SITE_URL) {
   const urls = new Set();
+  const dates = new Map();
   for (const entry of routes) {
     const route = entry?.route;
     if (typeof route !== "string" || !/^\/(?:[a-z0-9-]+\/?)*$/.test(route)) {
       throw new Error("Invalid sitemap route");
     }
     const clean = route === "/" ? "/" : route.replace(/\/+$/, "");
-    urls.add(`${siteOrigin}${clean}`);
+    const url = `${siteOrigin}${clean}`;
+    urls.add(url);
+    if (entry.lastModified !== undefined) {
+      const value = entry.lastModified;
+      const date = new Date(value);
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || Number.isNaN(date.getTime()) || date.toISOString().slice(0,10) !== value) {
+        throw new Error("Invalid sitemap lastModified for " + clean);
+      }
+      if (dates.has(url) && dates.get(url) !== value) throw new Error("Conflicting sitemap lastModified for " + clean);
+      dates.set(url, value);
+    }
   }
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -29,7 +40,7 @@ export function generateSitemapXml(routes, siteOrigin = SITE_URL) {
       const completePair = alternates.length > 0 && alternates.every(({ href }) => urls.has(href));
       const links = completePair ? alternates.map(({ language, href }) =>
         `    <xhtml:link rel="alternate" hreflang="${language}" href="${href}"/>`) : [];
-      return ["  <url>", `    <loc>${url}</loc>`, ...links, "  </url>"].join("\n");
+      return ["  <url>", `    <loc>${url}</loc>`, ...(dates.has(url) ? [`    <lastmod>${dates.get(url)}</lastmod>`] : []), ...links, "  </url>"].join("\n");
     }),
     '</urlset>',
     '',
