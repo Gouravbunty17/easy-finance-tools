@@ -8,3 +8,18 @@ test("Sitemap lists canonical indexable URLs without fake deployment dates",()=>
   assert.doesNotMatch(xml,/<lastmod>|<priority>|<changefreq>/);
   assert.throws(()=>generateSitemapXml([{route:"/../../admin"}]),/Invalid/);
 });
+
+
+test("Sitemap language alternates are reciprocal, self-inclusive, and use x-default", () => {
+  const origin = "https://easyfinancetools.com";
+  const xml = generateSitemapXml([{route:"/"},{route:"/fr"},{route:"/tools/dividend-calculator"}], origin);
+  assert.match(xml, /xmlns:xhtml="http:\/\/www\.w3\.org\/1999\/xhtml"/);
+  const blocks = xml.match(/<url>[\s\S]*?<\/url>/g);
+  for (const block of blocks.slice(0,2)) {
+    for (const [lang, href] of [["en-CA",origin+"/"],["fr-CA",origin+"/fr"],["x-default",origin+"/"]]) {
+      assert.ok(block.includes(`hreflang="${lang}" href="${href}"`));
+    }
+  }
+  assert.doesNotMatch(blocks[2], /hreflang/);
+  assert.doesNotMatch(generateSitemapXml([{route:"/"}], origin), /hreflang/);
+});
