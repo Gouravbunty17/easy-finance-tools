@@ -8,7 +8,7 @@ import {
 
 const defaultSteps = [
   {
-    title: 'The Tradeoff',
+    title: 'Understand the financial tradeoff',
     badge: 'Step 1',
     signal: 'Name what you are choosing between.',
     whenItHelps: 'The decision has competing goals: tax savings, flexibility, home buying, income, or retirement timing.',
@@ -16,23 +16,23 @@ const defaultSteps = [
     icon: ArrowPathIcon,
   },
   {
-    title: 'The Rules',
+    title: 'Calculate the financial impact',
     badge: 'Step 2',
-    signal: 'Check the Canadian rules that shape the result.',
-    whenItHelps: 'CRA room, withdrawal timing, mortgage stress tests, account eligibility, or tax treatment drive the answer.',
-    watchOut: 'Outdated limits, province changes, and missed contribution-room history can change the result.',
+    signal: 'Enter your assumptions and compare the estimated results.',
+    whenItHelps: 'You can compare contributions, taxes, borrowing costs, savings or projected balances using the same assumptions.',
+    watchOut: 'An estimate is only as reliable as the inputs and assumptions used.',
     icon: BookOpenIcon,
   },
   {
-    title: 'The Warnings',
+    title: 'Explain applicable rules and risks',
     badge: 'Step 3',
-    signal: 'Look for the assumption that could break the plan.',
+    signal: 'Check Canadian rules and the assumptions that could break the plan.',
     whenItHelps: 'Returns, income, rates, yield, liquidity, job stability, or home timing are uncertain.',
     watchOut: 'High yields, refund math, short timelines, and concentrated positions can hide risk.',
     icon: ExclamationTriangleIcon,
   },
   {
-    title: 'The Next Path',
+    title: 'Identify possible next steps',
     badge: 'Step 4',
     signal: 'Move to the tool or guide that tests the next assumption.',
     whenItHelps: 'The first result creates a clearer follow-up question instead of a final answer.',
@@ -44,7 +44,7 @@ const defaultSteps = [
 export default function DecisionFramework({
   eyebrow = 'Decision framework',
   title = 'A four-step way to make Canadian money decisions',
-  intro = 'EasyFinanceTools is built around tradeoffs, rules, warnings, and the next useful path. The goal is not to force one answer; it is to show which assumption matters next.',
+  intro = 'Easy Finance Tools starts with the tradeoff, calculates the financial impact, explains applicable rules and risks, and identifies possible next steps. The goal is not to force one answer; it is to show which assumption matters next.',
   items = defaultSteps,
   footer,
   compact = false,

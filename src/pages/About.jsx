@@ -242,7 +242,7 @@ export default function About() {
               <DecisionFramework
                 eyebrow="How the site thinks"
                 title="Decision support before product selection"
-                intro="EasyFinanceTools is meant to help users understand the tradeoff, rule, warning, and next path before any provider or product comparison appears."
+                intro="EasyFinanceTools is meant to help users understand the tradeoff, calculate the financial impact, explain applicable rules and risks, and identify possible next steps before any provider or product comparison appears."
               />
             </div>
 

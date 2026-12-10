@@ -186,13 +186,6 @@ const FEATURED_TOOLS = [
     badge: 'Housing',
     ctaLabel: 'featured_mortgage',
   },
-  {
-    title: 'AI Cost Calculator',
-    body: 'Estimate AI API cost, agent loops, RAG usage, CAD planning, and margin pressure before pricing an AI workflow.',
-    href: '/tools/ai-cost-calculator',
-    badge: 'AI planning',
-    ctaLabel: 'featured_ai_cost',
-  },
 ];
 
 const QUICK_START_TOOLS = [
@@ -306,7 +299,7 @@ function HomepageAccountFramework() {
             <aside className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm leading-7 text-emerald-950 dark:border-emerald-800/70 dark:bg-emerald-950/20 dark:text-emerald-100" aria-label="Our approach">
               <p className="font-bold text-primary dark:text-accent">Our approach</p>
               <p className="mt-2">
-                Every tool on EasyFinanceTools follows the same four-step framework: Tradeoff → Calculation → Context → Action. The goal is not simply to produce a number; it is to help users understand what that number means and how it fits into a financial decision.
+                Every tool on EasyFinanceTools follows the same four-step framework: understand the financial tradeoff, calculate the financial impact, explain applicable rules and risks, and identify possible next steps. The goal is not simply to produce a number; it is to help users understand what that number means and how it fits into a financial decision.
               </p>
             </aside>
 
@@ -383,7 +376,7 @@ export default function Home() {
                   <ChartBarIcon className="h-6 w-6"/>
                 </div>
               </div>
-              <p className="mt-4 text-xs text-slate-500">Published 2026 national reference amounts · personal eligibility varies</p>
+              <p className="mt-4 text-xs text-slate-500">Published 2026 national reference amounts · personal eligibility varies. <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA limits checked December 10, 2026</a></p>
               <div className="mt-3 grid grid-cols-2 gap-3">
                 <div className="eft-dashboard-mini">
                   <p className="text-xs font-medium text-slate-500">TFSA annual limit</p>
@@ -507,6 +500,10 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="mx-auto max-w-6xl px-4 py-8" aria-label="Additional tools">
+        <h2 className="text-xl font-bold text-primary dark:text-accent">Additional tools</h2>
+        <SurfaceTrackedLink to="/tools/ai-cost-calculator" eventName="homepage_featured_tool_click" ctaLabel="featured_ai_cost" trackingParams={{ section: 'additional_tools', destination_type: 'tool' }} className="mt-2 inline-block text-sm font-bold text-secondary underline">AI Cost Calculator</SurfaceTrackedLink>
+      </section>
       <HomepageAccountFramework />
 
       <div className="mx-auto max-w-6xl px-4 py-8"><PageDisclaimer /></div>

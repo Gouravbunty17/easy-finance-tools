@@ -330,6 +330,7 @@ export default function FHSACalculator() {
           <p className="eft-eyebrow">HOW THE FHSA WORKS</p>
           <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">Understand the limits and tradeoffs</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
           <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">The FHSA annual reference is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, subject to your available participation room and lifetime limit. A qualifying home withdrawal has separate rules.</p>
           <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the FHSA room and tax guide →</TrackedLink>
         </div>
@@ -403,7 +404,7 @@ export default function FHSACalculator() {
 
           <div className="mt-8 grid gap-4">
             <ResultInterpretation
-              title="Decision read: what should this FHSA result change?"
+              title="What your FHSA tax savings and home-fund estimate mean"
               summary={`This scenario estimates ${formatCurrency(result.totalTaxSavings)} of deduction value and a projected purchase balance of ${formatCurrency(result.projectedBalance)}. The useful question is whether eligibility and timeline make the FHSA stronger than TFSA flexibility or RRSP-only planning.`}
               points={[
                 {
