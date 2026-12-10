@@ -272,6 +272,8 @@ export default function TFSACalculator() {
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Estimate contribution room and potential tax-free growth. Confirm your personal room with CRA before contributing.
           </p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA annual limits</a> verified December 10, 2026: $7,000 for 2026; $7,500 effective January 1, 2027.
+          </p>
 
       </header>
       <a href="#tfsa-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden">
@@ -489,7 +491,7 @@ export default function TFSACalculator() {
 
           <div className="mt-8 grid gap-4">
             <ResultInterpretation
-              title="Decision read: what should this TFSA result change?"
+              title="What your TFSA contribution room and growth estimate mean"
               summary={`This scenario points to ${formatCurrency(result.estimatedRoomNow)} of estimated TFSA room and ${formatCurrency(result.projectedBalance)} after ${years} years. Use the room number to avoid contribution mistakes first, then use the projection to compare whether the TFSA should beat RRSP or FHSA contributions.`}
               points={[
                 {
@@ -628,7 +630,7 @@ export default function TFSACalculator() {
               ]}
             />
             <ImportantConsiderations
-              title="TFSA watch-outs"
+              title="TFSA withdrawal rules and overcontribution risks"
               items={[
                 'Same-year withdrawals are usually not safe to re-contribute unless you already have other unused room.',
                 'Growth inside the TFSA does not create extra contribution room.',
