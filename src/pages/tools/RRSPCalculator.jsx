@@ -1,3 +1,4 @@
+import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import { Line } from 'react-chartjs-2';
 import {
@@ -268,7 +269,7 @@ export default function RRSPCalculator() {
       <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.84fr)]" aria-label="RRSP calculator inputs and results">
         <aside className="eft-surface h-fit p-5 sm:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">YOUR INPUTS</p>
-          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Start with your RRSP numbers</h2>
+          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Calculate your RRSP contribution and tax savings</h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Start with a contribution amount and your income; refine retirement projections in the optional section.
           </p>
@@ -447,10 +448,11 @@ export default function RRSPCalculator() {
       <section id="rrsp-in-depth" className="mt-10 scroll-mt-24" aria-label="RRSP methodology and detailed analysis">
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Assumptions, risks and deeper analysis</h2>
+          <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">RRSP contribution limits, deductions and withdrawal rules</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA RRSP rules" />
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings</a> verified December 10, 2026: $33,810 for 2026; $35,390 for 2027. Your deduction limit may differ.</p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings: $33,810 for 2026; $35,390 for 2027</a> — verified December 10, 2026. Your personal deduction limit may differ.</p>
         </div>
+          <DetailHeadingScope>
           <div className="mt-6">
             <EducationalDisclaimer />
             <OfficialSourceNote
@@ -496,7 +498,7 @@ export default function RRSPCalculator() {
 
           <section className="eft-surface mt-8 p-5 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Interpretation</p>
-            <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">What the RRSP scenario means in plain English</h2>
+            <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">RRSP refund and retirement tax estimates</h3>
             <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">{result.interpretation}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
@@ -561,7 +563,7 @@ export default function RRSPCalculator() {
               ]}
             />
             <ScenarioBreakdown
-              title="Read the RRSP result from three angles"
+              title="RRSP refund, growth and withdrawal tax"
               rows={[
                 {
                   label: 'Tax value today',
@@ -581,7 +583,7 @@ export default function RRSPCalculator() {
               ]}
             />
             <OptimizationTips
-              title="Ways to strengthen the RRSP plan"
+              title="How to plan RRSP contributions"
               items={[
                 { title: 'Give the refund a job', body: 'Reinvest it, reduce debt, or redirect it intentionally. Letting it disappear into spending can weaken the RRSP advantage.' },
                 { title: 'Check retirement income layers', body: 'CPP, OAS, pensions, RRIF withdrawals, and taxable investing can all change the future tax-rate assumption.' },
@@ -602,7 +604,7 @@ export default function RRSPCalculator() {
           <section id="rrsp-projection-chart" className="eft-surface scroll-mt-24 mt-8 p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Output</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Growth projection</p>
                 <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Projected RRSP balance over time</h2>
               </div>
               <div className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 dark:bg-slate-900 dark:text-slate-300">
@@ -712,7 +714,7 @@ export default function RRSPCalculator() {
               },
             ].map((section) => (
               <div key={section.title} className="surface-card p-5">
-                <h2 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h2>
+                <h3 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h3>
                 <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
                   {section.items.map((item) => (
                     <li key={item} className="flex gap-2">
@@ -728,7 +730,7 @@ export default function RRSPCalculator() {
           <section className="mt-8 grid gap-4 lg:grid-cols-2">
             <div className="surface-card p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Common mistakes</p>
-              <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Where RRSP planning usually breaks down</h2>
+              <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">RRSP contribution and retirement tax risks</h3>
               <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
                 <p><strong>Focusing only on the refund:</strong> the refund feels good, but the real question is whether the tax rate on withdrawal later will still leave the RRSP ahead of the TFSA.</p>
                 <p><strong>Spending the refund automatically:</strong> the RRSP usually becomes much stronger when the refund is intentionally reinvested or redirected to another useful account.</p>
@@ -775,18 +777,11 @@ export default function RRSPCalculator() {
               ) : null}
             </div>
           </section>
+      
+          </DetailHeadingScope>
       </section>
 
-      <section className="eft-surface mt-10 p-5 sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Example calculation</p>
-        <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Read the RRSP result as refund value plus future tax tradeoff</h2>
-        <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
-          In this scenario, the estimated current-year refund is {formatCurrency(result.taxRefundYearOne)} and the
-          projected RRSP balance after {yearsToRetirement} years is {formatCurrency(result.projectedBalance)}. The
-          refund is useful only if the later withdrawal tax, retirement-income assumptions, and TFSA/FHSA alternatives
-          still leave the RRSP ahead.
-        </p>
-      </section>
+      <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">A refund is useful only if later withdrawal tax, retirement-income assumptions and TFSA/FHSA alternatives still leave the RRSP ahead.</p>
 
       <CalculatorCaseStudy
         title="Ontario resident earning $65,000 deciding whether the RRSP refund is worth it"
@@ -818,7 +813,7 @@ export default function RRSPCalculator() {
           { label: 'CRA: RRIF minimum withdrawal factors', href: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/registered-retirement-income-fund-rrif/receiving-income-a-rrif.html' },
           { label: 'EasyFinanceTools methodology', href: 'https://easyfinancetools.com/methodology' },
         ]}
-        note="Educational planning tool only. Confirm deduction room, contribution deadlines, spousal RRSP rules, and retirement-income assumptions before acting."
+        note="Confirm deduction room, contribution deadlines, spousal RRSP rules, and retirement-income assumptions before acting."
       />
 
       <SourceList
@@ -903,7 +898,7 @@ export default function RRSPCalculator() {
         }}
       />
 
-      <FAQ includeSchema={false} items={RRSP_FAQS} />
+      <FAQ persistAnswers includeSchema={false} items={RRSP_FAQS} />
     </main>
   );
 }
