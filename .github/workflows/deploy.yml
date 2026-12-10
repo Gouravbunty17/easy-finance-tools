@@ -28,6 +28,29 @@ jobs:
         run: npm test
       - name: Build and prerender website
         run: npm run build
+      - name: Verify follow-up raw HTML, visible FAQ and responsive layout against base
+        if: github.event_name == 'pull_request' && github.head_ref == 'phase27a1-followup-source-hygiene'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/registered-followup
+          node scripts/audit-repository-hygiene.mjs > reports/registered-followup/hygiene-after.json
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/eft-before" "$BASE_SHA"
+          node scripts/audit-repository-hygiene.mjs "$RUNNER_TEMP/eft-before" > reports/registered-followup/hygiene-before.json
+          npm --prefix "$RUNNER_TEMP/eft-before" ci
+          npm --prefix "$RUNNER_TEMP/eft-before" run build
+          node scripts/qa-registered-followup.mjs "$RUNNER_TEMP/eft-before/dist" before
+          node scripts/qa-registered-followup.mjs dist after
+      - name: Attach follow-up before and after evidence
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'phase27a1-followup-source-hygiene'
+        uses: actions/upload-artifact@v4
+        with:
+          name: registered-account-followup-evidence
+          path: reports/registered-followup/
+          if-no-files-found: error
+          retention-days: 14
       - name: Exercise calculators in Chrome at mobile and desktop sizes
         run: npm run qa:browser
       - name: Attach usability screenshots
