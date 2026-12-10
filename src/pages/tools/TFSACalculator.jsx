@@ -1,3 +1,4 @@
+import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import SEO from '../../components/SEO';
 import FAQ from '../../components/FAQ';
@@ -281,7 +282,7 @@ export default function TFSACalculator() {
       <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.84fr)]" aria-label="TFSA calculator inputs and results">
         <aside className="eft-surface h-fit p-5 sm:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">YOUR INPUTS</p>
-          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Start with your TFSA numbers</h2>
+          <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Calculate your TFSA contribution room and growth</h2>
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             Start with your planned contribution, then confirm eligibility and past TFSA activity.
           </p>
@@ -406,7 +407,7 @@ export default function TFSACalculator() {
         </aside>
         <div id="tfsa-quick-results" className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-label="Estimated TFSA results" aria-live="polite">
           <p className="eft-eyebrow">LIVE SCENARIO · {roomYear}{roomYear === 2027 ? ' PREVIEW' : ''}</p>
-          <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Results update as you edit</h2>
+          <h2 className="mt-2 text-xl font-extrabold text-primary dark:text-white">Estimated TFSA room and projected balance</h2>
           <div className="mt-4 grid gap-3">
             <ResultMetric
               label="Estimated TFSA room now"
@@ -434,10 +435,11 @@ export default function TFSACalculator() {
       <section id="tfsa-in-depth" className="mt-10 scroll-mt-24" aria-label="TFSA methodology and detailed analysis">
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
-          <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Assumptions, risks and deeper analysis</h2>
+          <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">TFSA contribution room, rules and risks</h2>
           <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA TFSA rules" />
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA annual limits</a> verified December 10, 2026: $7,000 for 2026; $7,500 effective January 1, 2027.</p>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">2026 TFSA limit: $7,000</a>. <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html" className="underline">2027 TFSA limit: $7,500</a> effective January 1, 2027 — CRA figures verified December 10, 2026.</p>
         </div>
+          <DetailHeadingScope>
           <div className="mt-6">
             <EducationalDisclaimer />
             <PrivacyNote className="mt-4" />
@@ -467,7 +469,7 @@ export default function TFSACalculator() {
 
           <section className="eft-surface mt-8 p-5 sm:p-7">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Interpretation</p>
-            <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">What the TFSA scenario means in plain English</h2>
+            <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">TFSA contribution and withdrawal estimates</h3>
             <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">{result.interpretation}</p>
             <div className="mt-5 grid gap-4 md:grid-cols-3">
               <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900/60">
@@ -600,7 +602,7 @@ export default function TFSACalculator() {
               ]}
             />
             <ScenarioBreakdown
-              title="Three ways to read this TFSA scenario"
+              title="TFSA room, investment growth and account fit"
               rows={[
                 {
                   label: 'Room protection',
@@ -620,7 +622,7 @@ export default function TFSACalculator() {
               ]}
             />
             <OptimizationTips
-              title="How to make the TFSA result more useful"
+              title="How to plan TFSA contributions"
               items={[
                 { title: 'Verify before large deposits', body: 'CRA room can lag real activity. If you recently contributed, withdrew, or used multiple institutions, check your own records too.' },
                 { title: 'Match risk to timeline', body: 'A TFSA can hold investments, but money needed soon should not be forced into stock-market risk just because the account is tax-free.' },
@@ -641,7 +643,7 @@ export default function TFSACalculator() {
           <section id="tfsa-projection-chart" className="eft-surface scroll-mt-24 mt-8 p-5 sm:p-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Output</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Growth projection</p>
                 <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Projected tax-free balance over time</h2>
               </div>
               <div className="rounded-full bg-slate-100 px-4 py-2 text-sm font-semibold text-slate-600 dark:bg-slate-900 dark:text-slate-300">
@@ -705,7 +707,7 @@ export default function TFSACalculator() {
               },
             ].map((section) => (
               <div key={section.title} className="surface-card p-5">
-                <h2 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h2>
+                <h3 className="text-xl font-bold text-primary dark:text-accent">{section.title}</h3>
                 <ul className="mt-4 space-y-3 text-sm text-slate-600 dark:text-slate-300">
                   {section.items.map((item) => (
                     <li key={item} className="flex gap-2">
@@ -721,7 +723,7 @@ export default function TFSACalculator() {
           <section className="mt-8 grid gap-4 lg:grid-cols-2">
             <div className="surface-card p-6">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Common mistakes</p>
-              <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Where TFSA planning usually breaks down</h2>
+              <h3 className="mt-2 text-2xl font-bold text-primary dark:text-accent">TFSA overcontribution and residency risks</h3>
               <div className="mt-4 space-y-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
                 <p><strong>Re-contributing a same-year withdrawal too early:</strong> this is one of the most common avoidable TFSA errors and can create a penalty even when your long-term room is healthy.</p>
                 <p><strong>Using the TFSA without defining the account job:</strong> broad ETF growth, emergency savings, and dividend income are all valid uses, but they are not interchangeable decisions.</p>
@@ -759,18 +761,11 @@ export default function TFSACalculator() {
               </div>
             </div>
           </section>
+      
+          </DetailHeadingScope>
       </section>
 
-      <section className="eft-surface mt-10 p-5 sm:p-7">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Example calculation</p>
-        <h2 className="mt-2 text-2xl font-bold text-primary dark:text-accent">Read the TFSA result as room first, growth second</h2>
-        <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">
-          In this scenario, estimated current TFSA room is {formatCurrency(result.estimatedRoomNow)} and the projected
-          balance after {years} years is {formatCurrency(result.projectedBalance)}. The first number helps prevent an
-          over-contribution; the second number shows what the contribution habit could become if the room estimate,
-          return assumption, and timeline hold up.
-        </p>
-      </section>
+      <p className="mt-4 text-sm leading-7 text-slate-600 dark:text-slate-300">Use the room estimate to avoid overcontributing and the balance projection to assess the contribution habit, subject to room, returns and timeline.</p>
 
       <CalculatorCaseStudy
         title="Ontario investor checking whether the TFSA can handle the next $6,000"
@@ -802,7 +797,7 @@ export default function TFSACalculator() {
           { label: 'CRA: TFSA contributions', href: 'https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/contributions.html' },
           { label: 'EasyFinanceTools methodology', href: 'https://easyfinancetools.com/methodology' },
         ]}
-        note="Educational planning tool only. Verify room, withdrawal timing, and account suitability before making real contributions."
+        note="Verify room, withdrawal timing, and account suitability before making real contributions."
       />
 
       <SourceList
@@ -811,7 +806,7 @@ export default function TFSACalculator() {
         sources={tfsaOfficialSources}
       />
 
-      <FAQ includeSchema={false} items={TFSA_FAQS} />
+      <FAQ persistAnswers includeSchema={false} items={TFSA_FAQS} />
     </main>
   );
 }
