@@ -80,7 +80,7 @@ export default function Methodology() {
             <DecisionFramework
               eyebrow="Platform framework"
               title="The decision flow behind the calculators"
-              intro="A premium finance tool should not simply output a number. It should show the tradeoff, the Canadian rule, the warning, and the next path."
+              intro="A premium finance tool should not simply output a number. It should explain the tradeoff, calculate the financial impact, explain applicable rules and risks, and identify possible next steps."
             />
 
             <div id="decision-first" className="surface-card scroll-mt-24 p-6 md:p-8">
