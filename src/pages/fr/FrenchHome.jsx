@@ -30,6 +30,7 @@ export default function FrenchHome(){
    <p className="eft-eyebrow">Repères nationaux pour 2026 et 2027</p>
    <h2 className="mt-2 text-3xl font-bold text-primary dark:text-white">Comprendre les plafonds de cotisation</h2>
    <p className="mt-3 max-w-3xl text-sm leading-7 text-slate-600 dark:text-slate-300">Ces plafonds publiés ne représentent pas nécessairement vos droits personnels. Consultez votre historique et les renseignements de l'Agence du revenu du Canada (ARC) avant de cotiser.</p>
+   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">Plafonds CELI et REER vérifiés le 10 décembre 2026 : <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html?lang=fr" className="underline">références de l’ARC</a>. <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html?lang=fr" className="underline">Règles du CELIAPP</a> vérifiées à la même date.</p>
    <div className="mt-6 grid gap-4 sm:grid-cols-3">
     {[
      {label:"Plafond annuel du CELI en 2026",value:REGISTERED_ACCOUNT_LIMITS.tfsaAnnualLimit,note:"Les droits personnels dépendent notamment de votre historique."},
@@ -56,6 +57,7 @@ export default function FrenchHome(){
   </section>
   <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
    <h2 className="text-2xl font-bold text-primary dark:text-white">Utiliser ces estimations de façon responsable</h2>
+   <p className="mt-3 text-sm leading-7 text-slate-700 dark:text-slate-300">Comprendre le compromis financier, calculer les conséquences financières, expliquer les règles et les risques applicables, puis déterminer les prochaines étapes possibles.</p>
    <div className="mt-4 grid gap-6 text-sm leading-7 text-slate-700 dark:text-slate-300 md:grid-cols-2">
     <p>Une simulation hypothécaire peut montrer l'effet du taux et de la mise de fonds sur le paiement. Cependant, elle ne confirme pas votre admissibilité au crédit, votre capacité d'emprunt ni l'ensemble des dépenses d'achat.</p>
     <p>Pour le CELI, le REER et le CELIAPP, les limites nationales ne remplacent pas vos droits individuels. Au Québec, les frais municipaux et certaines règles provinciales exigent une vérification particulière.</p>
