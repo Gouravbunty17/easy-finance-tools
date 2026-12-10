@@ -411,6 +411,7 @@ export default function Home() {
                   </SurfaceTrackedLink>
                 ))}
               </div>
+              <p className="mt-3 text-xs leading-5 text-slate-600"><a className="underline" href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html">2027 TFSA: $7,500</a> · <a className="underline" href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html">2027 RRSP dollar ceiling: $35,390</a>. CRA figures verified December 10, 2026. Effective January 1, 2027 for the TFSA; your personal room may differ.</p>
               <p className="mt-3 text-xs leading-5 text-slate-500">Illustrative planning preview only. Limits are not your personal contribution room; verify with CRA.</p>
             </div>
           </div>
