@@ -21,3 +21,6 @@ ecc/
 
 # Never commit browser profiles, cookies, auth/session databases
 .codex/chrome-photo-profile*/
+
+# Machine-local agent settings (keep personal working copy outside version control)
+.claude/settings.local.json
