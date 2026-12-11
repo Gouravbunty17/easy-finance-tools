@@ -811,20 +811,6 @@ export default function MortgageCalculator() {
             ctaLabel: 'fhsa_next',
           },
         ]}
-        referral={{
-          placement: 'mortgage_tool_next_steps',
-          badge: 'Optional next step',
-          title: 'Compare account options after the affordability check',
-          highlight: 'account options',
-          description: 'If the purchase is not immediate, compare FHSA, TFSA, and cash options for the down payment before stretching for the home today.',
-          details: 'Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.',
-          fitHeading: 'Why this may fit',
-          fitPoints: [
-            'Useful if you still need to grow the down payment before buying.',
-            'Works better after a real savings plan, not as a reason to rush into an account.',
-          ],
-          buttonLabel: 'Review provider details',
-        }}
       />
 
       <FAQ items={MORTGAGE_FAQS} />

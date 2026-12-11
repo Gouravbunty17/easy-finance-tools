@@ -6,7 +6,7 @@ import ArticleSchema from '../../components/ArticleSchema';
 import FAQSchema from '../../components/FAQSchema';
 import MethodologyPanel from '../../components/MethodologyPanel';
 import ReferenceSection from '../../components/ReferenceSection';
-import ReferralSection from '../../components/ReferralSection';
+import SponsoredBanner from '../../components/SponsoredBanner';
 import ToolByline from '../../components/ToolByline';
 import TrackedLink from '../../components/TrackedLink';
 import {
@@ -336,24 +336,7 @@ export default function FiveHundredMonthDividendCanada() {
           </div>
         </section>
 
-        <div className="mt-8">
-          <ReferralSection
-            placement="500_month_dividend_article"
-            badge="Useful next step"
-            title="Open a simple account for your dividend ETF plan"
-            highlight="dividend ETF plan"
-            description="If the calculator and examples helped you settle on a realistic ETF income path, opening a low-friction investing account can be a reasonable next step after you compare the account type first."
-            fitHeading="When this CTA makes sense"
-            fitPoints={[
-              'You already know the income target fits your overall investing plan.',
-              'You have compared the TFSA, RRSP, and FHSA tradeoffs for the same cash.',
-              'You want a simple place to buy and hold Canadian ETFs with recurring contributions.',
-            ]}
-            details="Use the referral code at signup | Compare account features and fees before deciding"
-            disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the examples, assumptions, or internal links on this page."
-            buttonLabel="Open an investing account with Wealthsimple"
-          />
-        </div>
+        <SponsoredBanner />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">FAQ</p>

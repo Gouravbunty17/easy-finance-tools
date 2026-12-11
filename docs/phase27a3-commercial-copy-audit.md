@@ -241,3 +241,292 @@ After:
 ~~~text
 <SponsoredBanner />
 ~~~
+
+## Legacy referral placements (disabled or removed)
+
+### src/pages/blog/tfsa-vs-rrsp-canada-2026.jsx
+
+Before:
+~~~text
+
+          referral={{
+            label: 'Useful next step',
+            title: 'Open a TFSA or RRSP with Wealthsimple only after the account choice is clear',
+            description: 'If you already know which account should get the next contribution, a simple platform can be a reasonable next step. The account comparison still comes first.',
+            code: '[legacy code redacted]',
+            href: 'https://www.wealthsimple.com/en-ca',
+            body: 'When this CTA makes sense',
+            bullets: [
+              'You already know whether the TFSA or RRSP should get the next dollar.',
+              'You want a simple way to hold cash or ETFs in a registered account.',
+              'You have already checked room, income context, and the role of the FHSA before opening anything.',
+            ],
+            disclosure: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
+            slug: 'tfsa',
+          }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/blog/fhsa-vs-rrsp-down-payment-canada-2026.jsx
+
+Before:
+~~~text
+
+          referral={{
+            label: 'Useful next step',
+            title: 'Open an FHSA with Wealthsimple only after the account choice is clear',
+            description: 'If the FHSA still looks like the right first account after you compare it with RRSP and TFSA alternatives, a simple investing platform can be a reasonable next step.',
+            code: '[legacy code redacted]',
+            href: 'https://www.wealthsimple.com/en-ca',
+            body: 'When this CTA makes sense',
+            bullets: [
+              'You already know the FHSA should get the next contribution.',
+              'You want a simple way to hold cash or ETFs inside the account.',
+              'You have already checked room, eligibility, and the purchase timeline before opening the account.',
+            ],
+            disclosure: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
+            slug: 'fhsa',
+          }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/blog/fhsa-calculator-canada-2026.jsx
+
+Before:
+~~~text
+
+          referral={{
+            placement: 'fhsa_master_guide',
+            badge: 'Useful next step',
+            title: 'Open an FHSA with Wealthsimple after the account decision is clear',
+            highlight: 'FHSA',
+            description: 'If the FHSA still looks like the right account after you compare it with TFSA and RRSP alternatives, opening a simple investing account can be a reasonable next step.',
+            fitHeading: 'When this CTA makes sense',
+            fitPoints: [
+              'You already know the FHSA should get the next contribution.',
+              'You want a simple way to hold cash, ETFs, or a conservative home-savings mix inside the account.',
+              'You have already checked eligibility, room, and the home-purchase timeline before opening the account.',
+            ],
+            details: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
+            disclosure: 'Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the account comparisons, examples, or rule explanations on this page.',
+            buttonLabel: 'Review provider details',
+          }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/blog/how-to-start-investing-canada-2026.jsx
+
+Before:
+~~~text
+
+          referral={{
+            placement: 'how_to_start_investing_canada_2026',
+            badge: 'Useful next step',
+            title: 'Open a simple investing account after the account choice is clear',
+            highlight: 'investing account',
+            description: 'If this guide helped you settle on a TFSA or RRSP path, a low-friction brokerage can be a reasonable next step after the strategy is decided.',
+            fitHeading: 'When this CTA makes sense',
+            fitPoints: [
+              'You already know which account should come first.',
+              'You want a simple way to buy and hold broad ETFs with recurring contributions.',
+              'You have already compared TFSA, RRSP, and FHSA tradeoffs instead of opening an account blindly.',
+            ],
+            details: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
+            disclosure: 'Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the beginner guidance, account comparisons, or educational framing on this page.',
+            buttonLabel: 'Open an account with Wealthsimple',
+          }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/tools/MortgageCalculator.jsx
+
+Before:
+~~~text
+
+        referral={{
+          placement: 'mortgage_tool_next_steps',
+          badge: 'Optional next step',
+          title: 'Compare account options after the affordability check',
+          highlight: 'account options',
+          description: 'If the purchase is not immediate, compare FHSA, TFSA, and cash options for the down payment before stretching for the home today.',
+          details: 'Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.',
+          fitHeading: 'Why this may fit',
+          fitPoints: [
+            'Useful if you still need to grow the down payment before buying.',
+            'Works better after a real savings plan, not as a reason to rush into an account.',
+          ],
+          buttonLabel: 'Review provider details',
+        }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/tools/RRSPCalculator.jsx
+
+Before:
+~~~text
+
+        referral={{
+          placement: 'rrsp_decision_page',
+          badge: 'Logical next step',
+          title: 'Compare platform details after reviewing RRSP assumptions',
+          highlight: 'RRSP',
+          description: 'If the RRSP still looks like the right home for the next contribution, compare Canadian platform features only after deduction room, refund use, and withdrawal tradeoffs are clear.',
+          fitHeading: 'Why this placement makes sense here',
+          fitPoints: [
+            'You have compared the RRSP against TFSA and FHSA alternatives for this contribution.',
+            'You want to compare fees, account features, and available investment options.',
+            'You have already checked deduction room and decided what the refund should do next.',
+          ],
+          details: 'Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.',
+          disclosure: 'Affiliate disclosure: We may earn a referral bonus if you use this code. That does not change the RRSP assumptions, refund discussion, or account-comparison guidance on this page.',
+          buttonLabel: 'Review provider details',
+        }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/tools/CompoundInterestCalculator.jsx
+
+Before:
+~~~text
+
+        referral={{
+          placement: "compound_interest_calculator_referral",
+          badge: "Optional next step",
+          title: "Compare platform details after the growth plan is clear",
+          highlight: "platform details",
+          description:
+            "If the contribution plan looks realistic, compare account types, fees, and platform features before choosing where contributions will go.",
+          fitHeading: "Why this may fit after the growth plan",
+          fitPoints: [
+            "You want to compare recurring contribution workflows and fees.",
+            "Your plan is long-term investing, not frequent trading.",
+            "You have already checked whether the TFSA or RRSP should be the account wrapper.",
+          ],
+          details: "Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.",
+          disclosure:
+            "Affiliate disclosure: We may earn a referral bonus if you use this code. That does not change how we explain compounding, fee drag, or account comparisons.",
+          buttonLabel: "Review provider details",
+        }}
+~~~
+After:
+~~~text
+[removed; existing educational next-step links retained]
+~~~
+
+### src/pages/blog/500-month-dividend-canada.jsx
+
+Before:
+~~~text
+import ReferralSection from '../../components/ReferralSection';
+~~~
+After:
+~~~text
+import SponsoredBanner from '../../components/SponsoredBanner';
+~~~
+
+### src/pages/blog/500-month-dividend-canada.jsx
+
+Before:
+~~~text
+<div className="mt-8">
+          <ReferralSection
+            placement="500_month_dividend_article"
+            badge="Useful next step"
+            title="Open a simple account for your dividend ETF plan"
+            highlight="dividend ETF plan"
+            description="If the calculator and examples helped you settle on a realistic ETF income path, opening a low-friction investing account can be a reasonable next step after you compare the account type first."
+            fitHeading="When this CTA makes sense"
+            fitPoints={[
+              'You already know the income target fits your overall investing plan.',
+              'You have compared the TFSA, RRSP, and FHSA tradeoffs for the same cash.',
+              'You want a simple place to buy and hold Canadian ETFs with recurring contributions.',
+            ]}
+            details="Use the referral code at signup | Compare account features and fees before deciding"
+            disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the examples, assumptions, or internal links on this page."
+            buttonLabel="Open an investing account with Wealthsimple"
+          />
+        </div>
+~~~
+After:
+~~~text
+<SponsoredBanner />
+~~~
+
+### src/pages/blog/500-month-tfsa-income-canada.jsx
+
+Before:
+~~~text
+import ReferralSection from '../../components/ReferralSection';
+~~~
+After:
+~~~text
+import SponsoredBanner from '../../components/SponsoredBanner';
+~~~
+
+### src/pages/blog/500-month-tfsa-income-canada.jsx
+
+Before:
+~~~text
+<div className="mt-8"><ReferralSection placement="500_month_tfsa_income_article" badge="Optional next step" title="Open an investing account only after the strategy makes sense" highlight="after the strategy makes sense" description="If you have checked your TFSA room and understand the difference between yield and total return, a simple investing account can help you buy ETFs and reinvest distributions." fitHeading="When this CTA makes sense" fitPoints={['You have verified your TFSA contribution room using your own records.', 'You understand that high yield can come with price risk or distribution risk.', 'You have run a calculator scenario before choosing an ETF or account contribution plan.']} details="Use the referral code at signup | Compare platform features and fees before deciding" disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the analysis, examples, or internal links in this article." buttonLabel="Open an investing account with Wealthsimple" /></div>
+~~~
+After:
+~~~text
+<SponsoredBanner />
+~~~
+
+### src/pages/blog/tfsa-passive-income-canada-2026.jsx
+
+Before:
+~~~text
+import ReferralSection from '../../components/ReferralSection';
+~~~
+After:
+~~~text
+import SponsoredBanner from '../../components/SponsoredBanner';
+~~~
+
+### src/pages/blog/tfsa-passive-income-canada-2026.jsx
+
+Before:
+~~~text
+<div className="mt-8">
+          <ReferralSection
+            placement="tfsa_passive_income_article"
+            badge="Optional next step"
+            title="Open a simple investing account only after you understand the strategy"
+            highlight="after you understand the strategy"
+            description="If you have confirmed your TFSA room and decided that an income strategy fits your goals, a low-friction investing account can help you buy ETFs and reinvest distributions."
+            fitHeading="When this CTA makes sense"
+            fitPoints={[
+              'You understand the difference between yield and total return.',
+              'You have checked your TFSA contribution room before depositing.',
+              'You are comparing ETFs based on risk, fees, diversification, and income quality, not yield alone.',
+            ]}
+            details="Use the referral code at signup | Compare features and fees before deciding"
+            disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the analysis or examples in this article."
+            buttonLabel="Open an investing account with Wealthsimple"
+          />
+        </div>
+~~~
+After:
+~~~text
+<SponsoredBanner />
+~~~

@@ -880,22 +880,6 @@ export default function RRSPCalculator() {
             ctaLabel: 'open_fhsa_calculator',
           },
         ]}
-        referral={{
-          placement: 'rrsp_decision_page',
-          badge: 'Logical next step',
-          title: 'Compare platform details after reviewing RRSP assumptions',
-          highlight: 'RRSP',
-          description: 'If the RRSP still looks like the right home for the next contribution, compare Canadian platform features only after deduction room, refund use, and withdrawal tradeoffs are clear.',
-          fitHeading: 'Why this placement makes sense here',
-          fitPoints: [
-            'You have compared the RRSP against TFSA and FHSA alternatives for this contribution.',
-            'You want to compare fees, account features, and available investment options.',
-            'You have already checked deduction room and decided what the refund should do next.',
-          ],
-          details: 'Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.',
-          disclosure: 'Affiliate disclosure: We may earn a referral bonus if you use this code. That does not change the RRSP assumptions, refund discussion, or account-comparison guidance on this page.',
-          buttonLabel: 'Review provider details',
-        }}
       />
 
       <FAQ persistAnswers includeSchema={false} items={RRSP_FAQS} />

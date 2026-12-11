@@ -484,21 +484,6 @@ export default function FHSAvsRRSPDownPaymentCanada2026() {
               ctaLabel: 'open_dividend_article_from_fhsa_vs_rrsp',
             },
           ]}
-          referral={{
-            label: 'Useful next step',
-            title: 'Open an FHSA with Wealthsimple only after the account choice is clear',
-            description: 'If the FHSA still looks like the right first account after you compare it with RRSP and TFSA alternatives, a simple investing platform can be a reasonable next step.',
-            code: 'R8F7ZW',
-            href: 'https://www.wealthsimple.com/en-ca',
-            body: 'When this CTA makes sense',
-            bullets: [
-              'You already know the FHSA should get the next contribution.',
-              'You want a simple way to hold cash or ETFs inside the account.',
-              'You have already checked room, eligibility, and the purchase timeline before opening the account.',
-            ],
-            disclosure: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
-            slug: 'fhsa',
-          }}
         />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">

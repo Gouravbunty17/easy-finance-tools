@@ -358,22 +358,6 @@ export default function HowToStartInvestingCanada2026() {
               destinationType: 'tool',
             },
           ]}
-          referral={{
-            placement: 'how_to_start_investing_canada_2026',
-            badge: 'Useful next step',
-            title: 'Open a simple investing account after the account choice is clear',
-            highlight: 'investing account',
-            description: 'If this guide helped you settle on a TFSA or RRSP path, a low-friction brokerage can be a reasonable next step after the strategy is decided.',
-            fitHeading: 'When this CTA makes sense',
-            fitPoints: [
-              'You already know which account should come first.',
-              'You want a simple way to buy and hold broad ETFs with recurring contributions.',
-              'You have already compared TFSA, RRSP, and FHSA tradeoffs instead of opening an account blindly.',
-            ],
-            details: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
-            disclosure: 'Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the beginner guidance, account comparisons, or educational framing on this page.',
-            buttonLabel: 'Open an account with Wealthsimple',
-          }}
         />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">

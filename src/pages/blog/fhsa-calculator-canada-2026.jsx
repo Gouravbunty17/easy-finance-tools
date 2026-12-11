@@ -523,22 +523,6 @@ export default function FHSACalculatorCanada2026() {
               destinationType: 'tool',
             },
           ]}
-          referral={{
-            placement: 'fhsa_master_guide',
-            badge: 'Useful next step',
-            title: 'Open an FHSA with Wealthsimple after the account decision is clear',
-            highlight: 'FHSA',
-            description: 'If the FHSA still looks like the right account after you compare it with TFSA and RRSP alternatives, opening a simple investing account can be a reasonable next step.',
-            fitHeading: 'When this CTA makes sense',
-            fitPoints: [
-              'You already know the FHSA should get the next contribution.',
-              'You want a simple way to hold cash, ETFs, or a conservative home-savings mix inside the account.',
-              'You have already checked eligibility, room, and the home-purchase timeline before opening the account.',
-            ],
-            details: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
-            disclosure: 'Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the account comparisons, examples, or rule explanations on this page.',
-            buttonLabel: 'Review provider details',
-          }}
         />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">

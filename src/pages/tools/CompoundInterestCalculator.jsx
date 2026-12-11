@@ -698,24 +698,6 @@ export default function CompoundInterestCalculator() {
             ctaLabel: "open_savings_goal_calculator",
           },
         ]}
-        referral={{
-          placement: "compound_interest_calculator_referral",
-          badge: "Optional next step",
-          title: "Compare platform details after the growth plan is clear",
-          highlight: "platform details",
-          description:
-            "If the contribution plan looks realistic, compare account types, fees, and platform features before choosing where contributions will go.",
-          fitHeading: "Why this may fit after the growth plan",
-          fitPoints: [
-            "You want to compare recurring contribution workflows and fees.",
-            "Your plan is long-term investing, not frequent trading.",
-            "You have already checked whether the TFSA or RRSP should be the account wrapper.",
-          ],
-          details: "Provider terms, promotions, eligibility, and fees can change. Verify details with the provider before opening or funding an account.",
-          disclosure:
-            "Affiliate disclosure: We may earn a referral bonus if you use this code. That does not change how we explain compounding, fee drag, or account comparisons.",
-          buttonLabel: "Review provider details",
-        }}
       />
 
       <section className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900/60">
