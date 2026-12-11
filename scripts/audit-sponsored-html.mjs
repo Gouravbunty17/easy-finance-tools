@@ -49,11 +49,14 @@ export async function auditDist(dir="dist") {
   const files=await walk(dir);
   if (!files.length) throw Error("No prerendered HTML found");
   const errors=[];
+  const foundRoutes=new Set();
   for(const file of files){
     const route="/"+path.relative(dir,file).replaceAll(path.sep,"/").replace(/(?:^|\/)index\.html$/,"").replace(/\.html$/,"");
+    foundRoutes.add(route);
     const html=await fs.readFile(file,"utf8");
     for(const error of auditSponsoredHtml(html,route,SPONSORED_BANNER_ENABLED,APPROVED_OFFER.affiliateUrl))errors.push({route,error});
   }
+  for(const route of SPONSORED_GUIDES)if(!foundRoutes.has(route))errors.push({route,error:"Expected guide missing from prerendered HTML"});
   console.log("Sponsored HTML audit:",files.length,"files; flag",SPONSORED_BANNER_ENABLED?"ON":"OFF","; failures",errors.length);
   if(errors.length)throw Error(JSON.stringify(errors,null,2));
 }
