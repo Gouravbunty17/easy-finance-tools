@@ -1,3 +1,4 @@
+import { PUBLICATION_NOTICE } from "../config/sponsoredOffers.mjs";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -306,7 +307,7 @@ function HomepageAccountFramework() {
             <section aria-labelledby="founder-skepticism-heading">
               <h3 id="founder-skepticism-heading" className="text-2xl font-bold text-primary dark:text-accent">Who runs this, and why you should be skeptical</h3>
               <p className="mt-4 text-base leading-8 text-slate-700 dark:text-slate-300">
-                EasyFinanceTools is independently built and maintained by Gourav Kumar, a programmer based in the Greater Toronto Area (GTA), Canada, with a strong interest in investing and financial education. Gourav is not a licensed financial advisor, accountant, or tax professional. It is not owned by a bank, brokerage, or investment fund. That independence is the point: the site does not earn a commission merely because one registered account is presented as more suitable than another. But it also means users should treat every calculator and guide as a framework to verify, not a final answer. Where the site earns referral fees, those relationships are clearly disclosed and should not change the account or strategy conclusions presented. For decisions involving significant money, users should consider consulting a qualified professional who can assess their complete circumstances.
+                EasyFinanceTools is independently built and maintained by Gourav Kumar, a programmer based in the Greater Toronto Area (GTA), Canada, with a strong interest in investing and financial education. Gourav is not a licensed financial advisor, accountant, or tax professional. It is not owned by a bank, brokerage, or investment fund. Account selection and strategy conclusions must not depend on compensation. Users should treat every calculator and guide as a framework to verify, not a final answer. For decisions involving significant money, users should consider consulting a qualified professional who can assess their complete circumstances.
               </p>
               <p className="mt-4 text-base leading-8 text-slate-700 dark:text-slate-300">
                 If you&apos;re ready to apply these ideas, start with the calculator that matches your decision.
@@ -509,8 +510,8 @@ export default function Home() {
 
       <div className="mx-auto max-w-6xl px-4 py-8"><PageDisclaimer /></div>
       <section className="mx-auto max-w-6xl px-4 pb-12">
-        <AffiliateDisclosureBox title="Editorial independence and future partnerships"
-          body="If verified paid referral partnerships are added, links will be clearly disclosed. No paid referral offer is currently featured here; educational tool ordering and assumptions do not depend on commissions.">
+        <AffiliateDisclosureBox title="Editorial standards and commercial disclosures"
+          body={PUBLICATION_NOTICE.en}>
           <SurfaceTrackedLink to="/affiliate-disclosure" eventName="homepage_trust_click"
             ctaLabel="affiliate_disclosure" trackingParams={{section:'partner_transparency',destination_type:'page'}}
             className="inline-flex min-h-11 items-center rounded-xl border border-amber-300 bg-white px-4 py-2 text-sm font-bold text-primary dark:bg-slate-900 dark:text-amber-100">

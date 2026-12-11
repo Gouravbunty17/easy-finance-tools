@@ -17,7 +17,7 @@ const standards = [
   },
   {
     title: "Clear monetization disclosure",
-    body: "If a page includes referral links, affiliate links, or sponsor relationships, the disclosure should appear on that page in plain language before the recommendation area.",
+    body: "Paid offers require documented approval and a plain-language disclosure before the link, after the educational content. Calculator pages do not display paid offers.",
   },
 ];
 
@@ -137,7 +137,7 @@ export default function EditorialStandards() {
                   AI tools may be used to draft, reorganize, or summarize educational content, but the site should not publish invented credentials, fake reviews, fabricated traffic numbers, or unsupported claims. AI-assisted content is reviewed for Canadian context, source alignment, tone, and obvious calculation errors before publishing.
                 </p>
                 <p>
-                  Affiliate independence is required. Referral compensation cannot decide calculator formulas, methodology notes, source selection, or whether risks and limitations are shown.
+                  Editorial decisions must not depend on compensation. Calculator formulas, methodology notes, source selection, risks and limitations remain governed by educational evidence.
                 </p>
               </div>
             </div>

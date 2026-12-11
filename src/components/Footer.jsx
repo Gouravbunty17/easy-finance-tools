@@ -37,6 +37,7 @@ export default function Footer() {
             <Link to="/tools" hrefLang="en-CA" className="hover:text-white hover:underline">Autres outils (anglais)</Link>
             <Link to="/methodology" hrefLang="en-CA" className="hover:text-white hover:underline">Méthodologie (anglais)</Link>
             <Link to="/privacy" hrefLang="en-CA" className="hover:text-white hover:underline">Confidentialité (anglais)</Link>
+            <Link to="/affiliate-disclosure#fr" className="hover:text-white hover:underline">Divulgation des liens d’affiliation</Link>
             <Link to="/disclaimer" hrefLang="en-CA" className="hover:text-white hover:underline">Avis juridique (anglais)</Link>
           </nav>
         </div>

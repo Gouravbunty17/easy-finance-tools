@@ -1,6 +1,6 @@
 import React from 'react';
 import SurfaceTrackedLink from './SurfaceTrackedLink';
-import ReferralSection from './ReferralSection';
+import SponsoredBanner from './SponsoredBanner';
 
 export default function ActionableNextSteps({
   toolName,
@@ -9,7 +9,6 @@ export default function ActionableNextSteps({
   meaning,
   steps = [],
   actions = [],
-  referral,
 }) {
   return (
     <section className="mt-10 rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900/60">
@@ -65,7 +64,7 @@ export default function ActionableNextSteps({
         </div>
       ) : null}
 
-      {referral ? <ReferralSection {...referral} /> : null}
+      <SponsoredBanner />
     </section>
   );
 }

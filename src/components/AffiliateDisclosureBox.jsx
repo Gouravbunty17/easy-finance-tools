@@ -1,3 +1,4 @@
+import { PUBLICATION_NOTICE } from "../config/sponsoredOffers.mjs";
 import React from "react";
 
 function InformationCircleIcon({ className = "", ...props }) {
@@ -21,7 +22,7 @@ function InformationCircleIcon({ className = "", ...props }) {
 
 export default function AffiliateDisclosureBox({
   title = "Affiliate disclosure",
-  body = "Some pages may include referral links. A referral relationship should never change the calculator assumptions, educational examples, source references, or order of decision-making.",
+  body = PUBLICATION_NOTICE.en,
   children,
   className = "",
 }) {

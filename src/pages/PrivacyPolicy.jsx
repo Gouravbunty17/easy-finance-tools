@@ -78,6 +78,7 @@ export default function PrivacyPolicy() {
         </p>
 
         <h2>4. Third-party services we use</h2>
+        <p>Sponsored banner links do not load partner scripts, pixels or cookies on this site. The destination provider’s privacy policy applies after you follow an external link. Read the <Link to="/affiliate-disclosure" className="underline">Affiliate disclosure</Link>.</p>
         <p>The Site relies on the following providers:</p>
         <ul>
           <li>
