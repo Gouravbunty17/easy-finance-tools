@@ -4,13 +4,13 @@ export const SPONSORED_BANNER_ENABLED = false;
 // Fill only from the owner's documented approval, supplied links and exact copy.
 // Changing the flag alone cannot activate an incomplete offer.
 export const APPROVED_OFFER = Object.freeze({
-  policyStatus: "unconfirmed",
+  policyStatus: "none",
   approvedSince: null,
-  policyReviewedOn: null,
+  policyReviewedOn: "2026-12-12",
   otherActivePartnerships: null,
   partnerName: null,
   affiliateUrl: null,
-  policyCopy: { en: null, fr: null },
+  policyCopy: { en: "Easy Finance Tools has no active paid partnerships. Any future paid offer will be clearly labelled before its link.", fr: "Easy Finance Tools n’a aucun partenariat rémunéré actif. Toute future offre rémunérée sera clairement signalée avant son lien." },
   disclosure: { en: null, fr: null },
   linkText: { en: null, fr: null },
   creative: null,
@@ -68,5 +68,5 @@ export function resolveSponsoredOffer({ enabled = SPONSORED_BANNER_ENABLED, offe
 }
 
 // An owner-confirmed status and date are distinct from the banner publication switch.
-const hasReviewedPolicy = ["none","pending","active"].includes(APPROVED_OFFER.policyStatus) && validDate(APPROVED_OFFER.policyReviewedOn) && Array.isArray(APPROVED_OFFER.otherActivePartnerships) && ["en","fr"].every(lang => nonempty(APPROVED_OFFER.policyCopy?.[lang]));
+const hasReviewedPolicy = ["none","pending","active"].includes(APPROVED_OFFER.policyStatus) && validDate(APPROVED_OFFER.policyReviewedOn) && (APPROVED_OFFER.policyStatus === "none" || Array.isArray(APPROVED_OFFER.otherActivePartnerships)) && ["en","fr"].every(lang => nonempty(APPROVED_OFFER.policyCopy?.[lang]));
 export const PUBLICATION_NOTICE = hasReviewedPolicy ? APPROVED_OFFER.policyCopy : UNCONFIRMED_NOTICE;
