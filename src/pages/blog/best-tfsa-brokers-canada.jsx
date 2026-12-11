@@ -1,15 +1,14 @@
+import { PUBLICATION_NOTICE } from "../../config/sponsoredOffers.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/SEO";
 import BlogHero from "../../components/BlogHero";
 import MethodologyPanel from "../../components/MethodologyPanel";
 import TrackedLink from "../../components/TrackedLink";
-import OutboundTrackedLink from "../../components/OutboundTrackedLink";
 import TLDRBox from "../../components/TLDRBox";
 import FAQSchema from "../../components/FAQSchema";
 import ArticleSchema from "../../components/ArticleSchema";
 
-const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
 
 const brokers = [
   {
@@ -164,7 +163,7 @@ export default function BestTFSABrokersCanada() {
         <article className="prose prose-lg max-w-none prose-neutral dark:prose-invert">
           <div className="not-prose mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 dark:border-amber-800 dark:bg-amber-900/20">
             <p className="text-sm text-amber-800 dark:text-amber-300">
-              <strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Referral links do not decide the ranking order, and some pages on the site may recommend options that have no affiliate relationship at all.
+              <strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
             </p>
           </div>
 
@@ -261,16 +260,7 @@ export default function BestTFSABrokersCanada() {
           </ul>
 
           <div className="not-prose my-6 flex flex-wrap gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-800 dark:bg-blue-900/20">
-            <OutboundTrackedLink
-              href={WEALTHSIMPLE_REFERRAL_URL}
-              offerName="wealthsimple"
-              trackingParams={{ placement: "best_tfsa_brokers", cta_label: "see_wealthsimple_bonus" }}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
-            >
-              See Wealthsimple bonus
-            </OutboundTrackedLink>
+            <a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
             <TrackedLink
               articleSlug="best-tfsa-brokers-canada"
               ctaLabel="compare_wealthsimple_vs_questrade"
@@ -280,7 +270,7 @@ export default function BestTFSABrokersCanada() {
               Wealthsimple vs Questrade
             </TrackedLink>
             <p className="w-full text-xs text-gray-600 dark:text-gray-400">
-              Bonus links are optional. If a provider fits your plan but has no promotion, the editorial ranking does not change.
+              Provider promotions do not determine editorial rankings.
             </p>
           </div>
 
@@ -452,7 +442,7 @@ export default function BestTFSABrokersCanada() {
               { label: "Methodology and Sources", href: "https://easyfinancetools.com/methodology" },
               { label: "Terms and Disclaimer", href: "https://easyfinancetools.com/terms" },
             ]}
-            note="If affiliate links are added later, disclosure should stay visible near the top of the page and beside recommendation sections."
+            note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
           />
 
           <div className="not-prose mt-8 grid gap-4 md:grid-cols-3">

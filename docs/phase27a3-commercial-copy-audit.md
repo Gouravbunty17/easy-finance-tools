@@ -530,3 +530,370 @@ After:
 ~~~text
 <SponsoredBanner />
 ~~~
+
+## Comparison-guide changes
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+import OutboundTrackedLink from "../../components/OutboundTrackedLink";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+<strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Referral links do not decide the ranking order, and some pages on the site may recommend options that have no affiliate relationship at all.
+~~~
+After:
+~~~text
+<strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
+~~~
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+<OutboundTrackedLink
+              href={WEALTHSIMPLE_REFERRAL_URL}
+              offerName="wealthsimple"
+              trackingParams={{ placement: "best_tfsa_brokers", cta_label: "see_wealthsimple_bonus" }}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
+            >
+              See Wealthsimple bonus
+            </OutboundTrackedLink>
+~~~
+After:
+~~~text
+<a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
+~~~
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+note="If affiliate links are added later, disclosure should stay visible near the top of the page and beside recommendation sections."
+~~~
+After:
+~~~text
+note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
+~~~
+
+### src/pages/blog/best-tfsa-brokers-canada.jsx
+
+Before:
+~~~text
+Bonus links are optional. If a provider fits your plan but has no promotion, the editorial ranking does not change.
+~~~
+After:
+~~~text
+Provider promotions do not determine editorial rankings.
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+import OutboundTrackedLink from "../../components/OutboundTrackedLink";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+<strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Promotions do not determine the ranking order, and readers should still confirm the latest pricing, account features, and transfer rules directly with the provider.
+~~~
+After:
+~~~text
+<strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+<OutboundTrackedLink
+              href={WEALTHSIMPLE_REFERRAL_URL}
+              offerName="wealthsimple"
+              trackingParams={{ placement: "best_rrsp_accounts", cta_label: "see_wealthsimple_bonus" }}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
+            >
+              See Wealthsimple bonus
+            </OutboundTrackedLink>
+~~~
+After:
+~~~text
+<a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+note="If affiliate links are added later, disclosure should remain visible near the top of the page and beside any recommendation modules."
+~~~
+After:
+~~~text
+note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
+~~~
+
+### src/pages/blog/best-rrsp-accounts-canada.jsx
+
+Before:
+~~~text
+Bonus links are optional. If a provider is the better fit for your RRSP plan but has no promotion, that does not lower its editorial standing.
+~~~
+After:
+~~~text
+Provider promotions do not determine editorial rankings.
+~~~
+
+### src/pages/blog/best-investing-apps-canada.jsx
+
+Before:
+~~~text
+import OutboundTrackedLink from "../../components/OutboundTrackedLink";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-investing-apps-canada.jsx
+
+Before:
+~~~text
+const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-investing-apps-canada.jsx
+
+Before:
+~~~text
+<strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Always confirm the latest pricing, account details, and app features directly with the provider.
+~~~
+After:
+~~~text
+<strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
+~~~
+
+### src/pages/blog/best-investing-apps-canada.jsx
+
+Before:
+~~~text
+<OutboundTrackedLink
+              href={WEALTHSIMPLE_REFERRAL_URL}
+              offerName="wealthsimple"
+              trackingParams={{ placement: "best_investing_apps", cta_label: "see_wealthsimple_bonus" }}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
+            >
+              See Wealthsimple bonus
+            </OutboundTrackedLink>
+~~~
+After:
+~~~text
+<a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
+~~~
+
+### src/pages/blog/best-investing-apps-canada.jsx
+
+Before:
+~~~text
+note="If affiliate links are added later, disclosure should remain visible near the top of the page and near recommendation areas."
+~~~
+After:
+~~~text
+note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+import OutboundTrackedLink from "../../components/OutboundTrackedLink";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+<strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Referral links do not determine the winner, and comparisons should still be checked against each provider&apos;s latest pricing and account terms.
+~~~
+After:
+~~~text
+<strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+<OutboundTrackedLink
+              href={WEALTHSIMPLE_REFERRAL_URL}
+              offerName="wealthsimple"
+              trackingParams={{ placement: "wealthsimple_vs_questrade", cta_label: "see_wealthsimple_bonus" }}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
+            >
+              See Wealthsimple bonus
+            </OutboundTrackedLink>
+~~~
+After:
+~~~text
+<a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+note="If affiliate or referral links are added later, disclosures should remain visible above the main recommendation areas."
+~~~
+After:
+~~~text
+note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
+~~~
+
+### src/pages/blog/wealthsimple-vs-questrade-canada.jsx
+
+Before:
+~~~text
+Bonus links are optional. A referral offer does not turn the weaker fit into the stronger editorial pick.
+~~~
+After:
+~~~text
+Provider promotions do not determine editorial rankings.
+~~~
+
+### src/pages/blog/best-dividend-investing-platforms-canada.jsx
+
+Before:
+~~~text
+import OutboundTrackedLink from "../../components/OutboundTrackedLink";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-dividend-investing-platforms-canada.jsx
+
+Before:
+~~~text
+const WEALTHSIMPLE_REFERRAL_URL = "https://www.wealthsimple.com/en-ca";
+
+~~~
+After:
+~~~text
+[removed]
+~~~
+
+### src/pages/blog/best-dividend-investing-platforms-canada.jsx
+
+Before:
+~~~text
+<strong>Affiliate disclosure:</strong> Some links on this page may become affiliate links. We may earn a commission if you sign up through them, at no extra cost to you. Always verify current fees, account features, and dividend-handling details with the provider before opening an account.
+~~~
+After:
+~~~text
+<strong>Commercial disclosures:</strong> {PUBLICATION_NOTICE.en} Compare provider fees, account features and terms independently. <a href="/affiliate-disclosure" className="underline">Affiliate disclosure</a>.
+~~~
+
+### src/pages/blog/best-dividend-investing-platforms-canada.jsx
+
+Before:
+~~~text
+<OutboundTrackedLink
+              href={WEALTHSIMPLE_REFERRAL_URL}
+              offerName="wealthsimple"
+              trackingParams={{ placement: "best_dividend_platforms", cta_label: "see_wealthsimple_bonus" }}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-block rounded-xl bg-primary px-5 py-3 text-sm font-bold text-white transition hover:bg-secondary"
+            >
+              See Wealthsimple bonus
+            </OutboundTrackedLink>
+~~~
+After:
+~~~text
+<a href="https://www.wealthsimple.com/en-ca" target="_blank" rel="noopener noreferrer" className="inline-block rounded-xl border border-slate-400 px-5 py-3 text-sm font-bold underline">View Wealthsimple’s public website</a>
+~~~
+
+### src/pages/blog/best-dividend-investing-platforms-canada.jsx
+
+Before:
+~~~text
+note="If affiliate links are added later, disclosure should remain visible near the top of the page and near recommendation areas."
+~~~
+After:
+~~~text
+note="Provider rankings and comparisons must not depend on compensation. Check the current provider terms independently."
+~~~
+
+Ordinary provider links and legitimate editorial brand comparisons remain. Privacy Commissioner and broker trading-commission references are not compensation statements about this site. Existing editorial standards about ranking neutrality and risk explanations remain unchanged where they assert requirements, not commercial status.
