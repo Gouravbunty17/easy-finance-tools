@@ -10,6 +10,7 @@ export const APPROVED_OFFER = Object.freeze({
   otherActivePartnerships: null,
   partnerName: null,
   affiliateUrl: null,
+  policyCopy: { en: null, fr: null },
   disclosure: { en: null, fr: null },
   linkText: { en: null, fr: null },
   creative: null,
@@ -25,7 +26,7 @@ export const SPONSORED_GUIDES = Object.freeze([
   "/blog/tfsa-passive-income-canada-2026",
 ]);
 
-export const PUBLICATION_NOTICE = Object.freeze({
+const UNCONFIRMED_NOTICE = Object.freeze({
   en: "Sponsored offers and referral codes are not displayed while commercial details are being verified. This publication status does not establish whether a commercial agreement exists.",
   fr: "Les offres commanditées et les codes de parrainage ne sont pas affichés pendant la vérification des renseignements commerciaux. Cet état de publication ne confirme ni n’exclut l’existence d’une entente commerciale.",
 });
@@ -46,7 +47,7 @@ export function approvedOfferIsValid(offer) {
     const url = new URL(offer.affiliateUrl);
     if (url.protocol !== "https:" || url.username || url.password) return false;
   } catch { return false; }
-  if (!["en","fr"].every(lang => nonempty(offer.disclosure?.[lang]) && nonempty(offer.linkText?.[lang]))) return false;
+  if (!["en","fr"].every(lang => nonempty(offer.policyCopy?.[lang]) && nonempty(offer.disclosure?.[lang]) && nonempty(offer.linkText?.[lang]))) return false;
   // Only approved, local, dimensioned image assets; no remote creative scripts.
   if (offer.creative !== null) {
     const c = offer.creative;
@@ -65,3 +66,7 @@ export function resolveSponsoredOffer({ enabled = SPONSORED_BANNER_ENABLED, offe
     creative: offer.creative && { ...offer.creative, alt: offer.creative.alt[lang] },
     policyHref: "/affiliate-disclosure" + (lang === "fr" ? "#fr" : "") };
 }
+
+// An owner-confirmed status and date are distinct from the banner publication switch.
+const hasReviewedPolicy = ["none","pending","active"].includes(APPROVED_OFFER.policyStatus) && validDate(APPROVED_OFFER.policyReviewedOn) && Array.isArray(APPROVED_OFFER.otherActivePartnerships) && ["en","fr"].every(lang => nonempty(APPROVED_OFFER.policyCopy?.[lang]));
+export const PUBLICATION_NOTICE = hasReviewedPolicy ? APPROVED_OFFER.policyCopy : UNCONFIRMED_NOTICE;

@@ -1,5 +1,6 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import { APPROVED_OFFER, SPONSORED_BANNER_ENABLED, SPONSORED_GUIDES, approvedOfferIsValid } from "../src/config/sponsoredOffers.mjs";
 
 export function auditSponsoredHtml(html, route, enabled, approvedHref) {
@@ -13,7 +14,9 @@ export function auditSponsoredHtml(html, route, enabled, approvedHref) {
       (!!approvedHref && href === approvedHref) ||
       (/^https?:\/\//i.test(href) && /(?:[?&](?:referral(?:_code)?|affiliate(?:_id)?|aff_id|ref|irclickid|clickid)=|\/(?:invite|referral)\/)/i.test(href));
   });
+  if (/If verified paid referral partnerships are added|where the site earns referral fees|Some links on this page may become affiliate links|We may earn a referral bonus if you|R8F7ZW/i.test(html)) errors.push("Legacy commercial copy or referral code");
   if (!enabled && (banners.length || paid.length)) errors.push("Paid markup while flag OFF");
+  if (enabled && SPONSORED_GUIDES.includes(route) && banners.length !== 1) errors.push("Approved guide does not contain exactly one banner");
   if (banners.length > 1) errors.push("More than one banner");
   if ((banners.length || paid.length) && !SPONSORED_GUIDES.includes(route)) errors.push("Paid markup outside allowlist");
   for (const {tag,index} of paid) {
@@ -54,4 +57,4 @@ export async function auditDist(dir="dist") {
   console.log("Sponsored HTML audit:",files.length,"files; flag",SPONSORED_BANNER_ENABLED?"ON":"OFF","; failures",errors.length);
   if(errors.length)throw Error(JSON.stringify(errors,null,2));
 }
-if(process.argv[1] && path.resolve(process.argv[1])===path.resolve(new URL(import.meta.url).pathname))await auditDist(process.argv[2]);
+if(process.argv[1] && path.resolve(process.argv[1])===path.resolve(fileURLToPath(import.meta.url)))await auditDist(process.argv[2]);

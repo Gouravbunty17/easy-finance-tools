@@ -52,6 +52,17 @@ jobs:
           path: reports/registered-followup/
           if-no-files-found: error
           retention-days: 14
+      - name: Verify isolated sponsored test build and capture bilingual screenshots
+        if: github.event_name == 'pull_request' && github.head_ref == 'phase27a3-sponsored-banner-gate'
+        run: npm run qa:sponsored
+      - name: Attach sponsored test evidence
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'phase27a3-sponsored-banner-gate'
+        uses: actions/upload-artifact@v4
+        with:
+          name: sponsored-test-only-evidence
+          path: reports/sponsored-test/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Exercise calculators in Chrome at mobile and desktop sizes
         run: npm run qa:browser
       - name: Attach usability screenshots

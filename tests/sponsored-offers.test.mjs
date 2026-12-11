@@ -4,13 +4,14 @@ import { APPROVED_OFFER, SPONSORED_BANNER_ENABLED, SPONSORED_GUIDES, PUBLICATION
 import { auditSponsoredHtml } from "../scripts/audit-sponsored-html.mjs";
 
 const route=SPONSORED_GUIDES[0];
-const fixture={policyStatus:"active",approvedSince:"2000-01-01",policyReviewedOn:"2000-01-02",otherActivePartnerships:[],partnerName:"TEST ONLY",affiliateUrl:"https://example.invalid/test",disclosure:{en:"TEST ONLY disclosure.",fr:"Divulgation TEST UNIQUEMENT."},linkText:{en:"TEST ONLY link",fr:"Lien TEST UNIQUEMENT"},creative:null};
+const fixture={policyStatus:"active",approvedSince:"2000-01-01",policyReviewedOn:"2000-01-02",otherActivePartnerships:[],partnerName:"TEST ONLY",policyCopy:{en:"TEST ONLY policy.",fr:"Politique TEST UNIQUEMENT."},affiliateUrl:"https://example.invalid/test",disclosure:{en:"TEST ONLY disclosure.",fr:"Divulgation TEST UNIQUEMENT."},linkText:{en:"TEST ONLY link",fr:"Lien TEST UNIQUEMENT"},creative:null};
 test("Production flag and incomplete offer fail closed",()=>{
   assert.equal(SPONSORED_BANNER_ENABLED,false);
   assert.equal(approvedOfferIsValid(APPROVED_OFFER),false);
   assert.equal(resolveSponsoredOffer({pathname:route}),null);
   assert.equal(resolveSponsoredOffer({enabled:true,pathname:route}),null);
   assert.equal(resolveSponsoredOffer({enabled:false,offer:fixture,pathname:route}),null);
+  assert.equal(resolveSponsoredOffer({enabled:true,offer:{...fixture,policyCopy:{en:"test"}},pathname:route}),null);
 });
 test("Only explicit guide paths, complete approval, and bilingual copy may resolve",()=>{
   for(const pathname of ["/","/about","/privacy","/methodology","/corrections","/editorial-standards","/affiliate-disclosure","/tools/rrsp-calculator","/fr/outils/calculateur-reer",route+"/extra"])

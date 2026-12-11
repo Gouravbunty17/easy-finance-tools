@@ -13,7 +13,7 @@ export default function AffiliateDisclosure() {
       />
 
       <h1 className="text-4xl font-bold text-primary dark:text-accent">Affiliate Disclosure</h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Commercial status awaiting owner confirmation</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{APPROVED_OFFER.policyReviewedOn ? "Commercial policy reviewed: " + APPROVED_OFFER.policyReviewedOn : "Commercial status awaiting owner confirmation"}</p>
 
       <div className="prose prose-lg prose-neutral mt-10 max-w-none dark:prose-invert">
         <p>{PUBLICATION_NOTICE.en}</p>
