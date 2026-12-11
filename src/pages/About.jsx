@@ -1,3 +1,4 @@
+import { PUBLICATION_NOTICE } from "../config/sponsoredOffers.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -256,7 +257,7 @@ export default function About() {
                   A calculator result should not stand alone. Each major tool explains what the number means, which assumptions drive it, where it can be wrong, and which official source or related guide helps verify the next step.
                 </p>
                 <p>
-                  The site may use contextual advertising and clearly disclosed referral relationships, but those relationships do not change calculator formulas, source selection, or educational conclusions.
+                  Calculator formulas, source selection and educational conclusions must not depend on compensation. {PUBLICATION_NOTICE.en} <Link to="/affiliate-disclosure" className="underline">Affiliate disclosure</Link>.
                 </p>
               </div>
             </div>

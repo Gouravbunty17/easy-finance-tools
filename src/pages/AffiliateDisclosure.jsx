@@ -1,3 +1,4 @@
+import { PUBLICATION_NOTICE, APPROVED_OFFER } from "../config/sponsoredOffers.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -12,31 +13,14 @@ export default function AffiliateDisclosure() {
       />
 
       <h1 className="text-4xl font-bold text-primary dark:text-accent">Affiliate Disclosure</h1>
-      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Last updated: April 28, 2026</p>
+      <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{APPROVED_OFFER.policyReviewedOn ? "Commercial policy reviewed: " + APPROVED_OFFER.policyReviewedOn : "Commercial status awaiting owner confirmation"}</p>
 
       <div className="prose prose-lg prose-neutral mt-10 max-w-none dark:prose-invert">
-        <p>
-          EasyFinanceTools is an independent Canadian finance education website. Some pages may include referral links,
-          promo-code boxes, or sponsored-style links to financial platforms. If you click one of those links or use a
-          referral code, we may earn compensation at no extra cost to you.
-        </p>
-        <p>
-          Current referral relationships may include Wealthsimple links or the Wealthsimple referral code R8F7ZW. Wealthsimple can change its promotions, eligibility rules, fees, and account terms, so verify details directly with the provider before opening or funding an account.
-        </p>
-
-        <h2>How affiliate relationships affect content</h2>
-        <p>
-          Affiliate relationships do not decide which calculators we build, how calculator math works, or whether a
-          guide explains risks and tradeoffs. A product can be mentioned because it is relevant to a Canadian money
-          decision, because readers commonly compare it, or because it fits the specific page context.
-        </p>
-
-        <h2>What we disclose on-page</h2>
-        <p>
-          When a page includes a referral callout, we aim to place a short disclosure near that callout. That disclosure
-          should explain that compensation may be earned and that the relationship does not change the educational
-          explanation, examples, or methodology on the page.
-        </p>
+        <p>{PUBLICATION_NOTICE.en}</p>
+        <p>Commercial policy review date: {APPROVED_OFFER.policyReviewedOn || "Awaiting owner confirmation"}.</p>
+        <h2>How we handle paid offers</h2>
+        <p>Paid offers require documented approval, the supplied link and approved wording. A visible sponsorship label and disclosure must precede the link. Offers belong only after the main educational content in approved investing guides, never in calculator inputs or results.</p>
+        <p>Compensation must not determine calculator formulas, source selection, account or provider rankings, risk explanations or editorial conclusions. Provider fees and account features should be checked independently.</p>
 
         <h2>What you should verify before acting</h2>
         <p>
@@ -66,6 +50,14 @@ export default function AffiliateDisclosure() {
           </Link>{" "}
           page so we can review it.
         </p>
+        <section id="fr" lang="fr" className="mt-10 scroll-mt-24 border-t border-slate-300 pt-6 dark:border-slate-600">
+          <h2>Divulgation des liens d’affiliation</h2>
+          <p>{PUBLICATION_NOTICE.fr}</p>
+          <p>Date de vérification de la politique commerciale : {APPROVED_OFFER.policyReviewedOn || "En attente de confirmation du propriétaire"}.</p>
+          <p>Une offre commanditée exige une approbation documentée, le lien fourni et un libellé approuvé. L’étiquette et la divulgation précèdent le lien. Les offres ne peuvent figurer qu’après le contenu éducatif principal de guides approuvés, jamais dans les champs ou les résultats des calculateurs.</p>
+          <p>La rémunération ne doit pas modifier les calculs, les sources, le classement des comptes ou des fournisseurs, les explications des risques ni les conclusions éditoriales. Vérifiez les frais et les conditions auprès du fournisseur.</p>
+          <p><Link to="/contact" className="underline">Nous contacter</Link> (anglais).</p>
+        </section>
       </div>
     </main>
   );

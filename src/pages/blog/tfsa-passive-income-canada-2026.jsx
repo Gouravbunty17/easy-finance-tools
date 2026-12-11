@@ -6,7 +6,7 @@ import ArticleSchema from '../../components/ArticleSchema';
 import FAQSchema from '../../components/FAQSchema';
 import MethodologyPanel from '../../components/MethodologyPanel';
 import ReferenceSection from '../../components/ReferenceSection';
-import ReferralSection from '../../components/ReferralSection';
+import SponsoredBanner from '../../components/SponsoredBanner';
 import ToolByline from '../../components/ToolByline';
 import TrackedLink from '../../components/TrackedLink';
 import { CONTENT_LAST_REVIEWED } from '../../config/financial';
@@ -320,24 +320,7 @@ export default function TFSAPassiveIncomeCanada2026() {
           note="This page is educational and should not be treated as personal investment, tax, or legal advice."
         />
 
-        <div className="mt-8">
-          <ReferralSection
-            placement="tfsa_passive_income_article"
-            badge="Optional next step"
-            title="Open a simple investing account only after you understand the strategy"
-            highlight="after you understand the strategy"
-            description="If you have confirmed your TFSA room and decided that an income strategy fits your goals, a low-friction investing account can help you buy ETFs and reinvest distributions."
-            fitHeading="When this CTA makes sense"
-            fitPoints={[
-              'You understand the difference between yield and total return.',
-              'You have checked your TFSA contribution room before depositing.',
-              'You are comparing ETFs based on risk, fees, diversification, and income quality, not yield alone.',
-            ]}
-            details="Use the referral code at signup | Compare features and fees before deciding"
-            disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the analysis or examples in this article."
-            buttonLabel="Open an investing account with Wealthsimple"
-          />
-        </div>
+        <SponsoredBanner />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">FAQ</p>

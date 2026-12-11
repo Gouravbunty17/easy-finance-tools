@@ -17,7 +17,7 @@ const sections = [
   },
   {
     title: "External links and partners",
-    body: "Some pages may include ads, affiliate links, referral links, or partner placements. Any material relationship should be disclosed clearly on the relevant page before a recommendation appears.",
+    body: "External provider terms apply on external sites. Any paid offer requires a clear disclosure before its link. Calculator results and editorial order must not depend on compensation.",
   },
 ];
 

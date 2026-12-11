@@ -6,7 +6,7 @@ import ArticleSchema from '../../components/ArticleSchema';
 import FAQSchema from '../../components/FAQSchema';
 import MethodologyPanel from '../../components/MethodologyPanel';
 import ReferenceSection from '../../components/ReferenceSection';
-import ReferralSection from '../../components/ReferralSection';
+import SponsoredBanner from '../../components/SponsoredBanner';
 import ToolByline from '../../components/ToolByline';
 import TrackedLink from '../../components/TrackedLink';
 import ArticleTrustBox from '../../components/ArticleTrustBox';
@@ -301,7 +301,7 @@ export default function FiveHundredMonthTFSAIncomeCanada() {
           { label: 'CRA: Withdrawing from a TFSA', body: 'Used for the warning that withdrawals create new room only on January 1 of the following calendar year.', href: 'https://www.canada.ca/content/canadasite/en/revenue-agency/services/tax/individuals/topics/tax-free-savings-account/withdraw.html' },
         ]} note="This is educational content. It should not be used as personal investment, tax, or legal advice." />
 
-        <div className="mt-8"><ReferralSection placement="500_month_tfsa_income_article" badge="Optional next step" title="Open an investing account only after the strategy makes sense" highlight="after the strategy makes sense" description="If you have checked your TFSA room and understand the difference between yield and total return, a simple investing account can help you buy ETFs and reinvest distributions." fitHeading="When this CTA makes sense" fitPoints={['You have verified your TFSA contribution room using your own records.', 'You understand that high yield can come with price risk or distribution risk.', 'You have run a calculator scenario before choosing an ETF or account contribution plan.']} details="Use the referral code at signup | Compare platform features and fees before deciding" disclosure="Affiliate disclosure: We may earn a referral bonus if you sign up using this code. That does not change the analysis, examples, or internal links in this article." buttonLabel="Open an investing account with Wealthsimple" /></div>
+        <SponsoredBanner />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">FAQ</p>

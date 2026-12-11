@@ -195,7 +195,7 @@ export default function Methodology() {
                   Calculator inputs are designed to stay client-side unless a feature clearly says otherwise. EasyFinanceTools does not store calculator inputs in a financial profile, and calculator results are not used to build advertising profiles.
                 </p>
                 <p>
-                  Product or referral links, when present, come after education and do not influence calculator formulas, source selection, risk language, or result interpretation. A useful calculator should give the same output whether or not a referral relationship exists.
+                  Paid offers are restricted to approved guide next-step areas after education. Calculator formulas, source selection, risk language and result interpretation must not depend on compensation.
                 </p>
                 <p>
                   Future upload-style features, such as a portfolio analyzer, should explain privacy behaviour before a user selects a file. No brokerage-login requirement should be introduced for a basic educational analysis.

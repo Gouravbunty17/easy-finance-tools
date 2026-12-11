@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "vite",
-    "build": "npm run generate:sitemap && npm run build:app && npm run prerender",
+    "build": "npm run generate:sitemap && npm run build:app && npm run prerender && node scripts/audit-sponsored-html.mjs",
     "build:app": "npx vite build",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
     "prerender": "node scripts/prerender.mjs",
@@ -15,7 +15,8 @@
     "verify:canonical": "node scripts/verify-canonical-host.mjs",
     "verify:live": "powershell -ExecutionPolicy Bypass -File scripts/verify-live.ps1",
     "audit:seo": "node scripts/technical-seo-audit.mjs",
-    "audit:site-quality": "node scripts/site-quality-audit.mjs"
+    "audit:site-quality": "node scripts/site-quality-audit.mjs",
+    "qa:sponsored": "node scripts/qa-sponsored-test-build.mjs"
   },
   "dependencies": {
     "chart.js": "^4.4.0",

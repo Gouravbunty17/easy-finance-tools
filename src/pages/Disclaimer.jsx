@@ -1,3 +1,4 @@
+import { PUBLICATION_NOTICE } from "../config/sponsoredOffers.mjs";
 import React from "react";
 import { Link } from "react-router-dom";
 import SEO from "../components/SEO";
@@ -49,7 +50,7 @@ export default function Disclaimer() {
 
           <h2>Affiliate and advertising disclosure</h2>
           <p>
-            Some pages may include referral or affiliate links. We may earn a commission or bonus if you use those links, but that does not change the educational content, formulas, or stated limitations. Read the{" "}
+            {PUBLICATION_NOTICE.en} Compensation must not change educational content, formulas or stated limitations. Read the{" "}
             <Link to="/affiliate-disclosure" className="text-primary underline dark:text-secondary">
               affiliate disclosure
             </Link>{" "}

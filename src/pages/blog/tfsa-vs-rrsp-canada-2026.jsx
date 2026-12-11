@@ -460,21 +460,6 @@ export default function TFSAvsRRSPCanada2026() {
               ctaLabel: 'open_dividend_article_from_tfsa_vs_rrsp_top_funnel',
             },
           ]}
-          referral={{
-            label: 'Useful next step',
-            title: 'Open a TFSA or RRSP with Wealthsimple only after the account choice is clear',
-            description: 'If you already know which account should get the next contribution, a simple platform can be a reasonable next step. The account comparison still comes first.',
-            code: 'R8F7ZW',
-            href: 'https://www.wealthsimple.com/en-ca',
-            body: 'When this CTA makes sense',
-            bullets: [
-              'You already know whether the TFSA or RRSP should get the next dollar.',
-              'You want a simple way to hold cash or ETFs in a registered account.',
-              'You have already checked room, income context, and the role of the FHSA before opening anything.',
-            ],
-            disclosure: 'Use the referral code at signup | Keep comparing account features, fees, and product options before deciding',
-            slug: 'tfsa',
-          }}
         />
 
         <section className="mt-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-gray-800">

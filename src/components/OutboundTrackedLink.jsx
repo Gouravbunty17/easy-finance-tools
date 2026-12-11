@@ -1,24 +1,3 @@
-import React from "react";
-import { trackAffiliateClick } from "../lib/analytics";
-
-export default function OutboundTrackedLink({
-  href,
-  offerName,
-  trackingParams,
-  onClick,
-  children,
-  ...props
-}) {
-  return (
-    <a
-      href={href}
-      {...props}
-      onClick={(event) => {
-        trackAffiliateClick(offerName || String(children), href, trackingParams);
-        onClick?.(event);
-      }}
-    >
-      {children}
-    </a>
-  );
-}
+// Retired legacy affiliate CTA. Editorial links must use ordinary anchors;
+// approved sponsored links render only through SponsoredBanner.
+export default function OutboundTrackedLink() { return null; }
