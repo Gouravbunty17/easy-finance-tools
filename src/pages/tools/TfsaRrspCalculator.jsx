@@ -33,7 +33,7 @@ export default function TfsaRrspCalculator(){
  return <main className="eft-calculator-page mx-auto max-w-6xl px-4 py-10 sm:px-6">
  <SEO title={title+' 2026 & 2027 | Equal Net Cost'} description={description} canonical={canonical}/>
  <ToolPageSchema name={title} description={description} canonical={canonical} category="FinanceApplication"/>
- <header className="mb-5"><p className="eft-eyebrow">Registered account comparison</p><h1 className="eft-display mt-2 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">{title}</h1><ToolByline lastUpdated="December 6, 2026"/><p className="mt-3 max-w-3xl text-sm leading-6">Compare one new contribution with equal out-of-pocket costs, including the RRSP deduction and estimated withdrawal tax. Choose 2026 or the published 2027 preview.</p></header>
+ <header className="mb-5"><p className="eft-eyebrow">Registered account comparison</p><h1 className="eft-display mt-2 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">{title}</h1><ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated="December 6, 2026"/><p className="mt-3 max-w-3xl text-sm leading-6">Compare one new contribution with equal out-of-pocket costs, including the RRSP deduction and estimated withdrawal tax. Choose 2026 or the published 2027 preview.</p></header>
  <a href="#tfsa-rrsp-results" className="mb-4 block rounded-xl border border-teal-200 p-3 font-semibold text-primary dark:text-white lg:hidden">See comparison ↓</a>
  <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.95fr)]">
  <div className="eft-surface space-y-4 p-5 sm:p-7"><h2 className="text-xl font-bold">Your savings assumptions</h2>

@@ -608,7 +608,7 @@ export default function DividendCalculator() {
             Canadian ETF income planning
           </div>
           <h1 className="eft-display break-words text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">ETF income and dividend simulator</h1>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for planning assumptions" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for planning assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Compare popular Canadian dividend ETFs, test a custom yield assumption, and see how much capital and reinvestment it may take to reach practical income goals inside a TFSA, RRSP or taxable account (RRSP results are before withdrawal tax). For actual distribution taxes, use the dedicated <a className="font-semibold underline" href="/tools/dividend-tax-calculator">Canadian dividend tax calculator</a>.
           </p>
@@ -621,7 +621,7 @@ export default function DividendCalculator() {
               sources={[dividendTaxOfficialSources[0], dividendTaxOfficialSources[1], tfsaOfficialSources[0]]}
             />
             <ContributorReviewBox className="mt-4" />
-            <SourceVerificationBlock
+            <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[dividendTaxOfficialSources[0], dividendTaxOfficialSources[1], dividendTaxOfficialSources[2], tfsaOfficialSources[0]]}
@@ -1151,7 +1151,7 @@ export default function DividendCalculator() {
         limitation="ETF distributions can change. The calculator does not model exact tax slips, adjusted cost base, foreign tax credit eligibility, RRSP withdrawal tax, or issuer-specific distribution changes."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this calculator works: ETF income and dividend assumptions"
         summary="This page is built for scenario planning, not live ETF quotes. It combines a yield assumption, optional dividend growth, price growth, and DRIP behavior to show how income and account value could change over time."
         updated={CONTENT_LAST_REVIEWED}

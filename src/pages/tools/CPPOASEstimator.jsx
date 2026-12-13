@@ -347,7 +347,7 @@ export default function CPPOASEstimator() {
         </p>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         summary="This page uses simplified assumptions about contribution years, earnings relative to pensionable maximums, collection-age adjustments, OAS residency years, and clawback thresholds."
         assumptions={[
