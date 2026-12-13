@@ -107,7 +107,7 @@ async function visit(browser,scenario,device){
       if(!visible)throw new Error("Advanced option did not open");
     }
     try {await fill(page,scenario.input,scenario.value);}
-    catch(err){throw new Error(err.message+"; uncaught errors: "+issues.join(" | "));}
+    catch(err){throw new Error(err.message+"; uncaught errors: "+issues.join(" | "),{cause:err});}
     await page.waitForFunction((selector,prev)=>{
       const el=document.querySelector(selector);return Boolean(el&&el.textContent!==prev);
     },{timeout:10000},scenario.result,before);
