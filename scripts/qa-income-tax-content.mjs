@@ -42,13 +42,14 @@ try{
      };
      const field=document.querySelector(selector);
      const region=document.querySelector('[aria-labelledby="tax-province-comparison-heading"][role="region"]');
-     return {raw:read(new DOMParser().parseFromString(raw,"text/html")),rendered:read(document),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),inputTop:field.getBoundingClientRect().top,fieldLabel:field.labels?.length,tableTabIndex:region.tabIndex,theme:document.documentElement.classList.contains("dark")?"dark":"light"};
+     const offenders=[...document.querySelectorAll("body *")].filter(el=>{if(!el.getClientRects().length)return false;let p=el.parentElement;while(p&&p!==document.body){if(["auto","scroll","hidden","clip"].includes(getComputedStyle(p).overflowX))return false;p=p.parentElement;}const b=el.getBoundingClientRect();return b.right>innerWidth+8||b.left< -8;}).map(el=>({tag:el.tagName,id:el.id,classes:typeof el.className==="string"?el.className:"",left:Math.round(el.getBoundingClientRect().left),right:Math.round(el.getBoundingClientRect().right)})).slice(0,20);
+     return {offenders,raw:read(new DOMParser().parseFromString(raw,"text/html")),rendered:read(document),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),inputTop:field.getBoundingClientRect().top,fieldLabel:field.labels?.length,tableTabIndex:region.tabIndex,theme:document.documentElement.classList.contains("dark")?"dark":"light"};
     },{raw,selector});
     check(JSON.stringify(evidence.raw.rows)===JSON.stringify(values(PROVINCE_COMPARISON,locale)),key+" raw table values");
     check(JSON.stringify(evidence.raw.examples)===JSON.stringify(values(WORKED_EXAMPLES,locale)),key+" raw example values");
     check(JSON.stringify(evidence.raw)===JSON.stringify(evidence.rendered),key+" raw/rendered content mismatch");
     check(evidence.raw.caption&&evidence.raw.scopes&&evidence.raw.faqMatches,key+" table or FAQ accessibility");
-    check(evidence.overflow<=8,key+" page horizontal overflow "+evidence.overflow);
+    check(evidence.overflow<=8,key+" page horizontal overflow "+evidence.overflow+"; elements: "+JSON.stringify(evidence.offenders));
     check(width>=768||evidence.inputTop<844,key+" input below mobile viewport "+evidence.inputTop);
     check(evidence.fieldLabel>0&&evidence.tableTabIndex===0,key+" label or keyboard focus");
     check(evidence.theme===theme,key+" dark/light mode mismatch");
