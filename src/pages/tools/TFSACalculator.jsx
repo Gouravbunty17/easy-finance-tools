@@ -288,6 +288,15 @@ export default function TFSACalculator() {
           </p>
 
           <div className="mt-6 space-y-5">
+            <ScenarioInput
+              label="Planned annual contribution"
+              value={annualContribution}
+              onChange={(event) => setAnnualContribution(parseNumericInput(event.target.value))}
+              min={0}
+              step={500}
+              suffix="CAD"
+              helpText={`${roomYear} TFSA limit: ${formatCurrency(annualLimit)}${roomYear === 2027 ? ' (January 1 preview)' : ''}.`}
+            />
             <div>
               <label htmlFor="tfsa-room-year" className="block text-sm font-semibold">Contribution room year</label>
               <select id="tfsa-room-year" value={roomYear} onChange={e => setRoomYear(Number(e.target.value))} className="mt-1 w-full rounded-lg border border-slate-300 p-3 dark:border-slate-600 dark:bg-slate-900">
@@ -296,15 +305,6 @@ export default function TFSACalculator() {
               </select>
               <p className="mt-1 text-xs text-slate-500">2027 room is not available before January 1, 2027. Enter contributions through the selected year and eligible withdrawals from earlier years only. Tax-rate context remains a simplified 2026 estimate.</p>
             </div>
-            <ScenarioInput
-              label="Planned annual contribution"
-              value={annualContribution}
-              onChange={(event) => setAnnualContribution(parseNumericInput(event.target.value))}
-              min={0}
-              step={500}
-              suffix="CAD"
-              helpText={`Selected year TFSA limit: ${formatCurrency(annualLimit)}.`}
-            />
             <ScenarioInput
               label="Birth year"
               value={birthYear}
