@@ -862,6 +862,13 @@ export default function RRSPCalculator() {
         ]}
         actions={[
           {
+            title: 'Compare income tax before and after deductions',
+            body: 'Use the annual tax estimator to understand how an eligible RRSP deduction affects modeled federal and provincial income tax.',
+            href: '/tools/income-tax-calculator',
+            ctaLabel: 'rrsp_income_tax_comparison',
+            destinationType: 'tool',
+          },
+          {
             title: 'Compare TFSA vs RRSP',
             body: 'Move from refund math into a clearer account-priority decision.',
             href: '/blog/tfsa-vs-rrsp-canada-2026',

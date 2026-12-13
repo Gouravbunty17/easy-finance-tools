@@ -1,3 +1,4 @@
+import IncomeTaxComparison from "../../components/IncomeTaxComparison";
 import React, { useState, useMemo } from "react";
 import SEO from "../../components/SEO";
 import FAQ from "../../components/FAQ";
@@ -74,7 +75,7 @@ export default function IncomeTaxCalculator() {
     <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <SEO
         title="Income Tax Calculator Canada 2026 & 2027 | Free Estimator"
-        description="Estimate your Canadian income tax and take-home pay for 2026 or 2027. Compare federal and provincial tax, CPP, EI and RRSP deductions with a free calculator."
+        description="Estimate Canadian income tax, CPP, EI and take-home pay for 2026 or preview 2027. Compare provinces and territories and explore RRSP deductions."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
       />
       <ToolPageSchema
@@ -99,26 +100,26 @@ export default function IncomeTaxCalculator() {
           <h2 className="text-xl font-bold text-primary dark:text-accent">Your income details</h2>
 
           <div>
-            <label className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
+            <label htmlFor="annual-tax-income" className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => {  setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
+              <input id="annual-tax-income" type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => {  setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
             </div>
             <p className="text-xs text-gray-500 mt-2">{selfEmployed ? 'Net business profit after business expenses, before personal tax and CPP. Do not enter gross sales or mixed employment income.' : 'Use annual gross employment income before tax.'}</p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Province or Territory</label>
-            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => {  setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
+            <label htmlFor="annual-tax-province" className="block text-sm font-medium mb-1">Province or Territory</label>
+            <select id="annual-tax-province" className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => {  setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
               {PROVINCES.map((item) => <option key={item.code} value={item.code} disabled={taxYear===2027 && item.code==="QC"}>{item.name}</option>)}
             </select>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">RRSP Contribution</label>
+            <label htmlFor="annual-tax-rrsp" className="block text-sm font-medium mb-1">RRSP Contribution</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => {  setRrsp(parseNumericInput(e.target.value)); }} min={0} />
+              <input id="annual-tax-rrsp" type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => {  setRrsp(parseNumericInput(e.target.value)); }} min={0} />
             </div>
             <p className="text-xs text-gray-500 mt-2">Each RRSP dollar reduces taxable income before income tax is calculated.</p>
           </div>
@@ -200,6 +201,8 @@ export default function IncomeTaxCalculator() {
           </div>
         </div>
       </section>
+
+      <IncomeTaxComparison />
 
       <details id="tax-year-reference-details" className="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-gray-800">
         <summary className="cursor-pointer text-sm font-bold text-primary dark:text-white">Published 2026 / 2027 limits and references · optional</summary>
@@ -336,7 +339,7 @@ export default function IncomeTaxCalculator() {
       </div>
 
       <div className="mt-12">
-        <FAQ items={FAQS} />
+        <FAQ items={FAQS} persistAnswers />
       </div>
     </div>
   );

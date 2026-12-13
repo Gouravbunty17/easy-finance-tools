@@ -491,6 +491,7 @@ export default function FHSACalculator() {
               title="FHSA qualifying withdrawal and planning risks"
               intro="Before opening or funding an FHSA, confirm eligibility, contribution room, and whether the home timeline is realistic."
               links={[
+                {title: 'Estimate your annual income tax', href: '/tools/income-tax-calculator', body: 'Compare federal and provincial tax and take-home pay before planning an eligible FHSA deduction.'},
                 {
                   title: 'Confirm FHSA rules',
                   href: '/blog/fhsa-rules-canada-2026',
