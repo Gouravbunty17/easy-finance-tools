@@ -28,3 +28,13 @@ https://developers.google.com/analytics/devguides/collection/ga4/reference/confi
 
 ## Validation
 Three new pure regression tests and browser QA for successful/rejected clipboard and mocked accepted partner form. No real contact email is sent in browser tests. No analytics network traffic is needed for tests; GA4 receipt and admin key event configuration must be verified separately. Full CI, production deployment and live measurement remain release gates.
+
+## December 13 SEO P0 follow-up
+
+OpenSEO read-only check confirms browser-history page changes remain enabled, only purchase is a key event and no custom dimensions are registered. GA4 reports 59 Singapore sessions and 7 China sessions with zero engagement during Nov 15–Dec 12; Canada had 57 sessions and 68.4% engagement. This is an investigation signal, not proof of bots. Compare country, session source/medium, landing page and device in Explorations; do not block or permanently filter countries based on this sample. Keep an unfiltered baseline.
+
+Manual SPA pageviews already exist. Disable automatic history-based pageviews in the GA4 stream (Enhanced measurement > Page views > advanced settings); keep the initial config pageview enabled. Review automatic outbound click, form and site-search capture using the existing privacy checklist. Do not disable the entire tag or rely on send_page_view alone to stop history events. Validate one initial page_view and one per distinct route navigation in DebugView/Tag Assistant, including back/forward; no extra event for changing calculator inputs. Delayed tag loading and prerender behavior remain unchanged.
+
+SponsoredBanner now calls affiliate_cta_click only on an actual click of a rendered, approved offer. The production flag and offer approval rules remain unchanged: no offer is enabled, no provider link is added, and no click is a signup or revenue. The helper sends the provider hostname rather than referral URL/query. Verify the approved test fixture before activation; mark affiliate_cta_click as a key event only when a legitimate disclosed placement is approved and actual receipt is verified. Do not create a synthetic commercial event in production. Keep tool_calculate as usage, not a qualified lead. Prioritize verified partner_inquiry and embed_code_copy as separate outcomes per above.
+
+The new regression tests inspect queued commands and sanitized payloads without Google network access; they do not prove vendor-side event deduplication, consent behavior, actual receipt or real-user identity. Owner must complete Admin and DebugView steps before the measurement release is accepted. Record the configuration change date and compare the next 28 complete days against the baseline; key events are prospective.
