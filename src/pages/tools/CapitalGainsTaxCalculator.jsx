@@ -357,7 +357,7 @@ export default function CapitalGainsTaxCalculator() {
         </div>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology: how this capital gains calculator works"
         summary="This page estimates the gain after transaction costs, includes 50% in taxable income under current rules, and estimates the incremental progressive income tax before and after including the gain. It does not compute a full tax return."
         assumptions={[

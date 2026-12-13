@@ -307,7 +307,7 @@ export default function InflationCalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology: how this inflation calculator works"
         summary="The calculator builds annual CPI values from the Bank of Canada inflation-calculator series, finds the selected start and end years, then multiplies the original amount by the CPI ratio."
         assumptions={[

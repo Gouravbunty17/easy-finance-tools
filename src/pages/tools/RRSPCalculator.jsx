@@ -1,3 +1,4 @@
+import CalculatorPageUpdated from "../../components/CalculatorPageUpdated";
 import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import { Line } from 'react-chartjs-2';
@@ -449,8 +450,9 @@ export default function RRSPCalculator() {
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">RRSP contribution limits, deductions and withdrawal rules</h2>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA RRSP rules" />
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings: $33,810 for 2026; $35,390 for 2027</a> — verified December 10, 2026. Your personal deduction limit may differ.</p>
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA RRSP rules" />
+          <CalculatorPageUpdated route="/tools/rrsp-calculator" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">CRA RRSP dollar ceilings: $33,810 for 2026; $35,390 for 2027</a> — these RRSP dollar ceilings verified with CRA December 10, 2026. Your personal deduction limit may differ.</p>
         </div>
           <DetailHeadingScope>
           <div className="mt-6">
@@ -460,7 +462,7 @@ export default function RRSPCalculator() {
               sources={[rrspOfficialSources[0], rrspOfficialSources[1]]}
             />
             <ContributorReviewBox className="mt-4" />
-            <SourceVerificationBlock
+            <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[rrspOfficialSources[0], rrspOfficialSources[1], rrspOfficialSources[2]]}
@@ -797,7 +799,7 @@ export default function RRSPCalculator() {
         limitation="This example does not model employer pension details, exact tax credits, future salary changes, or retirement benefit recovery tax."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this calculator works: RRSP refund and growth assumptions"
         summary="This page estimates RRSP refund value using your current income and province, then projects balance growth using the contribution pace, room estimate, and retirement assumptions you enter."
         updated={CONTENT_LAST_REVIEWED}

@@ -441,7 +441,7 @@ export default function MortgageCalculator() {
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR PAYMENT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">Down payments, mortgage insurance and rate comparisons</h2>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against Canadian mortgage rules" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against Canadian mortgage rules" />
         </div>
         <section aria-labelledby="mortgage-helpful-questions" className="eft-surface mb-6 p-5 sm:p-7">
           <p className="eft-eyebrow">BEYOND THE PAYMENT</p>
@@ -476,7 +476,7 @@ export default function MortgageCalculator() {
               sources={[mortgageOfficialSources[0], mortgageOfficialSources[2], mortgageOfficialSources[3]]}
             />
             <ContributorReviewBox className="mt-4" />
-            <SourceVerificationBlock
+            <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[mortgageOfficialSources[0], mortgageOfficialSources[2], mortgageOfficialSources[3]]}
@@ -731,7 +731,7 @@ export default function MortgageCalculator() {
         limitation="Real approvals depend on credit, debts, property type, lender rules, insurance eligibility, municipal taxes, and exact closing costs."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this mortgage planner works"
         updated={CONTENT_LAST_REVIEWED}
         summary="This page uses Canadian semi-annual mortgage-rate math, a simplified insured-mortgage premium estimate, province-level land transfer tax rules, and a payment-path simulation to show how the mortgage behaves over time."

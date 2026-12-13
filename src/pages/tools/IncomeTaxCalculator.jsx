@@ -87,7 +87,7 @@ export default function IncomeTaxCalculator() {
 
       <div className="mb-5 sm:mb-8">
         <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income Tax Calculator Canada</h1>
-        <ToolByline />
+        <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} />
         <p className="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300">
           Estimate Canadian income tax, payroll contributions and take-home pay for 2026 or the 2027 preview.
         </p>
@@ -288,7 +288,7 @@ export default function IncomeTaxCalculator() {
         sources={[taxOfficialSources[0], taxOfficialSources[1]]}
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this tax calculator works"
         summary="This calculator estimates income tax using selected-year federal and provincial bracket assumptions, then adds CPP and EI payroll deductions to show approximate take-home pay. It is designed for directional planning, not tax filing."
         assumptions={[
