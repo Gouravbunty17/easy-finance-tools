@@ -60,13 +60,13 @@ export default function DecisionFramework({
         {intro ? <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">{intro}</p> : null}
       </div>
 
-      <div className={`mt-6 grid gap-4 ${compact ? 'md:grid-cols-4' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
+      <div className={`mt-6 grid gap-4 ${compact ? 'grid-cols-1 xl:grid-cols-2' : 'md:grid-cols-2 xl:grid-cols-4'}`}>
         {items.map((item) => (
           <article
             key={item.title}
-            className="group rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-gray-900"
+            className="group min-w-0 rounded-2xl border border-slate-200 bg-gradient-to-br from-slate-50 to-white p-5 transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-sm dark:border-slate-700 dark:from-slate-900 dark:to-gray-900"
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
                 {item.icon ? (
                   <item.icon className="mb-3 h-6 w-6 text-emerald-700 dark:text-emerald-300" aria-hidden="true" />

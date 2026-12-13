@@ -498,6 +498,13 @@ export default function FHSACalculatorCanada2026() {
           ]}
           actions={[
             {
+            title: 'Compare annual income tax',
+            body: 'Understand the federal and provincial tax baseline before evaluating account deductions.',
+            href: '/tools/income-tax-calculator',
+            ctaLabel: 'fhsa_guide_income_tax',
+            destinationType: 'tool',
+          },
+            {
               title: 'Open the full FHSA decision tool',
               body: 'Use the dedicated FHSA tool when you want the full year-by-year room and balance planner.',
               href: '/tools/fhsa-calculator',

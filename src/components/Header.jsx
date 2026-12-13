@@ -30,10 +30,10 @@ export default function Header({ onOpenSearch }) {
     <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl dark:border-slate-800 dark:bg-[#0B1D32]/95" role="banner">
       <div className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
         <Logo size="sm" />
-        <nav className="hidden items-center gap-1 md:flex" aria-label={french?"Navigation principale":"Main navigation"}>
+        <nav className="hidden items-center gap-1 lg:flex" aria-label={french?"Navigation principale":"Main navigation"}>
           {navLinks.map(link=><NavLink key={link.path} to={link.path} className={navClass}>{link.name}</NavLink>)}
         </nav>
-        <div className="hidden items-center gap-2 md:flex">
+        <div className="hidden items-center gap-2 lg:flex">
           {!french && <button type="button" onClick={openSearch} aria-label="Search calculators and guides" title="Search (Ctrl+K)" className="focus-ring flex min-h-11 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-medium text-slate-600 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
             <Icon name="search" size={17}/><span>Search</span><kbd className="ml-1 rounded-md border border-slate-200 bg-white px-2 py-0.5 text-xs dark:border-slate-600 dark:bg-slate-900">⌘ K</kbd>
           </button>}
@@ -41,14 +41,14 @@ export default function Header({ onOpenSearch }) {
           <Link to={languageLink} hrefLang={french?"en-CA":"fr-CA"} aria-label={french?"English version":"Version française (pages disponibles)"} className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-slate-300 px-3 text-sm font-bold text-primary dark:border-slate-700 dark:text-white">{french?"EN":"FR"}</Link>
           <Link to={french?"/fr/outils":"/tools"} className="eft-brand-button ml-1 text-sm">{french?"Voir les outils":"Explore tools"} <span aria-hidden="true">→</span></Link>
         </div>
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex shrink-0 items-center gap-1 lg:hidden">
           <Link to={languageLink} hrefLang={french?"en-CA":"fr-CA"} aria-label={french?"English version":"Version française (pages disponibles)"} className="focus-ring inline-flex min-h-11 items-center rounded-xl border border-slate-200 px-3 text-sm font-bold text-primary dark:border-slate-700 dark:text-white">{french?"EN":"FR"}</Link>
           {!french && <button type="button" onClick={openSearch} aria-label="Search calculators and guides" className="focus-ring hidden h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800 sm:flex"><Icon name="search"/></button>}
           <button type="button" onClick={()=>setDark(x=>!x)} aria-label={dark?"Switch to light mode":"Switch to dark mode"} className="focus-ring hidden h-11 w-11 items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800 sm:flex"><Icon name={dark?"sun":"moon"}/></button>
           <button type="button" aria-controls="eft-mobile-navigation" aria-expanded={open} aria-label={open?"Close navigation menu":"Open navigation menu"} onClick={()=>setOpen(x=>!x)} className="focus-ring flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 text-slate-700 dark:border-slate-700 dark:text-white"><Icon name={open?"close":"menu"} size={24}/></button>
         </div>
       </div>
-      {open && <nav id="eft-mobile-navigation" aria-label={french?"Navigation mobile":"Mobile navigation"} className="border-t border-slate-200 bg-white px-4 py-4 shadow-xl dark:border-slate-800 dark:bg-[#0B1D32] md:hidden">
+      {open && <nav id="eft-mobile-navigation" aria-label={french?"Navigation mobile":"Mobile navigation"} className="border-t border-slate-200 bg-white px-4 py-4 shadow-xl dark:border-slate-800 dark:bg-[#0B1D32] lg:hidden">
         <div className="mx-auto flex max-w-7xl flex-col gap-2">
           {navLinks.map(link=><NavLink key={link.path} to={link.path} className={navClass}>{link.name}</NavLink>)}
           {!french && <Link to="/contact" className="focus-ring flex min-h-11 items-center rounded-xl px-4 text-sm font-bold text-slate-600 dark:text-slate-200">Contact</Link>}

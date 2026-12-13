@@ -109,6 +109,17 @@ jobs:
           path: reports/router-security/
           if-no-files-found: warn
           retention-days: 14
+      - name: Verify bilingual income-tax comparison and screenshot evidence
+        if: github.event_name == 'pull_request' && github.head_ref == 'seo/income-tax-content-optimization'
+        run: node scripts/qa-income-tax-content.mjs
+      - name: Attach income-tax content evidence
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'seo/income-tax-content-optimization'
+        uses: actions/upload-artifact@v4
+        with:
+          name: income-tax-content-evidence
+          path: reports/income-tax-content/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Exercise calculators in Chrome at mobile and desktop sizes
         run: npm run qa:browser
       - name: Attach usability screenshots

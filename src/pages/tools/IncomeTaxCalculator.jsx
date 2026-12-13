@@ -1,3 +1,4 @@
+import IncomeTaxComparison from "../../components/IncomeTaxComparison";
 import React, { useState, useMemo } from "react";
 import SEO from "../../components/SEO";
 import FAQ from "../../components/FAQ";
@@ -71,10 +72,10 @@ export default function IncomeTaxCalculator() {
   const provinceName = PROVINCES.find((p) => p.code === province)?.name || "Province";
 
   return (
-    <div className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
+    <div className="eft-calculator-page eft-workspace mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <SEO
         title="Income Tax Calculator Canada 2026 & 2027 | Free Estimator"
-        description="Estimate your Canadian income tax and take-home pay for 2026 or 2027. Compare federal and provincial tax, CPP, EI and RRSP deductions with a free calculator."
+        description="Estimate Canadian income tax, CPP, EI and take-home pay for 2026 or preview 2027. Compare provinces and territories and explore RRSP deductions."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
       />
       <ToolPageSchema
@@ -93,32 +94,32 @@ export default function IncomeTaxCalculator() {
       </div>
 
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm dark:border-slate-700 dark:bg-slate-800"><label className="font-bold text-primary dark:text-white">Calculation year <select aria-label="Calculation year" className="ml-2 rounded border p-2 dark:bg-slate-900" value={taxYear} onChange={e=>{setTaxYear(Number(e.target.value));}}><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label><a className="font-semibold text-secondary hover:underline" href="#tax-year-reference-details">2026 / 2027 published limits ↓</a></div>
-      <a href="#income-tax-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white md:hidden"><span><span className="block text-xs font-semibold">Estimated annual take-home</span><strong className="eft-metric mt-1 block text-xl">{fmt(results.takeHome)}</strong></span><span className="shrink-0 font-bold text-secondary">See results ↓</span></a>
-      <section className="grid items-start gap-6 md:grid-cols-2 lg:gap-8" aria-label="Canadian income tax inputs and live results">
-        <div className="eft-surface space-y-5 p-5 sm:p-7">
+      <a href="#income-tax-quick-results" className="focus-ring mb-5 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-primary dark:border-teal-900 dark:bg-teal-950/40 dark:text-white lg:hidden"><span><span className="block text-xs font-semibold">Estimated annual take-home</span><strong className="eft-metric mt-1 block text-xl">{fmt(results.takeHome)}</strong></span><span className="shrink-0 font-bold text-secondary">See results ↓</span></a>
+      <section className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-8" aria-label="Canadian income tax inputs and live results">
+        <div className="eft-surface min-w-0 space-y-5 p-4 sm:p-7">
           <h2 className="text-xl font-bold text-primary dark:text-accent">Your income details</h2>
 
           <div>
-            <label className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
+            <label htmlFor="annual-tax-income" className="block text-sm font-medium mb-1">{selfEmployed ? 'Annual net business income' : 'Annual gross employment income'}</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => {  setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
+              <input id="annual-tax-income" type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600 text-lg font-semibold" value={income} onChange={(e) => {  setIncome(parseNumericInput(e.target.value)); }} min={0} max={2000000} />
             </div>
             <p className="text-xs text-gray-500 mt-2">{selfEmployed ? 'Net business profit after business expenses, before personal tax and CPP. Do not enter gross sales or mixed employment income.' : 'Use annual gross employment income before tax.'}</p>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">Province or Territory</label>
-            <select className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => {  setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
+            <label htmlFor="annual-tax-province" className="block text-sm font-medium mb-1">Province or Territory</label>
+            <select id="annual-tax-province" className="w-full px-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={province} onChange={(e) => {  setProvince(e.target.value); if(e.target.value==='QC')setSelfEmployed(false); }}>
               {PROVINCES.map((item) => <option key={item.code} value={item.code} disabled={taxYear===2027 && item.code==="QC"}>{item.name}</option>)}
             </select>
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">RRSP Contribution</label>
+            <label htmlFor="annual-tax-rrsp" className="block text-sm font-medium mb-1">RRSP Contribution</label>
             <div className="relative">
               <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
-              <input type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => {  setRrsp(parseNumericInput(e.target.value)); }} min={0} />
+              <input id="annual-tax-rrsp" type="number" className="w-full pl-8 pr-4 py-3 border rounded-xl dark:bg-gray-900 dark:border-gray-600" value={rrsp} onChange={(e) => {  setRrsp(parseNumericInput(e.target.value)); }} min={0} />
             </div>
             <p className="text-xs text-gray-500 mt-2">Each RRSP dollar reduces taxable income before income tax is calculated.</p>
           </div>
@@ -133,7 +134,7 @@ export default function IncomeTaxCalculator() {
           </div>
         </div>
 
-        <div id="income-tax-quick-results" className="scroll-mt-24 space-y-4" aria-label="Income tax results" aria-live="polite">
+        <div id="income-tax-quick-results" className="min-w-0 scroll-mt-24 space-y-4" aria-label="Income tax results" aria-live="polite">
           <div className="rounded-2xl bg-primary p-5 text-center text-white shadow sm:p-7">
             <p className="text-sm font-semibold uppercase tracking-wide opacity-80 mb-1">Annual take-home pay</p>
             <p className="eft-metric break-words text-4xl font-extrabold sm:text-5xl">{fmt(results.takeHome)}</p>
@@ -164,7 +165,7 @@ export default function IncomeTaxCalculator() {
 
           <div className="eft-surface p-5 sm:p-6">
             <h3 className="font-bold text-lg text-primary dark:text-accent mb-3">Your tax rates</h3>
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
               {[
                 { label: "Effective Rate", value: pct(results.effectiveRate), sub: "total deductions divided by gross income" },
                 { label: "Combined bracket rate", value: pct(results.marginalCombined), sub: "nominal rate; excludes surtax and credit phaseouts" },
@@ -187,7 +188,7 @@ export default function IncomeTaxCalculator() {
           />
           <CalculatorDecisionCheck className="my-4" />
 
-          <div className="grid gap-4 lg:grid-cols-3">
+          <div className="grid min-w-0 grid-cols-1 gap-4">
             <WhyThisToolExists>
               This tool exists to make tax pressure visible before a full return is prepared, especially when comparing RRSP deductions, province, and payroll deductions.
             </WhyThisToolExists>
@@ -200,6 +201,8 @@ export default function IncomeTaxCalculator() {
           </div>
         </div>
       </section>
+
+      <IncomeTaxComparison />
 
       <details id="tax-year-reference-details" className="mt-8 scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-gray-800">
         <summary className="cursor-pointer text-sm font-bold text-primary dark:text-white">Published 2026 / 2027 limits and references · optional</summary>
@@ -217,7 +220,7 @@ export default function IncomeTaxCalculator() {
         </div>
         <p className="mt-3 text-sm">Estimated income-tax difference: <strong>{fmt(Math.max(0, compareTax(0)-compareTax(comparisonRrsp)))}</strong>. Verify individual contribution room. RRSP contributions use cash now and withdrawals are taxable later. Ontario surtax and basic Ontario/BC reductions are included; other credits and employer payroll remain simplified.</p>
       </section>
-      <div className="mt-8 bg-white dark:bg-gray-800 rounded-2xl shadow p-6">
+      <div className="mt-8 min-w-0 bg-white dark:bg-gray-800 rounded-2xl shadow p-4 sm:p-6">
         <h3 className="font-bold text-lg text-primary dark:text-accent mb-4">Where your income goes</h3>
         <div className="space-y-3">
           {[
@@ -228,12 +231,12 @@ export default function IncomeTaxCalculator() {
             { label: "EI", amount: results.ei, color: "bg-orange-300" },
              ...(province==="QC" ? [{ label: "QPIP", amount: results.qpip, color: "bg-amber-400" }] : []),
           ].map((item) => (
-            <div key={item.label} className="flex items-center gap-3">
-              <div className="w-32 text-sm text-right text-gray-600 dark:text-gray-400 shrink-0">{item.label}</div>
-              <div className="flex-1 bg-gray-100 dark:bg-gray-700 rounded-full h-5 overflow-hidden">
+            <div key={item.label} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:grid-cols-[8rem_minmax(0,1fr)_6rem]">
+              <div className="min-w-0 text-sm text-gray-600 dark:text-gray-400 sm:text-right">{item.label}</div>
+              <div className="col-span-2 row-start-2 min-w-0 bg-gray-100 dark:bg-gray-700 rounded-full h-5 overflow-hidden sm:col-span-1 sm:row-start-auto">
                 <div className={`h-full ${item.color} rounded-full transition-all duration-500`} style={{ width: incomeValue > 0 ? `${(item.amount / incomeValue) * 100}%` : "0%" }} />
               </div>
-              <div className="w-24 text-sm font-semibold text-gray-700 dark:text-gray-300 shrink-0">{fmt(item.amount)}</div>
+              <div className="text-right text-sm font-semibold text-gray-700 dark:text-gray-300">{fmt(item.amount)}</div>
             </div>
           ))}
         </div>
@@ -336,7 +339,7 @@ export default function IncomeTaxCalculator() {
       </div>
 
       <div className="mt-12">
-        <FAQ items={FAQS} />
+        <FAQ items={FAQS} persistAnswers />
       </div>
     </div>
   );

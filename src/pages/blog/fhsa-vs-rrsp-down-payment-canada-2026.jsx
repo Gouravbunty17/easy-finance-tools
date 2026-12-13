@@ -448,6 +448,13 @@ export default function FHSAvsRRSPDownPaymentCanada2026() {
           ]}
           actions={[
             {
+            title: 'Compare annual income tax',
+            body: 'Understand the federal and provincial tax baseline before evaluating account deductions.',
+            href: '/tools/income-tax-calculator',
+            ctaLabel: 'fhsa_rrsp_income_tax',
+            destinationType: 'tool',
+          },
+            {
               href: '/tools/fhsa-calculator',
               title: 'Run the FHSA decision tool',
               body: 'Use the full FHSA tool to estimate tax savings, annual room use, and long-term growth before opening anything.',
