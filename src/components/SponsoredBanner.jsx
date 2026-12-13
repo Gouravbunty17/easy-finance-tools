@@ -1,6 +1,7 @@
 import React from "react";
 import { useLocation } from "react-router-dom";
 import { resolveSponsoredOffer } from "../config/sponsoredOffers.mjs";
+import { trackAffiliateClick } from "../lib/analytics";
 
 // Pure view used by isolated test fixtures; production never passes overrides.
 export function SponsoredBannerView({ enabled, offer, pathname, language }) {
@@ -14,6 +15,7 @@ export function SponsoredBannerView({ enabled, offer, pathname, language }) {
       <p className="mt-2 text-sm"><a href={model.policyHref} className="font-semibold underline underline-offset-2 focus-visible:outline focus-visible:outline-2">{model.policy}</a></p>
       {model.creative && <img src={model.creative.src} alt={model.creative.alt} width={model.creative.width} height={model.creative.height} className="mt-4 h-auto max-w-full" />}
       <a data-sponsored-link="true" href={model.href} target="_blank" rel="sponsored nofollow noopener"
+        onClick={() => trackAffiliateClick(model.partnerName, model.href, { surface: "sponsored_banner", language: language === "fr" ? "fr" : "en" })}
         className="mt-4 inline-flex min-h-11 min-w-0 max-w-full items-center break-words rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white underline-offset-2 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 dark:bg-white dark:text-slate-950">{model.linkText}</a>
     </section>
   );
