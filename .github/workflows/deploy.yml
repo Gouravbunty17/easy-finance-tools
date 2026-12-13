@@ -63,6 +63,32 @@ jobs:
           path: reports/sponsored-test/
           if-no-files-found: warn
           retention-days: 14
+      - name: Verify router update security and route parity
+        if: github.event_name == 'pull_request' && github.head_ref == 'security/react-router-patched'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p reports/router-security
+          npm audit --omit=dev --json > reports/router-security/production-audit.json && prod_status=0 || prod_status=$?
+          npm audit --json > reports/router-security/full-audit.json && full_status=0 || full_status=$?
+          cat reports/router-security/production-audit.json
+          cat reports/router-security/full-audit.json
+          echo "Audit exits: production=$prod_status full=$full_status"
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/eft-router-before" "$BASE_SHA"
+          npm --prefix "$RUNNER_TEMP/eft-router-before" ci
+          npm --prefix "$RUNNER_TEMP/eft-router-before" run build
+          node scripts/qa-router-security.mjs "$RUNNER_TEMP/eft-router-before/dist" dist
+          test "$prod_status" -eq 0
+      - name: Attach router security audit and parity evidence
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'security/react-router-patched'
+        uses: actions/upload-artifact@v4
+        with:
+          name: router-security-evidence
+          path: reports/router-security/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Exercise calculators in Chrome at mobile and desktop sizes
         run: npm run qa:browser
       - name: Attach usability screenshots
