@@ -288,7 +288,7 @@ export default function RentVsBuyCalculator() {
             Housing decision workflow
           </div>
           <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">Rent vs buy planner for Canadian housing choices</h1>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for housing-assumption clarity" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed for housing-assumption clarity" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             This page compares the ownership path against a renter who invests the upfront cash and any monthly savings, so the answer is about tradeoffs and timing rather than ideology.
           </p>
@@ -430,7 +430,7 @@ export default function RentVsBuyCalculator() {
         </aside>
       </div>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this rent-vs-buy planner works"
         updated={CONTENT_LAST_REVIEWED}
         summary="The comparison models ownership through mortgage amortization, appreciation, ongoing carrying costs, and selling costs, then compares it against a renter who keeps the upfront cash and any monthly savings invested."

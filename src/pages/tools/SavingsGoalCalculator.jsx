@@ -253,7 +253,7 @@ export default function SavingsGoalCalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         summary="The calculator projects current savings forward, then solves for the monthly contribution needed to close the remaining gap by the selected date."
         assumptions={[

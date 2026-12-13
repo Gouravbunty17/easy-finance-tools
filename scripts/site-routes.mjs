@@ -1,4 +1,5 @@
 import { isNoindexRoute } from "./quality-routes.mjs";
+import { calculatorPageModified } from "../src/config/calculatorPageDates.mjs";
 
 export const SITE_URL = "https://easyfinancetools.com";
 
@@ -153,6 +154,6 @@ export const BLOG_ROUTES = [
   { route: "/blog/covered-call-etf-taxes-canada", sourcePath: "src/pages/blog/covered-call-etf-taxes-canada.jsx", group: "blog" },
 ];
 
-export const SITE_ROUTES = [...STATIC_ROUTES, ...TOOL_ROUTES, ...BLOG_ROUTES, ...LEGACY_REDIRECT_ROUTES];
+export const SITE_ROUTES = [...STATIC_ROUTES, ...TOOL_ROUTES, ...BLOG_ROUTES, ...LEGACY_REDIRECT_ROUTES].map(entry => calculatorPageModified(entry.route) ? {...entry, lastModified: calculatorPageModified(entry.route)} : entry);
 export const PRERENDER_ROUTES = SITE_ROUTES.map((entry) => entry.route);
 export const INDEXABLE_SITE_ROUTES = SITE_ROUTES.filter((entry) => !isNoindexRoute(entry.route));

@@ -254,7 +254,7 @@ export default function NetPayCalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology: how this net pay calculator works"
         summary="The calculator annualizes salary or hourly income, subtracts modeled payroll RRSP contributions from taxable income, estimates federal and provincial income tax, then applies CPP, CPP2, EI, and other per-pay deductions."
         assumptions={[

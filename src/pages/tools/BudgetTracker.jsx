@@ -497,7 +497,7 @@ export default function BudgetTracker() {
         </div>
       )}
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         points={[
           "Monthly income is normalized from the pay-period selected on the page.",

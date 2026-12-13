@@ -1,3 +1,4 @@
+import CalculatorPageUpdated from "../../components/CalculatorPageUpdated";
 import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import useCalculatorEngagement from '../../hooks/useCalculatorEngagement';
@@ -330,7 +331,8 @@ export default function FHSACalculator() {
         <div className="mb-6 border-b border-slate-200 pb-4 dark:border-slate-700">
           <p className="eft-eyebrow">HOW THE FHSA WORKS</p>
           <h2 className="mt-2 text-2xl font-extrabold text-primary dark:text-white">FHSA contribution limits, eligibility and withdrawal rules</h2>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA account rules" />
+          <CalculatorPageUpdated route="/tools/fhsa-calculator" />
           <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" className="underline">CRA FHSA participation rules</a> checked December 10, 2026: generally $8,000 of new annual room and a $40,000 lifetime limit, subject to eligibility and other rules.</p>
           <p className="mt-3 text-sm leading-7 text-slate-600 dark:text-slate-300">The FHSA annual reference is {formatCurrency(REGISTERED_ACCOUNT_LIMITS.fhsaAnnualLimit)}, subject to your available participation room and lifetime limit. A qualifying home withdrawal has separate rules.</p>
           <TrackedLink articleSlug="fhsa_calculator" ctaLabel="fhsa_tool_to_rules_guide" to="/blog/fhsa-calculator-canada-2026" className="mt-2 inline-block text-sm font-bold text-secondary hover:underline">Read the FHSA room and tax guide →</TrackedLink>
@@ -344,7 +346,7 @@ export default function FHSACalculator() {
               sources={[fhsaOfficialSources[0], fhsaOfficialSources[1], fhsaOfficialSources[2]]}
             />
             <ContributorReviewBox className="mt-4" />
-            <SourceVerificationBlock
+            <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[fhsaOfficialSources[0], fhsaOfficialSources[1], fhsaOfficialSources[2]]}
@@ -650,7 +652,7 @@ export default function FHSACalculator() {
         limitation="Eligibility, qualifying withdrawal paperwork, and account-closure timing can change the outcome. The calculator does not replace CRA rules or issuer forms."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this calculator works: FHSA room, tax savings, and growth"
         summary="This page estimates FHSA deduction value and balance growth using the room, income, contribution pace, and return assumptions you enter. It is designed to help with account-choice decisions, not to replace CRA records."
         updated={CONTENT_LAST_REVIEWED}

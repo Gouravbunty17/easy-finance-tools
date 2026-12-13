@@ -613,7 +613,7 @@ export default function AccountDecisionTool() {
           <h1 className="mt-4 text-3xl font-bold text-primary dark:text-accent sm:text-4xl md:text-5xl">
             TFSA vs RRSP vs FHSA: which account should I prioritize first?
           </h1>
-          <ToolByline
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null}
             lastUpdated={CONTENT_LAST_REVIEWED}
             reviewer="Reviewed against Canadian account rules"
             trustNote="This tool is for educational planning only and does not recommend products or investments."

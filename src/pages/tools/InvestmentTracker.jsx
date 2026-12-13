@@ -546,7 +546,7 @@ export default function InvestmentTracker() {
         </div>
       )}
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         points={[
           "Net worth is calculated as total entered assets minus total entered liabilities.",
