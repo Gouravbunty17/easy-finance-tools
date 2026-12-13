@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 export default function SourceVerificationBlock({
   lastUpdated = "May 20, 2026",
   verifiedFor = "2026",
+  dateLabel = "Last updated",
+  verificationLabel = "Last verified for",
   sources = [],
   checked = [],
   limitations = [],
@@ -17,8 +19,8 @@ export default function SourceVerificationBlock({
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary dark:text-emerald-300">Source verification</p>
       <SectionHeading className="mt-2 text-2xl font-bold text-primary dark:text-accent">Checked against official Canadian sources where applicable</SectionHeading>
       <div className="mt-4 grid gap-3 text-sm leading-7 text-slate-700 dark:text-slate-200 sm:grid-cols-2">
-        <p><strong>Last updated:</strong> {lastUpdated}</p>
-        <p><strong>Last verified for {verifiedFor}:</strong> official rule pages and source links checked where they apply.</p>
+        <p><strong>{dateLabel}:</strong> {lastUpdated}</p>
+        <p><strong>{verificationLabel} {verifiedFor}:</strong> official rule pages and source links checked where they apply.</p>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-3">

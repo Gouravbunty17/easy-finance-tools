@@ -1,4 +1,5 @@
 import React from "react";
+import { calculatorPageModified } from "../config/calculatorPageDates.mjs";
 import { SITE_ORIGIN, canonicalizeSiteUrl } from "../config/site";
 
 export default function SoftwareApplicationJsonLd({
@@ -34,6 +35,7 @@ export default function SoftwareApplicationJsonLd({
         },
         description,
         url: canonicalUrl,
+        ...(calculatorPageModified(new URL(canonicalUrl).pathname) ? {dateModified: calculatorPageModified(new URL(canonicalUrl).pathname)} : {}),
         author: {
           "@type": "Person",
           name: "Gourav Kumar",
