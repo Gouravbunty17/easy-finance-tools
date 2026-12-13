@@ -420,7 +420,7 @@ export default function DebtPayoffCalculator() {
         </p>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         summary="This calculator applies monthly interest to each debt, makes the required minimum payments, and then applies any extra payment to the current priority debt under either avalanche or snowball ordering."
         assumptions={[

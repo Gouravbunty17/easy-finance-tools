@@ -29,7 +29,7 @@ export default function PortfolioAnalyzerFoundation() {
           Foundation preview
         </div>
         <h1 className="mt-5 max-w-3xl text-4xl font-bold md:text-5xl">Canadian Portfolio Analyzer Foundation</h1>
-        <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Architecture preview; not a live recommendation engine" />
+        <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Architecture preview; not a live recommendation engine" />
         <p className="mt-5 max-w-3xl text-lg leading-8 text-white/80">
           This page documents the future portfolio analyzer direction before launch. The analyzer will be educational, descriptive, account-aware, and privacy-first. It will not recommend securities, issue buy/sell signals, or replace professional advice.
         </p>

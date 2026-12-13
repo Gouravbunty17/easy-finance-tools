@@ -552,7 +552,7 @@ export default function FIRECalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         summary="The calculator estimates a FIRE number from expenses and withdrawal rate, projects accumulation with real returns, then models drawdown to age 95 with CPP, OAS, and optional part-time income offsets."
         assumptions={[

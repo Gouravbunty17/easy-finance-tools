@@ -249,7 +249,7 @@ export default function GstHstCalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology: how this GST/HST calculator works"
         summary="The calculator selects the standard sales-tax configuration for the province or territory, combines the applicable GST, PST, QST, or HST rate, then either adds tax to a subtotal or reverses tax from a final total."
         assumptions={[
