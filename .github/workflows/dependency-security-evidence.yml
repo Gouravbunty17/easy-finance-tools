@@ -1,0 +1,152 @@
+name: Dependency security evidence (phase 27A.2 B)
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  non-major:
+    if: github.head_ref == 'chore/puppeteer-security-upgrade'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: a2104b34362b1401ca391fdcc97be91facb8bf77
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Measure baseline and test clean install
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/evidence"
+          node -v
+          npm -v
+          google-chrome --version
+          npm ci
+          npm audit --json > "$RUNNER_TEMP/evidence/audit-before.json" || test "$?" = 1
+          npm audit --omit=dev --json > "$RUNNER_TEMP/evidence/prod-before.json" || test "$?" = 1
+          node -e 'for(const f of ["audit-before","prod-before"]){const a=require(process.env.RUNNER_TEMP+"/evidence/"+f+".json");if(!a.metadata)throw Error(f+" invalid"); console.log(f,JSON.stringify(a.metadata.vulnerabilities),JSON.stringify(a.vulnerabilities));}'
+          npm test | tee "$RUNNER_TEMP/evidence/tests-before.txt"
+          npm run build
+          mv dist "$RUNNER_TEMP/dist-before"
+          cp package-lock.json "$RUNNER_TEMP/lock-before.json"
+      - name: Generate targeted non-major lockfile update
+        run: |
+          set -euo pipefail
+          npm update brace-expansion glob minimatch picomatch sucrase --package-lock-only --ignore-scripts --no-fund
+          git diff --exit-code -- package.json
+          node --input-type=commonjs <<'NODE'
+          const fs=require("node:fs"),assert=require("node:assert/strict");
+          const before=JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP+"/lock-before.json")),after=JSON.parse(fs.readFileSync("package-lock.json"));
+          const {packages:bp,...br}=before,{packages:ap,...ar}=after;
+          assert.deepEqual(br,ar);
+          assert.deepEqual(bp[""],ap[""]);
+          const keys=[...new Set([...Object.keys(bp),...Object.keys(ap)])];
+          const delta=keys.filter(k=>JSON.stringify(bp[k])!==JSON.stringify(ap[k])).map(k=>[k,ap[k]??null]);
+          console.log("LOCK_VERSIONS "+JSON.stringify(delta.map(([k,v])=>[k,bp[k]?.version??null,v?.version??null])));
+          fs.writeFileSync(process.env.RUNNER_TEMP+"/evidence/lock-delta.json",JSON.stringify(delta));
+          // sucrase 3.35.1 removes glob; review its old dependency subtree and
+          // allow only the exact observed removals, plus two integrity-identical hoists.
+          const removedGlobPaths = [
+            "node_modules/@isaacs/cliui","node_modules/@pkgjs/parseargs",
+            "node_modules/ansi-regex","node_modules/ansi-styles",
+            "node_modules/eastasianwidth","node_modules/emoji-regex",
+            "node_modules/foreground-child","node_modules/glob","node_modules/jackspeak",
+            "node_modules/minimatch","node_modules/minipass","node_modules/package-json-from-dist",
+            "node_modules/path-scurry","node_modules/path-scurry/node_modules/lru-cache",
+            "node_modules/signal-exit","node_modules/string-width","node_modules/string-width-cjs",
+            "node_modules/string-width-cjs/node_modules/ansi-regex",
+            "node_modules/string-width-cjs/node_modules/emoji-regex",
+            "node_modules/string-width-cjs/node_modules/strip-ansi",
+            "node_modules/strip-ansi","node_modules/strip-ansi-cjs",
+            "node_modules/strip-ansi-cjs/node_modules/ansi-regex",
+            "node_modules/wrap-ansi","node_modules/wrap-ansi-cjs",
+            "node_modules/wrap-ansi-cjs/node_modules/ansi-regex",
+            "node_modules/wrap-ansi-cjs/node_modules/ansi-styles",
+            "node_modules/wrap-ansi-cjs/node_modules/emoji-regex",
+            "node_modules/wrap-ansi-cjs/node_modules/string-width",
+            "node_modules/wrap-ansi-cjs/node_modules/strip-ansi"
+          ];
+          const hoists=["balanced-match","brace-expansion"];
+          const nested=hoists.flatMap(n=>["node_modules/eslint/node_modules/"+n,"node_modules/@eslint/config-array/node_modules/"+n]);
+          const expected=new Set([...removedGlobPaths,...nested,...hoists.map(n=>"node_modules/"+n),"node_modules/picomatch","node_modules/sucrase"]);
+          assert.deepEqual(delta.map(([k])=>k).sort(),[...expected].sort(),"Candidate differs from reviewed lockfile delta");
+          assert.equal(bp["node_modules/sucrase"].version,"3.35.0");
+          assert.equal(ap["node_modules/sucrase"].version,"3.35.1");
+          assert.ok(!ap["node_modules/sucrase"].dependencies?.glob,"glob dependency was not removed");
+          assert.equal(bp["node_modules/picomatch"].version,"2.3.1");
+          assert.equal(ap["node_modules/picomatch"].version,"2.3.2");
+          for(const k of [...removedGlobPaths,...nested]){
+            assert.ok(bp[k]?.dev===true||bp[k]?.devOptional===true,"Not a development-only deletion: "+k);
+            assert.ok(!ap[k],"Expected removal: "+k);
+          }
+          for(const n of hoists){
+            const root="node_modules/"+n,prev=bp["node_modules/eslint/node_modules/"+n],other=bp["node_modules/@eslint/config-array/node_modules/"+n],now=ap[root];
+            for(const k of ["version","integrity","resolved","dependencies","engines"]){
+              assert.deepEqual(now[k],prev[k],"Hoist changed "+n+" "+k);
+              assert.deepEqual(now[k],other[k],"Dedup differs "+n+" "+k);
+            }
+          }
+          for(const [k,v] of delta){if(v)assert.ok(v.dev===true||v.devOptional===true,"Production package changed: "+k);}
+          fs.copyFileSync("package-lock.json",process.env.RUNNER_TEMP+"/evidence/package-lock.candidate.json");
+          console.log("CANDIDATE_SHA256 "+require("node:crypto").createHash("sha256").update(fs.readFileSync("package-lock.json")).digest("hex"));
+          if(!delta.length)throw Error("No targeted changes; audit needs investigation");
+          console.log("LOCK_DELTA "+JSON.stringify(delta));
+          NODE
+      - name: Validate candidate clean install and audits
+        run: |
+          set -euo pipefail
+          npm ci
+          npm audit --json > "$RUNNER_TEMP/evidence/audit-after.json" || test "$?" = 1
+          npm audit --omit=dev --json > "$RUNNER_TEMP/evidence/prod-after.json" || test "$?" = 1
+          node -e 'for(const f of ["audit-after","prod-after"]){const a=require(process.env.RUNNER_TEMP+"/evidence/"+f+".json");if(!a.metadata)throw Error(f+" invalid"); console.log(f,JSON.stringify(a.metadata.vulnerabilities),JSON.stringify(a.vulnerabilities));if(f==="prod-after"&&a.metadata.vulnerabilities.total)throw Error("production findings");}'
+          npm test | tee "$RUNNER_TEMP/evidence/tests-after.txt"
+          diff <(grep -E "^# (tests|pass|fail) " "$RUNNER_TEMP/evidence/tests-before.txt") <(grep -E "^# (tests|pass|fail) " "$RUNNER_TEMP/evidence/tests-after.txt")
+          npm run build
+      - name: Compare every generated HTML file
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, pathlib, re, json, difflib
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          a=root/"dist-before"; b=pathlib.Path("dist")
+          old={str(p.relative_to(a)):p for p in a.rglob("*.html")}
+          new={str(p.relative_to(b)):p for p in b.rglob("*.html")}
+          def normalize(s,name):
+              s=re.sub(r'(<(?:script|link)\b[^>]*(?:src|href)="/assets/[^"<>]*?)-[A-Za-z0-9_-]{8,}(\.(?:js|css)")',r'\1-HASH\2',s)
+              s=re.sub(r'<link\b[^>]*\brel="modulepreload"[^>]*>','',s)
+              if name=="contact/index.html":
+                  s=re.sub(r'(<input\b[^>]*\bname="formStartedAt"[^>]*\bvalue=")\d+(")',r'\1TIMESTAMP\2',s)
+              return s
+          raw=[]; substantive=[]
+          for name in sorted(old.keys() & new.keys()):
+              x=old[name].read_text(); y=new[name].read_text()
+              if x!=y:
+                  raw.append(name)
+                  nx,ny=normalize(x,name),normalize(y,name)
+                  if nx!=ny:
+                      substantive.append(name)
+                      (root/"evidence"/("diff-"+name.replace("/","_")+".txt")).write_text("\n".join(difflib.unified_diff(nx.splitlines(),ny.splitlines(),n=1)))
+          report={"before":len(old),"after":len(new),"added":sorted(new.keys()-old.keys()),"removed":sorted(old.keys()-new.keys()),"rawChanged":raw,"normalizedChanged":substantive}
+          print("HTML_PARITY "+json.dumps(report))
+          (root/"evidence"/"html-parity.json").write_text(json.dumps(report,indent=2))
+          if report["added"] or report["removed"] or substantive: raise SystemExit("Unexpected output differences")
+          PY
+      - name: Run full existing validation gates
+        run: |
+          set -euo pipefail
+          npm run qa:browser
+          npm run audit:seo
+          npm run audit:site-quality
+          npm run verify:canonical
+          node scripts/qa-income-tax-content.mjs
+      - name: Upload security verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase27a2b-step1
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: error
+          retention-days: 14
