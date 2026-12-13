@@ -6,6 +6,7 @@ export default function MethodologyPanel({
   assumptions = [],
   sources = [],
   updated = "April 2, 2026",
+  dateLabel = "Last updated",
   reviewer = "Gourav Kumar",
   note = "Educational estimate only. Verify important figures against your CRA account, lender, or tax slips before acting.",
 }) {
@@ -14,7 +15,7 @@ export default function MethodologyPanel({
       <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
         <h2 className="text-2xl font-bold text-primary dark:text-accent">{title}</h2>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Last updated: {updated}
+          {dateLabel}: {updated}
         </p>
       </div>
 

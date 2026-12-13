@@ -216,7 +216,7 @@ export default function GICCalculator() {
             Safer-savings decisions for Canadian investors
           </div>
           <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">GIC return and account-fit planner</h1>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against deposit-product assumptions" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against deposit-product assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             Use this page to compare GIC scenarios, see what the interest is really worth after tax and inflation, and decide whether the product belongs in a TFSA, RRSP, or plain taxable account.
           </p>
@@ -411,7 +411,7 @@ export default function GICCalculator() {
         </aside>
       </div>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this GIC planner works"
         updated={CONTENT_LAST_REVIEWED}
         summary="The tool applies compound-interest math to the deposit, then shows how account type, tax drag, and inflation assumptions can change the result even when the quoted rate stays the same."

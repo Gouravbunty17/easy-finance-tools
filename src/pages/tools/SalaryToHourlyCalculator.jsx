@@ -307,7 +307,7 @@ export default function SalaryToHourlyCalculator() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology and assumptions"
         summary="The calculator converts between gross annual salary and gross hourly rate using weekly hours and paid or unpaid vacation treatment, then derives common pay-period equivalents."
         assumptions={[

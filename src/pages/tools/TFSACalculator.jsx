@@ -1,3 +1,4 @@
+import CalculatorPageUpdated from "../../components/CalculatorPageUpdated";
 import { DetailHeadingScope } from '../../components/DetailHeading';
 import React, { useMemo, useState } from 'react';
 import SEO from '../../components/SEO';
@@ -436,15 +437,16 @@ export default function TFSACalculator() {
         <div className="mb-6 border-b border-slate-200 pb-5 dark:border-slate-700">
           <p className="eft-eyebrow">UNDERSTAND YOUR RESULT</p>
           <h2 className="mt-1 text-2xl font-extrabold text-primary dark:text-white">TFSA contribution room, rules and risks</h2>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA TFSA rules" />
-          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">2026 TFSA limit: $7,000</a>. <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html" className="underline">2027 TFSA limit: $7,500</a> effective January 1, 2027 — CRA figures verified December 10, 2026.</p>
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against CRA TFSA rules" />
+          <CalculatorPageUpdated route="/tools/tfsa-calculator" />
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300"><a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/pspa/mp-rrsp-dpsp-tfsa-limits-ympe.html" className="underline">2026 TFSA limit: $7,000</a>. <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html" className="underline">2027 TFSA limit: $7,500</a> effective January 1, 2027 — 2027 limit verified with CRA December 10, 2026.</p>
         </div>
           <DetailHeadingScope>
           <div className="mt-6">
             <EducationalDisclaimer />
             <PrivacyNote className="mt-4" />
             <ContributorReviewBox className="mt-4" />
-            <SourceVerificationBlock
+            <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
               className="mt-4"
               lastUpdated={CONTENT_LAST_REVIEWED}
               sources={[tfsaOfficialSources[0], tfsaOfficialSources[1], tfsaOfficialSources[2]]}
@@ -781,7 +783,7 @@ export default function TFSACalculator() {
         limitation="CRA My Account can lag recent transactions. Same-year withdrawals and transfers between institutions can make the calculator estimate too optimistic."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this calculator works: TFSA room and growth assumptions"
         summary="This page estimates TFSA room from your eligibility year, lifetime contributions, and restored withdrawals, then projects tax-free growth using the contribution pace and return assumptions you enter."
         updated={CONTENT_LAST_REVIEWED}

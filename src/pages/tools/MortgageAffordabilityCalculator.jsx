@@ -252,7 +252,7 @@ export default function MortgageAffordabilityCalculator() {
             Home-buying qualification workflow
           </div>
           <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">Mortgage Affordability Calculator Canada</h1>
-          <ToolByline lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against lender stress-test assumptions" />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} lastUpdated={CONTENT_LAST_REVIEWED} reviewer="Reviewed against lender stress-test assumptions" />
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
             How much house can you afford? Enter your household income, down payment, debts and housing costs to estimate a mortgage qualification range and a home-price ceiling. This is a planning estimate, not a lender approval.
           </p>
@@ -564,7 +564,7 @@ export default function MortgageAffordabilityCalculator() {
         </aside>
       </div>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this affordability planner works"
         updated={CONTENT_LAST_REVIEWED}
         summary="The tool estimates available mortgage payment room by applying common GDS and TDS-style thresholds to gross income, then converts that payment into a mortgage amount using the stress-test rate and the selected amortization."

@@ -5,6 +5,8 @@ export default function ToolByline({
   lastUpdated = 'April 2026',
   reviewer = 'Reviewed for accuracy',
   trustNote = '',
+  dateLabel = 'Last updated',
+  verificationLabel = 'Last verified for 2026',
 }) {
   return (
     <div className="mt-3">
@@ -16,9 +18,8 @@ export default function ToolByline({
           </Link>
         </span>
         <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">|</span>
-        <span>Last updated: {lastUpdated}</span>
-        <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">|</span>
-        <span>Last verified for 2026</span>
+        <span>{dateLabel}: {lastUpdated}</span>
+        {verificationLabel && <><span aria-hidden="true" className="text-slate-300 dark:text-slate-600">|</span><span>{verificationLabel}</span></>}
         <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">|</span>
         <span>Fact-checked against official Canadian sources</span>
         <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">|</span>

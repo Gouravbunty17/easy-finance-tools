@@ -63,6 +63,26 @@ jobs:
           path: reports/sponsored-test/
           if-no-files-found: warn
           retention-days: 14
+      - name: Capture calculator date-label evidence before and after
+        if: github.event_name == 'pull_request' && github.head_ref == 'seo/calculator-date-labels'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/eft-dates-before" "$BASE_SHA"
+          npm --prefix "$RUNNER_TEMP/eft-dates-before" ci
+          npm --prefix "$RUNNER_TEMP/eft-dates-before" run build
+          node scripts/qa-calculator-dates.mjs "$RUNNER_TEMP/eft-dates-before/dist" before
+          node scripts/qa-calculator-dates.mjs dist after
+      - name: Attach calculator date-label evidence
+        if: always() && github.event_name == 'pull_request' && github.head_ref == 'seo/calculator-date-labels'
+        uses: actions/upload-artifact@v4
+        with:
+          name: calculator-date-label-evidence
+          path: reports/calculator-dates/
+          if-no-files-found: warn
+          retention-days: 14
       - name: Verify router update security and route parity
         if: github.event_name == 'pull_request' && github.head_ref == 'security/react-router-patched'
         env:

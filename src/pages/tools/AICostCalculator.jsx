@@ -489,7 +489,7 @@ export default function AICostCalculator() {
               <h1 className="mt-5 text-4xl font-black tracking-tight text-primary dark:text-accent sm:text-5xl">
                 AI Cost Calculator for Canadian Business Planning
               </h1>
-              <ToolByline updated={LAST_UPDATED} reviewed="Pricing-source links and calculator assumptions checked" className="mt-4" />
+              <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} updated={LAST_UPDATED} reviewed="Pricing-source links and calculator assumptions checked" className="mt-4" />
               <p className="mt-5 max-w-2xl text-lg leading-8 text-slate-600 dark:text-slate-300">
                 Estimate whether an AI workflow can support your pricing, margin, and usage limits before you ship it. This tool focuses on decisions: model cost, token growth, agent loops, retrieval, image usage, and Canadian dollar planning.
               </p>
@@ -889,7 +889,7 @@ export default function AICostCalculator() {
             ]}
           />
 
-          <SourceVerificationBlock
+          <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
             className="mt-10"
             lastUpdated={LAST_UPDATED}
             verifiedFor="2026"
@@ -908,7 +908,7 @@ export default function AICostCalculator() {
 
           <ContributorReviewBox className="mt-10" />
 
-          <MethodologyPanel
+          <MethodologyPanel dateLabel="Calculations last reviewed"
             title="How this AI cost calculator works"
             updated={LAST_UPDATED}
             summary="The calculator estimates AI cost from request volume, token volume, provider prices, agent loops, retrieved context, image calls, and business operating costs. It then compares the estimate with revenue assumptions to highlight margin and break-even pressure."

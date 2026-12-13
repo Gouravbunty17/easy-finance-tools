@@ -173,7 +173,7 @@ export default function CompoundInterestCalculator() {
           <h1 className="eft-display text-4xl text-primary dark:text-white md:text-5xl">
             Compound Interest Calculator Canada
           </h1>
-          <ToolByline />
+          <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} />
           <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">
             Last updated April 29, 2026
           </p>
@@ -194,7 +194,7 @@ export default function CompoundInterestCalculator() {
             ]}
           />
           <ContributorReviewBox className="mt-4" />
-          <SourceVerificationBlock
+          <SourceVerificationBlock dateLabel="Calculations last reviewed" verificationLabel="Calculation review baseline"
             className="mt-4"
             lastUpdated="May 20, 2026"
             sources={[
@@ -526,7 +526,7 @@ export default function CompoundInterestCalculator() {
         limitation="Returns are smoothed and do not model market crashes, contribution pauses, taxes, product changes, or investor behaviour."
       />
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="How this calculator works: compound interest assumptions"
         summary="This calculator applies a monthly compounding model using your opening amount, monthly contributions, expected annual return, annual fee drag, and an inflation adjustment. It is designed for educational planning, not account-specific forecasting."
         assumptions={[

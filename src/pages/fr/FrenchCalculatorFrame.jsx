@@ -1,4 +1,5 @@
 import React from "react";
+import CalculatorPageUpdated from "../../components/CalculatorPageUpdated";
 import { Link } from "react-router-dom";
 import { parseNumericInput } from "../../lib/numericInputs";
 
@@ -19,7 +20,7 @@ export function FrenchCalculatorFrame({title,intro,children,results,resultId,sou
   <header className="mb-6 max-w-4xl"><Link to="/fr/outils" className="text-sm font-semibold text-secondary hover:underline">Tous les calculateurs</Link><p className="eft-eyebrow mt-3">Canada · 2026 et 2027</p><h1 className="eft-display mt-3 text-3xl font-extrabold text-primary dark:text-white sm:text-4xl">{title}</h1><p className="mt-3 text-base leading-7 text-slate-600 dark:text-slate-300">{intro}</p></header>
   <a href={"#"+resultId} className="mb-4 block rounded-xl border border-teal-200 p-3 text-sm font-bold text-primary dark:text-white lg:hidden">Voir les résultats ↓</a>
   <section className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(350px,.88fr)]" aria-label="Paramètres et résultats"><div className="eft-surface space-y-5 p-5 sm:p-7"><h2 className="text-xl font-bold">Vos paramètres</h2>{children}</div><div id={resultId} className="eft-surface scroll-mt-24 p-5 sm:p-7 lg:sticky lg:top-24" aria-live="polite"><h2 className="mb-4 text-xl font-bold">Résultats estimés</h2><div className="grid gap-3">{results}</div></div></section>
-  <section className="eft-surface mt-8 space-y-4 p-6 text-sm leading-7"><h2 className="text-xl font-bold text-primary dark:text-white">Méthode, sources et limites</h2>{sourceContent}<p>Information éducative seulement, et non un conseil fiscal personnalisé. Vérifiez votre situation auprès de l'Agence du revenu du Canada (ARC) ou d'un professionnel qualifié.</p><Link to={englishPath} hrefLang="en-CA" className="font-bold text-secondary hover:underline">Version anglaise et options complémentaires →</Link></section>
+  <section className="eft-surface mt-8 space-y-4 p-6 text-sm leading-7"><h2 className="text-xl font-bold text-primary dark:text-white">Méthode, sources et limites</h2>{sourceContent}<CalculatorPageUpdated route={current} language="fr-CA" /><p>Information éducative seulement, et non un conseil fiscal personnalisé. Vérifiez votre situation auprès de l'Agence du revenu du Canada (ARC) ou d'un professionnel qualifié.</p><Link to={englishPath} hrefLang="en-CA" className="font-bold text-secondary hover:underline">Version anglaise et options complémentaires →</Link></section>
   <FrenchFaq items={faqs}/>
   <FrenchRelatedTools current={current}/>
  </main>;

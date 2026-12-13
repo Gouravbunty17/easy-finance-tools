@@ -265,7 +265,7 @@ export default function CadUsdConverter() {
         </ul>
       </section>
 
-      <MethodologyPanel
+      <MethodologyPanel dateLabel="Calculations last reviewed"
         title="Methodology: how this CAD/USD converter works"
         summary="The converter loads recent USD/CAD observations from the Bank of Canada Valet API, uses the latest available reference rate, and converts by either multiplying or dividing depending on direction."
         assumptions={[
