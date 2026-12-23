@@ -110,7 +110,8 @@ const article = {
     { title: "Your broker has not reported recent activity", body: "CRA room can lag issuer reporting. During the year, your own transaction log is often more reliable for same-year contributions and withdrawals." },
   ],
   related: [
-    { type: "Tool", label: "TFSA calculator", href: "/tools/tfsa-calculator", body: "Estimate contribution room, tax-free growth, and future TFSA value." },
+    { type: "Tool", label: "TFSA contribution room calculator", href: "/blog/tfsa-contribution-room-calculator", body: "Estimate remaining room from your eligibility years, contributions and withdrawals." },
+    { type: "Tool", label: "TFSA growth calculator", href: "/tools/tfsa-calculator", body: "Explore potential tax-free growth and future TFSA value." },
     { type: "Guide", label: "TFSA withdrawal guide", href: "/blog/tfsa-withdrawals-contribution-room-canada", body: "Understand when withdrawals restore room and when recontributions can become excess contributions." },
     { type: "Guide", label: "TFSA vs RRSP guide", href: "/blog/tfsa-vs-rrsp-canada-2026", body: "Compare whether your next dollar belongs in a TFSA or RRSP first." },
     { type: "Tool", label: "Account Decision Tool", href: "/tools/account-decision-tool", body: "Compare TFSA, RRSP, and FHSA priority before funding one account by default." },
@@ -124,7 +125,7 @@ const article = {
     title: "A practical order before contributing",
     intro: "Use this sequence before making a real TFSA deposit.",
     steps: [
-      { title: "Reconcile your room", body: "Start with CRA, then adjust for current-year contributions and withdrawals from every TFSA.", href: "/tools/tfsa-calculator" },
+      { title: "Reconcile your room", body: "Use the contribution room estimate alongside CRA information and your records from every TFSA.", href: "/blog/tfsa-contribution-room-calculator" },
       { title: "Check withdrawal timing", body: "If money recently left the TFSA, confirm whether the room is available today or next January.", href: "/blog/tfsa-withdrawals-contribution-room-canada" },
       { title: "Compare account priority", body: "If RRSP or FHSA is competing for the same dollar, run the account decision tool before contributing.", href: "/tools/account-decision-tool" },
     ],

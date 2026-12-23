@@ -74,8 +74,8 @@ export default function IncomeTaxCalculator() {
   return (
     <div className="eft-calculator-page eft-workspace mx-auto w-full min-w-0 max-w-6xl px-4 py-6 sm:px-6 sm:py-12">
       <SEO
-        title="Income Tax Calculator Canada 2026 & 2027 | Free Estimator"
-        description="Estimate Canadian income tax, CPP, EI and take-home pay for 2026 or preview 2027. Compare provinces and territories and explore RRSP deductions."
+        title="Income Tax Calculator Canada 2026 | 2027 Preview"
+        description="Estimate 2026 income tax and take-home pay by province or territory, including payroll contributions. Preview 2027 outside Quebec. No signup."
         canonical="https://easyfinancetools.com/tools/income-tax-calculator"
       />
       <ToolPageSchema
@@ -89,7 +89,7 @@ export default function IncomeTaxCalculator() {
         <h1 className="eft-display mb-3 text-3xl text-primary dark:text-white sm:text-4xl md:text-5xl">Income Tax Calculator Canada</h1>
         <ToolByline dateLabel="Calculations last reviewed" verificationLabel={null} />
         <p className="mt-3 text-base sm:text-lg text-gray-600 dark:text-gray-300">
-          Estimate Canadian income tax, payroll contributions and take-home pay for 2026 or the 2027 preview.
+          Enter your annual income and province or territory to estimate federal and provincial tax, payroll contributions and take-home pay. Choose 2026 or the 2027 preview (Quebec is not available for 2027).
         </p>
       </div>
 
