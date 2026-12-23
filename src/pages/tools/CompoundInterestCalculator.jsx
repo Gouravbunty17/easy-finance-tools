@@ -153,8 +153,8 @@ export default function CompoundInterestCalculator() {
   return (
     <section className="eft-calculator-page eft-workspace mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
       <SEO
-        title="Compound Interest Calculator Canada | See Your Investment Growth"
-        description="Calculate compound interest, monthly contributions, TFSA-style growth, and future value in Canada. Free calculator with fees and inflation built in."
+        title="Compound Interest Calculator Canada | Monthly Contributions"
+        description="Estimate your savings and investment growth in CAD with monthly contributions, interest, fees and inflation. Compare scenarios for free, no signup."
         canonical="https://easyfinancetools.com/tools/compound-interest-calculator"
       />
       <ToolPageSchema
@@ -178,7 +178,7 @@ export default function CompoundInterestCalculator() {
             Last updated April 29, 2026
           </p>
           <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">
-            See how an initial deposit, monthly contributions, fees, inflation, and a TFSA-style investing wrapper can change your long-term result. Built for CAD planning and easy scenario checks.
+            Enter a starting balance, monthly contribution, expected annual return and time horizon. Compare projected growth in Canadian dollars after fees and inflation. Results are estimates, not guaranteed returns.
           </p>
 
           <div className="mt-6">
@@ -650,7 +650,7 @@ export default function CompoundInterestCalculator() {
             { title: "TFSA calculator", href: "/tools/tfsa-calculator", body: "Check room and tax-free growth." },
             { title: "RRSP calculator", href: "/tools/rrsp-calculator", body: "Compare deduction value and retirement savings." },
             { title: "DRIP investing guide", href: "/blog/dividend-reinvestment-plans-canada", body: "Learn when reinvesting dividends helps compounding and when cash may be better." },
-            { title: "TFSA contribution room", href: "/blog/tfsa-contribution-room-canada-2026", body: "Avoid room and withdrawal timing mistakes." },
+            { title: "TFSA contribution room calculator", href: "/blog/tfsa-contribution-room-calculator", body: "Estimate available room before using your monthly savings plan in a TFSA." },
             { title: "TFSA vs RRSP vs FHSA", href: "/blog/tfsa-vs-rrsp-vs-fhsa-canada", body: "Choose which account comes first." },
           ].map((item) => (
             <SurfaceTrackedLink

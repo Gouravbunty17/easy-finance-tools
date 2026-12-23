@@ -15,8 +15,8 @@ import { asNumber, parseNumericInput } from "../../lib/numericInputs";
 import { calculateTfsaRoomFromTotals } from "../../lib/tfsaRoomEstimate.mjs";
 
 const canonical = "https://easyfinancetools.com/blog/tfsa-contribution-room-calculator";
-const pageTitle = "TFSA Contribution Room Calculator Canada: 2026 & 2027";
-const metaDescription = "Calculate your remaining TFSA contribution room in Canada for 2026 or 2027 using your age, residency, deposits and withdrawals. Free, no signup.";
+const pageTitle = "TFSA Contribution Room Calculator Canada | 2026 & 2027";
+const metaDescription = "How much TFSA room do you have? Estimate 2026 contribution room or preview 2027 using your birth year, residency and transactions. Free, no signup.";
 
 const faqs = [
   { q:"What is the maximum cumulative TFSA room for 2027?", a:`${formatCurrency(getTfsaAccruedRoom(2009,2027))} on January 1, 2027, if you were eligible every year since 2009 and never contributed. Personal room differs with age, tax residency and transaction history.` },
@@ -136,7 +136,7 @@ export default function TFSAContributionRoomCalculatorPage() {
   return (
     <main className="bg-white dark:bg-gray-950">
       <SEO
-        title="TFSA Contribution Room Calculator Canada 2026 & 2027"
+        title={pageTitle}
         description={metaDescription}
         canonical={canonical}
         type="article"
@@ -164,7 +164,7 @@ export default function TFSAContributionRoomCalculatorPage() {
             TFSA Contribution Room Calculator Canada
           </h1>
           <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-600 dark:text-slate-300">
-            Estimate your remaining TFSA room for 2026 or 2027, including unused room and restored withdrawals. No signup required.
+            Find out how much TFSA contribution room you may have in 2026, or preview January 1, 2027. Enter your birth year, Canadian residency start year, contributions and prior-year withdrawals. No signup required.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2"><div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p className="text-xs font-semibold">2026 annual limit · maximum accumulated room*</p><p className="mt-1 text-xl font-bold">{formatCurrency(TFSA_ANNUAL_LIMITS[2026])} · {formatCurrency(getTfsaAccruedRoom(2009,2026))}</p></div><div className="rounded-xl border border-slate-200 p-3 dark:border-slate-700"><p className="text-xs font-semibold">2027 annual limit · maximum accumulated room*</p><p className="mt-1 text-xl font-bold">{formatCurrency(TFSA_ANNUAL_LIMITS[2027])} · {formatCurrency(getTfsaAccruedRoom(2009,2027))}</p></div></div><p className="mt-2 text-xs text-slate-600 dark:text-slate-300">*For someone eligible every year since 2009 who has never contributed, as of January 1 of the selected year. <a href="https://www.canada.ca/en/revenue-agency/services/tax/registered-plans-administrators/whats-new.html" className="underline">2027 CRA annual limit: $7,500</a> — verified December 10, 2026.</p>
           <a href="#tfsa-room-estimate" className="mt-4 inline-block font-bold text-secondary underline">Calculate my contribution room ↓</a>
@@ -189,7 +189,7 @@ export default function TFSAContributionRoomCalculatorPage() {
             This page is designed to help you calculate the planning number and understand what the number means. It is not meant to replace CRA My Account, your Notice of Assessment, or your bank and brokerage statements. A good TFSA room workflow uses all three: a calculator for planning, your own transaction records for current-year accuracy, and CRA information for official reference.
           </p>
 
-          <Section title="What TFSA contribution room means">
+          <Section title="How much TFSA contribution room do I have?">
             <p>
               TFSA room is not the same as your TFSA balance. If you contributed $20,000 and investments grew to $30,000, the growth does not use extra contribution room. If the same account fell to $12,000, the loss does not restore room either. Room is based on eligible annual limits, contributions, qualifying withdrawals that returned as room, and unused carryforward.
             </p>
