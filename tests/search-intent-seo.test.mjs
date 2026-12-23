@@ -7,9 +7,9 @@ const read = (path) => readFileSync(new URL("../" + path, import.meta.url), "utf
 test("Search snippets match the supported calculator inputs and preview coverage", () => {
   const tax = read("src/pages/tools/IncomeTaxCalculator.jsx");
   assert.match(tax, /title="Income Tax Calculator Canada 2026 \| 2027 Preview"/);
-  assert.match(tax, /description="[^"]*Preview 2027 outside Quebec[^"]*"/);
+  assert.match(tax, /description="[^"]*Preview 2027 including Quebec employees[^"]*"/);
   assert.match(tax, /canonical="https:\/\/easyfinancetools\.com\/tools\/income-tax-calculator"/);
-  assert.match(tax, /<option value=\{2027\} disabled=\{province==="QC"\}>2027 preview<\/option>/);
+  assert.match(tax, /<option value=\{2027\}>2027 preview<\/option>/);
 
   const compound = read("src/pages/tools/CompoundInterestCalculator.jsx");
   assert.match(compound, /title="Compound Interest Calculator Canada \| Monthly Contributions"/);

@@ -15,19 +15,18 @@ test('CPP and CPP2 annual cap and threshold regressions',()=>{
  assert.equal(annualCpp(200000,2026).total,4646.45);
  assert.equal(annualCpp(85000,2027).cpp2,332);
 });
-test('all twelve non-Quebec provinces and territories have finite estimates',()=>{
- for(const province of ['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','SK','YT']) {
+test('all thirteen provinces and territories have finite employee estimates',()=>{
+ for(const province of ['AB','BC','MB','NB','NL','NS','NT','NU','ON','PE','QC','SK','YT']) {
   for(const year of [2026,2027]){
    const zero=estimateAnnualIncomeTax({income:0,province,year});
    assert.equal(zero.totalDeductions,0);
    const r=estimateAnnualIncomeTax({income:100000,province,year});
    assert.ok(Number.isFinite(r.takeHome)&&r.takeHome>0&&r.takeHome<100000);
-   assert.equal(r.ei,year===2027?1161.12:1123.07);
+   assert.equal(r.ei,province==='QC'?(year===2027?913.32:895.70):(year===2027?1161.12:1123.07));
    const reduced=estimateAnnualIncomeTax({income:100000,rrsp:10000,province,year});
    assert.ok(reduced.federalTax+reduced.provTax<r.federalTax+r.provTax);
   }
  }
- assert.throws(()=>getIncomeTaxRules(2027,'QC'),/Unsupported province/);
 });
 test('2027 BC brackets unchanged; Ontario thresholds and Manitoba freeze',()=>{
  assert.deepEqual(getIncomeTaxRules(2027,'BC').provincial,getIncomeTaxRules(2026,'BC').provincial);
@@ -68,4 +67,29 @@ test('Ontario annual estimates include premium and surtax without double countin
  close(r.ontarioHealthPremium,750);
  assert.ok(r.ontarioSurtax>0);
  close(r.totalDeductions,r.federalTax+r.provTax+r.cpp+r.ei);
+});
+
+test('2027 published provincial and territorial brackets and basic personal amounts',()=>{
+ // CRA T4127 January 2027 Tables 8.1 and 8.2; Revenu Québec Principal Changes for 2027.
+ const expected={
+  AB:[[62424,157344,188813,251750,377625],[.08,.1,.12,.13,.14,.15],23225],
+  BC:[[50363,100728,115648,140430,190405,265545],[.056,.077,.105,.1229,.147,.168,.205],13216],
+  MB:[[47000,100000],[.108,.1275,.174],15780],
+  NB:[[53693,107388,198902],[.094,.14,.16,.195],14019],
+  NL:[[46152,92303,164792,230710,294734,589469,1178938],[.087,.145,.158,.178,.198,.208,.213,.218],15495],
+  NS:[[32080,64160,100827,162624],[.0879,.1495,.1667,.175,.21],12350],
+  NT:[[54381,108765,176827],[.059,.086,.122,.1405],18672],
+  NU:[[57252,114503,186156],[.04,.07,.09,.115],20170],
+  ON:[[55023,110049,150000,220000],[.0505,.0915,.1116,.1216,.1316],13261],
+  PE:[[33928,65820,106890,142520,200000],[.095,.1347,.166,.1762,.19,.2],15000],
+  QC:[[56055,112105,136410],[.14,.19,.24,.2575],19549],
+  SK:[[55950,159856],[.105,.125,.145],21411],
+  YT:[[60044,120088,186157,500000],[.064,.09,.109,.128,.15],16879],
+ };
+ for(const [province,[tops,rates,bpa]] of Object.entries(expected)){
+  const p=getIncomeTaxRules(2027,province).provincial;
+  assert.deepEqual(p.brackets.slice(0,-1).map(b=>b.max),tops,province);
+  assert.deepEqual(p.brackets.map(b=>b.rate),rates,province);
+  assert.equal(p.basicPersonal,bpa,province);
+ }
 });
