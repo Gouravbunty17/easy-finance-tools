@@ -10,6 +10,7 @@ import ArticleSchema from "../../components/ArticleSchema";
 
 import { getIncomeTaxRules } from "../../lib/annualIncomeTax.mjs";
 const federal2027 = getIncomeTaxRules(2027, "ON").federal;
+const quebec2027 = getIncomeTaxRules(2027, "QC").provincial;
 const money = n => `${n.toLocaleString("en-CA")}`;
 
 const FAQS = [
@@ -77,7 +78,7 @@ export default function CanadianTaxBrackets2026() {
         description="2026 Canadian income tax brackets and published 2027 federal thresholds. Marginal vs effective rates, worked examples, and a free tax calculator."
         url="https://easyfinancetools.com/blog/canadian-tax-brackets-2026"
         datePublished="2026-03-29"
-        dateModified="2026-12-06"
+        dateModified="2026-12-23"
       />
       <FAQSchema faqs={FAQS} />
 
@@ -85,7 +86,7 @@ export default function CanadianTaxBrackets2026() {
         icon="Tax"
         category="Tax | Income"
         title="Canadian Tax Brackets 2026 & 2027: Federal & Provincial Rates Explained"
-        date="Updated December 6, 2026"
+        date="Updated December 23, 2026"
         readTime="10 min read"
         gradient="from-orange-500 to-red-600"
       />
@@ -123,8 +124,18 @@ export default function CanadianTaxBrackets2026() {
               <tbody>{federal2027.brackets.map(b=><tr key={b.min} className="border-t border-gray-200 dark:border-gray-700"><td className="p-3">{Number.isFinite(b.max)?money(b.min)+" – "+money(b.max):"Above "+money(b.min)}</td><td className="p-3">{(b.rate*100).toFixed(1)}%</td></tr>)}</tbody>
             </table>
           </div>
-          <p>Federal basic personal amount: up to {money(federal2027.maxBpa)}, declining to {money(federal2027.minBpa)} for higher net incomes. Provincial rates differ. Choose 2027 preview in the <Link to="/tools/income-tax-calculator">income tax calculator</Link> for a simplified estimate outside Quebec.</p>
+          <p>Federal basic personal amount: up to {money(federal2027.maxBpa)}, declining to {money(federal2027.minBpa)} for higher net incomes. Provincial rates differ. Choose 2027 preview in the <Link to="/tools/income-tax-calculator">income tax calculator</Link> for a simplified estimate, including Quebec employees.</p>
           <p>Source: <a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html">CRA T4127, January 2027 edition</a>.</p>
+          <h2>2027 Quebec provincial income tax brackets</h2>
+          <p>Revenu Québec published indexed thresholds for 2027. These provincial rates apply progressively to Quebec taxable income, separate from federal tax.</p>
+          <div className="not-prose overflow-x-auto my-6">
+            <table className="w-full text-sm border border-gray-200 dark:border-gray-700">
+              <thead><tr><th className="p-3 text-left">2027 Quebec taxable income band</th><th className="p-3 text-left">Provincial rate</th></tr></thead>
+              <tbody>{quebec2027.brackets.map(b=><tr key={b.min} className="border-t border-gray-200 dark:border-gray-700"><td className="p-3">{Number.isFinite(b.max)?(b.min===0?"Up to $"+money(b.max):"Over $"+money(b.min)+" to $"+money(b.max)):"Over $"+money(b.min)}</td><td className="p-3">{+(b.rate*100).toFixed(2)}%</td></tr>)}</tbody>
+            </table>
+          </div>
+          <p>Quebec basic personal amount: ${money(quebec2027.basicPersonal)}. The 2027 employee estimate includes QPP, QPIP, the worker deduction and federal abatement. It does not model every Quebec credit or self-employment rule.</p>
+          <p>Source: <a href="https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/">Revenu Québec — principal changes for 2027</a>.</p>
           <h2>2026 federal income tax brackets</h2>
           <p>
             These brackets apply to your federal return filed in spring 2027 for income earned during the 2026 tax year. Bracket thresholds are indexed annually to inflation.
@@ -332,7 +343,7 @@ export default function CanadianTaxBrackets2026() {
             title="How this page was prepared"
             summary="This article summarizes the 2026 Canadian federal income tax bracket structure and provides general guidance on how brackets interact with common financial decisions. It is educational and does not constitute tax advice."
             assumptions={[
-              "Federal bracket thresholds reflect 2026 indexed amounts as published by CRA.",
+              "Federal thresholds reflect CRA’s published 2026 and 2027 amounts; Quebec’s 2027 thresholds follow Revenu Québec.",
               "Provincial top rates are approximate and reflect 2025–2026 figures. Some provinces may have updated rates not yet reflected here.",
               "Worked examples simplify CPP, EI, and credit interactions for illustration only.",
               "The proposed two-thirds capital gains inclusion increase was cancelled in March 2025; the general inclusion rate remains one-half.",
@@ -340,6 +351,7 @@ export default function CanadianTaxBrackets2026() {
             sources={[
               { label: "CRA: 2026 federal and provincial brackets", href: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/tax-rates-brackets/current-year.html" },
               { label: "CRA: 2026 federal BPA calculation", href: "https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html" },
+              { label: "Revenu Québec: 2027 brackets and payroll parameters", href: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/" },
               { label: "CRA: RRSP deduction limit", href: "https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/contributing-a-rrsp-prpp/whats-your-rrsp-prpp-deduction-limit.html" },
             ]}
           />

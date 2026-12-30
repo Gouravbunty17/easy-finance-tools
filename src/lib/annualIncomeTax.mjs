@@ -2,7 +2,8 @@
 // CRA T4127 January 2027, 124th edition, revised 2026-11-30, tables 8.1/8.2:
 // https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html
 // 2026 baseline provincial values retained except Manitoba's non-indexed thresholds.
-// Quebec 2027 is deliberately unavailable pending separate Revenu Quebec verification.
+// Quebec 2027 employee parameters: Revenu Québec, Principal Changes for 2027.
+// https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/
 import { getTaxYearReference, estimateEiPremium } from './taxYearReference.mjs';
 const brackets = (tops, rates) => rates.map((rate,i)=>({min:i===0?0:tops[i-1],max:tops[i]??Infinity,rate}));
 const fedRates=[.14,.205,.26,.29,.33];
@@ -37,6 +38,7 @@ const PROVINCIAL_2027={
  NU:p([57252,114503,186156],[.04,.07,.09,.115],20170),
  ON:p([55023,110049,150000,220000],[.0505,.0915,.1116,.1216,.1316],13261),
  PE:PROVINCIAL_2026.PE,
+ QC:p([56055,112105,136410],[.14,.19,.24,.2575],19549),
  SK:p([55950,159856],[.105,.125,.145],21411),
  YT:p([60044,120088,186157,500000],[.064,.09,.109,.128,.15],16879),
 };
@@ -62,7 +64,6 @@ export function nominalMarginalRate(income, brackets) {
 const round=n=>Math.round((n+Number.EPSILON)*100)/100;
 export function annualCpp(earnings,year,province) {
   const qc=province==='QC';
-  if(qc&&year!==2026) throw new Error('Quebec payroll is supported only for 2026');
   const r=getTaxYearReference(year);
   const pensionable=Math.max(0,Math.min(Math.max(0,earnings),r.ympe)-3500);
   const baseRate=qc?.053:year===2027?.0475:.0495;
@@ -101,7 +102,7 @@ export function bcTaxReduction(basicTax,income) {
 // federal employment amount, ON/BC basic adjustments and Yukon employment credit.
 // Other provincial reductions, other credits and per-pay rounding are not included.
 // Full-year single-source income, no age exemptions or interprovincial allocation.
-// Quebec employees (2026): QPP, QPIP and worker deduction. Quebec self-employment
+// Quebec employees (2026 and 2027): QPP, QPIP and worker deduction. Quebec self-employment
 // is not supported until QPIP and health services fund treatment is verified.
 // CRA Schedule 8 lines 22200/31000 and Revenu Quebec 2026 payroll guidance.
 export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEmployed=false}) {
@@ -112,13 +113,13 @@ export function estimateAnnualIncomeTax({income,rrsp=0,province,year=2026,selfEm
   if(qc&&selfEmployed) throw new Error('Quebec self-employment is not supported');
   const c=annualCpp(gross,year,province);
   const ei=selfEmployed?0:estimateEiPremium(gross,year,qc);
-  const qpip=qc?round(Math.min(gross,103000)*.0043):0;
+  const qpip=qc?round(Math.min(gross,year===2027?106000:103000)*.0043):0;
   const standardEmployee=!selfEmployed;
   // Self-employed: deduct employer-equivalent base plus BOTH enhanced portions;
   // employee-equivalent base is a non-refundable credit, not a second deduction.
   const pensionDeduction=selfEmployed?round(c.base+2*c.enhanced):c.enhanced;
   const taxableIncome=Math.max(0,gross-deduction-pensionDeduction);
-  const workerDeduction=qc?Math.min(1450,gross*.06):0;
+  const workerDeduction=qc?Math.min(year===2027?1495:1450,gross*.06):0;
   const provincialTaxableIncome=Math.max(0,taxableIncome-workerDeduction);
   const baseCredits=c.base+ei;
   const federalTax=bracketTax(taxableIncome,f.brackets,federalBasicPersonalAmount(taxableIncome,year)+baseCredits+qpip+(standardEmployee?Math.min(gross,f.employmentAmount):0))*(qc?.835:1);

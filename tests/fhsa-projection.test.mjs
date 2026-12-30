@@ -50,4 +50,5 @@ test('tax-year preview changes deduction estimate and rejects Quebec 2027',()=>{
  const b=model({income:60000,taxYear:2027,yearsToPurchase:1});
  assert.ok(a.yearOneTaxSavings>b.yearOneTaxSavings);
  assert.throws(()=>model({taxYear:2027,province:'QC'}),/Unsupported province/);
+ assert.throws(()=>model({taxYear:2027,province:'QC',openingYear:2028}),/Unsupported province/);
 });

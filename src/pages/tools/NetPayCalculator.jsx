@@ -126,12 +126,12 @@ export default function NetPayCalculator() {
         { href: "/tools/salary-to-hourly-calculator", title: "Salary to hourly calculator", body: "Convert gross salary first if you are comparing offers or freelance rates." },
         { href: "/tools/rrsp-calculator", title: "RRSP calculator", body: "Compare whether RRSP contributions should be part of the next paycheque plan." },
       ]}
-      footerNote="Educational estimate only. Includes Ontario health premium and surtax and basic Ontario/BC reductions. Other provincial reductions, employer-specific payroll rules, territorial payroll taxes, additional credits and benefits can change a real pay stub. Quebec 2026 employee estimates include QPP, QPIP, the Quebec worker deduction and federal abatement. Other credits and adjustments remain simplified."
+      footerNote="Educational estimate only. Includes Ontario health premium and surtax and basic Ontario/BC reductions. Other provincial reductions, employer-specific payroll rules, territorial payroll taxes, additional credits and benefits can change a real pay stub. Quebec employee estimates for 2026 and 2027 include QPP, QPIP, the Quebec worker deduction and federal abatement. Other credits and adjustments remain simplified."
     >
       <OfficialSourceNote
         title="Source check for payroll estimates"
-        body="Payroll tax, CPP, EI, and provincial tax assumptions should be checked against CRA or employer payroll details before budgeting from a pay stub estimate."
-        sources={[taxOfficialSources[0], taxOfficialSources[1]]}
+        body="Quebec 2027 parameters checked December 23, 2026. Payroll tax, CPP, EI, and provincial tax assumptions should be checked against CRA, Revenu Québec where applicable, or employer payroll details before budgeting from a pay stub estimate."
+        sources={[taxOfficialSources[0], {label:"CRA: January 2027 payroll tables",href:"https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan.html"}, {label:"Revenu Québec: 2027 changes",href:"https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/"}]}
       />
 
       <div className="space-y-5 rounded-3xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-700 dark:bg-slate-900/60">
@@ -156,7 +156,7 @@ export default function NetPayCalculator() {
         </div>
 
         <div className="grid gap-5 md:grid-cols-2">
-          <label className="block"><span className="mb-2 block text-sm font-semibold">Calculation year</span><select aria-label="Calculation year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="w-full rounded-2xl border p-3 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027} disabled={province==="QC"}>2027 preview</option></select></label>
+          <label className="block"><span className="mb-2 block text-sm font-semibold">Calculation year</span><select aria-label="Calculation year" value={taxYear} onChange={e=>setTaxYear(Number(e.target.value))} className="w-full rounded-2xl border p-3 dark:bg-slate-900"><option value={2026}>2026</option><option value={2027}>2027 preview</option></select></label>
           {mode === "salary" ? (
             <NumberInput id="pay-salary" label="Annual salary" prefix="$" value={salary} onChange={(value) => setSalary(parseNumericInput(value))} placeholder="75000" />
           ) : (
@@ -170,7 +170,7 @@ export default function NetPayCalculator() {
             <span className="mb-2 block text-sm font-semibold text-slate-800 dark:text-slate-100">Province</span>
             <select value={province} onChange={(event) => setProvince(event.target.value)} className="focus-ring w-full rounded-2xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-white">
               {Object.entries(PROV).map(([code, config]) => (
-                <option key={code} value={code} disabled={taxYear===2027 && code==="QC"}>{config.label}</option>
+                <option key={code} value={code}>{config.label}</option>
               ))}
             </select>
           </label>
@@ -258,13 +258,14 @@ export default function NetPayCalculator() {
         title="Methodology: how this net pay calculator works"
         summary="The calculator annualizes salary or hourly income, subtracts modeled payroll RRSP contributions from taxable income, estimates federal and provincial income tax, then applies CPP, CPP2, EI, and other per-pay deductions."
         assumptions={[
-          "Federal and provincial tax brackets are selected-year planning tables. 2027 excludes Quebec. Standard employee pension/EI credits, enhanced CPP/QPP deductions and federal employment amount are included. Quebec 2026 includes QPIP and the worker deduction. Ontario surtax and health premium, basic Ontario/BC tax reductions and Yukon employment credit are included.",
+          "Federal and provincial tax brackets are selected-year planning tables. Quebec is supported for employment income in both years. Standard employee pension/EI credits, enhanced CPP/QPP deductions and federal employment amount are included. Quebec includes QPIP, the worker deduction and federal abatement. Ontario surtax and health premium, basic Ontario/BC tax reductions and Yukon employment credit are included.",
           "CPP or QPP (including second-tier contributions), EI and Quebec QPIP use annual caps and are then divided by the selected pay frequency.",
           "Tax credits, benefit deductions, taxable benefits, bonuses, and employer-specific payroll rules are not fully modeled.",
           "RRSP contributions are treated as payroll deductions entered per pay period.",
         ]}
         sources={[
           { label: "CRA payroll deductions", href: "https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/payroll.html" },
+          { label: "Revenu Québec: 2027 employee tax and payroll parameters", href: "https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/" },
           { label: "EasyFinanceTools methodology", href: "https://easyfinancetools.com/methodology" },
         ]}
         note="Educational payroll estimate only. Verify your actual pay stub with your employer, CRA guidance, or a qualified tax professional."

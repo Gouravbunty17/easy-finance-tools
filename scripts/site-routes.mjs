@@ -117,7 +117,7 @@ export const BLOG_ROUTES = [
   { route: "/blog/how-to-use-fhsa-canada", sourcePath: "src/pages/blog/how-to-use-fhsa-canada.jsx", group: "blog" },
   { route: "/blog/cpp-payment-dates-2026", sourcePath: "src/pages/blog/cpp-payment-dates-2026.jsx", group: "blog" },
   { route: "/blog/oas-payment-dates-2026", sourcePath: "src/pages/blog/oas-payment-dates-2026.jsx", group: "blog" },
-  { route: "/blog/canadian-tax-brackets-2026", sourcePath: "src/pages/blog/canadian-tax-brackets-2026.jsx", group: "blog" },
+  { route: "/blog/canadian-tax-brackets-2026", sourcePath: "src/pages/blog/canadian-tax-brackets-2026.jsx", group: "blog", lastModified: "2026-12-23" },
   { route: "/blog/rrsp-deadline-2026", sourcePath: "src/pages/blog/rrsp-deadline-2026.jsx", group: "blog" },
   { route: "/blog/best-gic-rates-canada-2026", sourcePath: "src/pages/blog/best-gic-rates-canada-2026.jsx", group: "blog" },
   { route: "/blog/wealthsimple-vs-questrade-canada", sourcePath: "src/pages/blog/wealthsimple-vs-questrade-canada.jsx", group: "blog" },

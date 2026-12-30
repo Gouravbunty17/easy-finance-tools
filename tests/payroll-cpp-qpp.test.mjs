@@ -35,5 +35,23 @@ test("low income, RRSP deductions, and explicit unsupported Quebec combinations"
  const r=estimateAnnualIncomeTax({income:3000,province:"QC",rrsp:500});
  near(r.cpp,0);near(r.qpip,12.90);near(r.workerDeduction,180);near(r.provincialTaxableIncome,2320);
  assert.throws(()=>estimateAnnualIncomeTax({income:100000,province:"QC",selfEmployed:true}),/not supported/);
- assert.throws(()=>estimateAnnualIncomeTax({income:100000,province:"QC",year:2027}),/Unsupported/);
+ assert.throws(()=>estimateAnnualIncomeTax({income:100000,province:"QC",year:2027,selfEmployed:true}),/not supported/);
+});
+test("2027 Quebec employee published caps, worker deduction and bracket estimates",()=>{
+ const c=annualCpp(120000,2027,"QC");
+ near(c.cpp,4611.60);near(c.cpp2,428);near(c.base,3879.60);near(c.enhanced,1160);near(c.total,5039.60);
+ const capped=estimateAnnualIncomeTax({income:120000,province:"QC",year:2027});
+ near(capped.qpip,455.80);near(capped.ei,913.32);near(capped.workerDeduction,1495);
+ near(estimateAnnualIncomeTax({income:106000,province:"QC",year:2027}).qpip,455.80);
+ near(estimateAnnualIncomeTax({income:3000,province:"QC",year:2027}).workerDeduction,180);
+ near(annualCpp(3500,2027,"QC").total,0);
+ near(annualCpp(76700,2027,"QC").total,4611.60);
+ near(annualCpp(87400,2027,"QC").total,5039.60);
+ const r=estimateAnnualIncomeTax({income:100000,province:"QC",year:2027});
+ near(r.taxableIncome,98840);near(r.provincialTaxableIncome,97345);
+ const federal=(60044*.14+(98840-60044)*.205-(16879+3879.60+913.32+430+1540)*.14)*.835;
+ const provincial=56055*.14+(97345-56055)*.19-19549*.14;
+ near(r.federalTax,federal);near(r.provTax,provincial);
+ near(r.takeHome,100000-federal-provincial-5039.60-913.32-430);
+ assert.equal(r.pensionPlan,"QPP");
 });

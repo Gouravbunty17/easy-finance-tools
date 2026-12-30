@@ -7,6 +7,8 @@ const nonnegative = n => Math.max(0,Number(n)||0);
 const cents = n => Math.round((n+Number.EPSILON)*100)/100;
 // Optional calculated non-refundable dividend credits use the same personal-tax baseline.
 export function estimateBasicPersonalIncomeTax(income,province,year=2026,{federalCredit=0,provincialCredit=0}={}){
+  // Quebec 2027 is verified for employee annual payroll only, not these personal-tax scenarios.
+  if(year===2027&&province==='QC') throw new Error('Unsupported province for selected tax year');
   const a=nonnegative(income);
   const {federal:f,provincial:p}=getIncomeTaxRules(year,province);
   const federalTax=Math.max(0,bracketTax(a,f.brackets,federalBasicPersonalAmount(a,year))-nonnegative(federalCredit))*(province==='QC'?.835:1);

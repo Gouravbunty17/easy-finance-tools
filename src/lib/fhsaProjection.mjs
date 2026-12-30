@@ -5,6 +5,8 @@ const integer=n=>Math.trunc(safe(n));
 export function projectFhsa(inputs,limits){
  const {fhsaAnnualLimit:annual,fhsaLifetimeLimit:lifetime,fhsaMaxCarryforward:carryMax}=limits;
  const year=Number(inputs.taxYear??2026),province=inputs.province,income=safe(inputs.income);
+ // Keep the FHSA preview restriction even when modeled participation horizon is zero.
+ if(year===2027&&province==='QC') throw new Error('Unsupported province for selected tax year');
  const birth=integer(inputs.birthYear),opening=integer(inputs.openingYear??2023);
  const age=year-birth,closingYear=Math.min(opening+15,birth+71);
  const requestedYears=Math.min(15,Math.max(1,integer(inputs.yearsToPurchase)));

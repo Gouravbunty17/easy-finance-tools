@@ -116,11 +116,11 @@ async function visit(browser,scenario,device){
     console.log("PASS "+scenario.slug+" "+device+": input at "+Math.round(metrics.inputTop)+"px, live results, advanced options, no horizontal overflow");
   } finally {await page.close();}
 }
-async function verifyTaxYearSwitch(browser,route,result){
+async function verifyTaxYearSwitch(browser,route,result,selector='select[aria-label="Calculation year"]',quebecLabels=["QPP","QPIP"]){
   const page=await browser.newPage();
   const errors=[];
   page.on("pageerror",error=>errors.push(error.message));
-  const selector='select[aria-label="Calculation year"]';
+
   try{
     await page.setViewport({width:1280,height:850});
     await page.setRequestInterception(true);
@@ -136,12 +136,31 @@ async function verifyTaxYearSwitch(browser,route,result){
     const before=await page.$eval(result,el=>el.textContent);
     await page.select(selector,"2027");
     await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent!==previous,{timeout:10000},result,before);
-    const blocked=await page.evaluate(()=>[...document.querySelectorAll('select option')].some(o=>o.value==="QC"&&o.disabled));
-    if(!blocked)throw new Error("Quebec must be disabled for 2027");
+    const provinceSelector='select:has(option[value="QC"])';
+    const originalProvince=await page.$eval(provinceSelector,el=>el.value);
+    const previewBefore=await page.$eval(result,el=>el.textContent);
+    const enabled=await page.$eval(provinceSelector,el=>!el.querySelector('option[value="QC"]').disabled);
+    if(!enabled)throw new Error("Quebec must be enabled for 2027 employees");
+    await page.select(provinceSelector,"QC");
+    await page.waitForFunction((sel,previous,labels)=>{
+      const value=document.querySelector(sel)?.textContent||"";
+      return value!==previous&&labels.every(label=>value.includes(label));
+    },{timeout:10000},result,previewBefore,quebecLabels);
+    const qc2027=await page.$eval(result,el=>el.textContent);
+    // Verify Quebec is retained when the year is changed in both directions.
+    await page.select(selector,"2026");
+    await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent!==previous,{timeout:10000},result,qc2027);
+    if(await page.$eval(provinceSelector,el=>el.value)!=="QC")throw Error("Quebec selection lost switching to 2026");
+    if(await page.$eval(selector,el=>el.querySelector('option[value="2027"]').disabled))throw Error("2027 disabled for Quebec");
+    await page.select(selector,"2027");
+    await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent===previous,{timeout:10000},result,qc2027);
+    if(await page.$eval(provinceSelector,el=>el.value)!=="QC")throw Error("Quebec selection lost switching to 2027");
+    await page.screenshot({path:path.join(OUT,route.split("/").at(-1)+"-quebec-2027.png"),captureBeyondViewport:false});
+    await page.select(provinceSelector,originalProvince);
     await page.select(selector,"2026");
     await page.waitForFunction((sel,previous)=>document.querySelector(sel)?.textContent===previous,{timeout:10000},result,before);
     if(errors.length)throw new Error(errors.join("; "));
-    console.log("PASS "+route+": selected year recalculates results and blocks unsupported Quebec 2027");
+    console.log("PASS "+route+": selected year recalculates Quebec employee results in both directions");
   }finally{await page.close();}
 }
 async function verifyWidgetFrames(browser){
@@ -267,6 +286,7 @@ async function main(){
     }
     await verifyTaxYearSwitch(browser,"/tools/income-tax-calculator","#income-tax-quick-results");
     await verifyTaxYearSwitch(browser,"/tools/net-pay-calculator","#calculator-results");
+    await verifyTaxYearSwitch(browser,"/fr/outils/calculateur-impot-revenu","#fr-tax-results","#fr-tax-year",["RRQ","RQAP"]);
     await verifyMortgageEligibility(browser);
     await verifyWidgetFrames(browser);
     await verifyConversionEvents(browser);
